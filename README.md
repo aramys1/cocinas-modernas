@@ -1,55 +1,62 @@
-﻿# Cocinas Modernas
+# Cocinas Modernas Panamá
 
-Sitio de muebles a medida en Panamá, construido con Next.js App Router, React, TypeScript y Tailwind CSS. Mantiene Fraunces para títulos y Manrope para cuerpo/UI. Las fuentes WOFF2 latinas y sus licencias OFL viven en `app/fonts/`; no se descargan fuentes durante el build ni al visitar el sitio.
+Sitio comercial para un negocio panameño de muebles a medida. Reúne los servicios de la empresa, una galería de proyectos y un formulario para solicitar cotizaciones.
 
-## Desarrollo
+- **Servicios:** cocinas, closets, centros de TV y remodelaciones.
+- **Galería:** proyectos filtrados por categoría, con fotografías y detalles cuando están disponibles.
+- **Cotizaciones:** formulario con validación en el servidor y envío por correo mediante Resend.
+
+**Tecnologías:** Next.js (App Router), React, TypeScript y Tailwind CSS.
+
+## Ejecutar en local
+
+Usa Node.js y npm. Node.js 24 es la versión recomendada para este entorno.
 
 ```bash
+git clone https://github.com/aramys1/cocinas-modernas.git
+cd cocinas-modernas
 npm ci
+npm run dev
 ```
 
-Copia `.env.example` a `.env.local`, completa únicamente las variables disponibles y ejecuta:
+Abre [localhost:3000](http://localhost:3000). Puedes recorrer el sitio y la galería sin configurar correo. Para probar el envío de cotizaciones, copia [`.env.example`](.env.example) a `.env.local` y completa la configuración de Resend. En PowerShell, usa `npm.cmd` si la terminal bloquea `npm.ps1`.
+
+## Verificar el proyecto
 
 ```bash
-npm run dev
 npm run lint
+npm run check:projects
+npm test
 npm run build
-npm start
 ```
 
-En PowerShell, si `npm.ps1` está bloqueado, utiliza `npm.cmd`. No hace falta cambiar la política de ejecución del sistema. No se requiere dominio ni cuenta de correo para compilar. El formulario necesita las variables de Resend para enviar.
+El build valida el catálogo. Las pruebas incluyen validación y envío simulado del formulario, SEO y comportamiento de la galería. Para revisar el build local, ejecuta `npm start`.
 
 ## Mantenimiento
 
-- **Proyectos:** `data/projects.ts`, consumido por Inicio, Galería y servicios. Instrucciones: [ADDING_PROJECTS.md](ADDING_PROJECTS.md).
-- **Marca, teléfono, redes y ubicación:** `lib/site-config.ts`.
-- **SEO:** `lib/seo.ts`, metadata en cada página, `app/sitemap.ts`, `app/robots.ts` y `components/JsonLd.tsx`.
-- **Formulario:** `components/Cotizar.tsx`, `lib/contact.ts` y `app/api/cotizacion/route.ts`.
-- **Estilos comunes:** `app/globals.css`; componentes compartidos para hero, proyectos, beneficios, materiales, proceso y FAQ.
-- **Dominio y despliegue:** [LAUNCH_CHECKLIST.md](LAUNCH_CHECKLIST.md).
-- **Auditoría:** [AUDIT_REPORT.md](AUDIT_REPORT.md).
+| Área | Archivos y guías |
+| --- | --- |
+| Catálogo | [`data/projects.ts`](data/projects.ts) alimenta Inicio, Galería y las páginas de servicios. [Guía para añadir proyectos](ADDING_PROJECTS.md). |
+| Marca y contacto | [`lib/site-config.ts`](lib/site-config.ts) centraliza marca, teléfono, redes y ubicación general. |
+| Cotizaciones | [Formulario](components/Cotizar.tsx), [validación](lib/contact.ts) y [ruta de servidor](app/api/cotizacion/route.ts). |
+| SEO | [Configuración](lib/seo.ts), [sitemap](app/sitemap.ts), [robots](app/robots.ts) y [datos estructurados](components/JsonLd.tsx). |
+| Tipografía | Fraunces y Manrope se sirven desde [`app/fonts/`](app/fonts/), con las licencias OFL incluidas. |
 
-`npm run check:projects` valida el catálogo; también se ejecuta antes de cada build. Conservar el lockfile y utilizar `npm ci` en el hosting.
+El catálogo reutiliza las mismas fichas en todas las páginas. Las imágenes se optimizan con `next/image` y los archivos de `public/` quedan accesibles públicamente. Publica únicamente imágenes y datos autorizados.
 
-## Variables de entorno
+## Configuración de despliegue
 
-| Variable                   | Uso                                                                                                                                                                |
-| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `NEXT_PUBLIC_SITE_URL`     | Origen público HTTPS. Localhost es el fallback de desarrollo. Sin origen público: noindex, robots bloqueado y sitemap vacío.                                       |
-| `RESEND_API_KEY`           | Secreto del servidor para Resend.                                                                                                                                  |
-| `CONTACT_EMAIL`            | Destinatario privado de las cotizaciones.                                                                                                                          |
-| `RESEND_FROM_EMAIL`        | Remitente verificado; obligatorio para enviar en producción. En `npm run dev`, puede usarse el remitente de prueba si se omite.                                    |
-| `NEXT_PUBLIC_GA_ID`        | Opcional; activa GA4 solo con un ID válido. Analytics puede medir cambios de historial mediante su medición mejorada. No enviar campos del formulario a Analytics. |
-| `GOOGLE_SITE_VERIFICATION` | Opcional; token de Search Console. Es una verificación pública, no una contraseña.                                                                                 |
+| Variable | Propósito |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Origen HTTPS público para SEO. Los entornos sin ese origen desactivan la indexación y dejan el sitemap vacío. |
+| `RESEND_API_KEY` | Clave privada de Resend. |
+| `CONTACT_EMAIL` | Buzón privado que recibe las cotizaciones. |
+| `RESEND_FROM_EMAIL` | Remitente verificado en producción. En desarrollo se puede usar el de prueba. |
+| `NEXT_PUBLIC_GA_ID` | Opcional. ID de Google Analytics 4. |
+| `GOOGLE_SITE_VERIFICATION` | Opcional. Token público de verificación de Search Console. |
 
-Configura las variables antes del build y vuelve a compilar después de cambiar dominio, Analytics o verificación. Los previews deben dejar `NEXT_PUBLIC_SITE_URL` vacío si no deben indexarse. El fallback no es un dominio de lanzamiento.
+Configura las variables antes del build, conserva el lockfile y usa `npm ci` en el hosting. Mantén las claves y direcciones privadas fuera del repositorio. La [lista de lanzamiento](LAUNCH_CHECKLIST.md) cubre dominio, HTTPS, entrega de correos e indexación.
 
-Las variables privadas no se importan en componentes cliente ni se guardan en git. `.env.example` es la única excepción pública al ignore de archivos `.env*`.
+### Operación del formulario
 
-## Alcance de seguridad y operación
-
-El formulario conserva honeypot, tiempo mínimo, normalización, listas permitidas, validación y escape HTML. Valida el origen cuando está presente y limita a 20 KB el cuerpo real de la solicitud. Devuelve errores genéricos y no registra datos personales ni errores completos del proveedor. El control de origen y el honeypot reducen ruido; no son autenticación ni una defensa completa contra bots.
-
-Si aparece abuso, activar límites en el hosting/WAF o un servicio de rate limiting compartido. No se implementa un contador en memoria para serverless. No hay autenticación, CMS, base de datos ni CAPTCHA. Las cabeceras básicas no sustituyen el HTTPS que debe configurar el hosting. No se añade una CSP restrictiva sin conocer los orígenes definitivos de despliegue y Analytics.
-
-Las fotos existentes se conservan y `next/image` genera variantes responsivas. Los archivos de `public` son públicos. No subir secretos, ubicaciones residenciales ni información de clientes no autorizada.
+El servidor limita el cuerpo a 20 KB, valida los datos y el origen cuando está presente, escapa el HTML y devuelve errores genéricos. El campo trampa y un tiempo mínimo de envío ayudan a filtrar automatizaciones básicas. Si el formulario recibe abuso, la limitación de peticiones se configura en el hosting o en un servicio compartido.
