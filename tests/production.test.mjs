@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import sharp from 'sharp';
 import ts from 'typescript';
 
 function load(relativePath, modules = {}, env = {}) {
@@ -26,6 +27,8 @@ function load(relativePath, modules = {}, env = {}) {
     },
     process: { env },
     URL,
+    Buffer,
+    Response,
     TextDecoder,
     console: { error() {} },
   };
@@ -61,6 +64,7 @@ function api({
       'next/server': { NextResponse: { json: Response.json } },
       '@/lib/contact': contact,
       '@/lib/site-config': { siteUrl: 'https://example.test' },
+      sharp,
       resend: {
         Resend: class {
           emails = {
@@ -79,11 +83,11 @@ function api({
       new Request('https://example.test/api/cotizacion', {
         method: 'POST',
         headers: {
-          'content-type': 'application/json',
+          ...(body instanceof FormData ? {} : { 'content-type': 'application/json' }),
           origin: 'https://example.test',
           ...headers,
         },
-        body: typeof body === 'string' ? body : JSON.stringify(body),
+        body: typeof body === 'string' || body instanceof FormData ? body : JSON.stringify(body),
       }),
     );
   return { post, sent };
@@ -112,6 +116,60 @@ test('honeypot accepts silently without contacting provider', async () => {
   assert.equal(sent.length, 0);
 });
 
+function photoRequest(content, type, fields = {}) {
+  const form = new FormData();
+  form.set('datos', JSON.stringify({ ...sample(), ...fields }));
+  form.set('foto', new Blob([content], { type }), 'nombre-original');
+  return form;
+}
+
+test('a single photo is resized, stripped and renamed before mocked email delivery', async () => {
+  const { post, sent } = api();
+  for (const format of ['jpeg', 'webp', 'png']) {
+    const bytes = await sharp({ create: { width: 1800, height: 900, channels: 3, background: 'white' } })
+      .withMetadata({ orientation: 6 })
+      .toFormat(format)
+      .toBuffer();
+    const response = await post(photoRequest(bytes, 'image/' + format, {
+      referencia: 'Cocina <gris>',
+      detalles: 'Isla y gavetas',
+    }));
+    assert.equal(response.status, 200);
+    const message = sent.at(-1);
+    assert.match(message.html, /Cocina &lt;gris&gt;/);
+    assert.match(message.text, /Isla y gavetas/);
+    assert.equal(message.attachments.length, 1);
+    const file = message.attachments[0];
+    assert.equal(file.filename, 'espacio.jpg');
+    const metadata = await sharp(file.content).metadata();
+    assert.equal(metadata.format, 'jpeg');
+    assert.equal(metadata.width, 800);
+    assert.equal(metadata.height, 1600);
+    assert.equal(metadata.exif, undefined);
+    assert.equal(metadata.xmp, undefined);
+  }
+});
+
+test('invalid, excessive, duplicate and mislabeled attachments never reach email', async () => {
+  const { post, sent } = api();
+  const duplicate = photoRequest('text', 'image/jpeg');
+  duplicate.append('foto', 'second');
+  const png = await sharp({ create: { width: 1, height: 1, channels: 3, background: 'white' } }).png().toBuffer();
+  for (const body of [
+    photoRequest('text', 'image/jpeg'),
+    photoRequest(png, 'image/webp'),
+    photoRequest(png.subarray(0, 12), 'image/png'),
+    photoRequest('<svg/>', 'image/svg+xml'),
+    photoRequest(Buffer.alloc(contact.photoByteLimit + 1), 'image/png'),
+    photoRequest(png, 'image/png', { detalles: 'x'.repeat(401) }),
+    duplicate,
+  ]) {
+    assert.equal((await post(body)).status, 400);
+  }
+  assert.equal((await post(photoRequest(Buffer.alloc(contact.photoByteLimit + 25_000), 'image/jpeg'))).status, 413);
+  assert.equal(sent.length, 0);
+});
+
 test('malformed JSON and non-object bodies return validation errors', async () => {
   const { post, sent } = api();
   for (const body of ['{', 'null', '[]'])
@@ -133,6 +191,24 @@ test('invalid, empty or too-fast form data never sends email', async () => {
     assert.equal((await post({ ...sample(), ...fields })).status, 400);
   }
   assert.equal(sent.length, 0);
+});
+
+test('quote phone pattern and API count 7–15 digits independently of formatting', async () => {
+  const { post, sent } = api();
+  const phone = new RegExp('^' + contact.phonePattern + '$', 'v');
+  for (const [telefono, valid] of [
+    ['123-4567', true],
+    ['+507 (6000) 0000', true],
+    ['+123 456 789 012 345', true],
+    ['123-456', false],
+    ['1234567890123456', false],
+    ['6000-0000 ext 3', false],
+    ['1234567' + '.'.repeat(19), false],
+  ]) {
+    assert.equal(phone.test(telefono), valid);
+    assert.equal((await post({ ...sample(), telefono })).status, valid ? 200 : 400);
+  }
+  assert.equal(sent.length, 3);
 });
 
 test('request size is bounded even without Content-Length', async () => {
@@ -198,7 +274,7 @@ test('preview has noindex policy, blocked robots and no advertised localhost sit
   assert.equal(metadata.robots.index, false);
 });
 
-test('configured domain generates all six canonical URLs, OG and sitemap', () => {
+test('configured domain generates canonical URLs, OG and sitemap for all pages', () => {
   const config = load(
     'lib/site-config.ts',
     {},
@@ -212,7 +288,7 @@ test('configured domain generates all six canonical URLs, OG and sitemap', () =>
     'Descripción',
     '/closets',
   );
-  assert.equal(sitemap.length, 6);
+  assert.equal(sitemap.length, config.sitePaths.length);
   assert.ok(
     sitemap.every(({ url }) => url.startsWith('https://example.test/')),
   );

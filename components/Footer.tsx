@@ -6,26 +6,31 @@ import { projectCategories } from '@/data/projects';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#111111] text-white">
-      <div className="mx-auto max-w-[1584px] px-6 pb-28 pt-16 md:px-12">
-        <div className="grid gap-12 sm:grid-cols-2 xl:grid-cols-4">
+    <footer className="bg-[#211e1b] text-white">
+      <div className="site-width py-12 md:pt-16">
+        <div className="grid gap-x-8 gap-y-8 sm:grid-cols-2 xl:grid-cols-4">
           <div>
             <p className="mb-4 font-display text-xl font-bold uppercase tracking-wider">
               {siteConfig.name}
             </p>
-            <p className="leading-relaxed text-gray-400">
+            <p className="leading-relaxed text-white/75">
               Diseño, fabricación e instalación de muebles a medida en todo
               Panamá.
             </p>
+            <div className="mt-4 flex flex-col items-start">
+              <Link className="py-3 hover:text-gold" href="/nosotros">Nosotros</Link>
+              <Link className="py-3 hover:text-gold" href="/materiales">Materiales y acabados</Link>
+              <Link className="py-3 hover:text-gold" href="/galeria?favoritos=1">Mis favoritos</Link>
+            </div>
           </div>
           <div>
-            <h2 className="mb-5 font-bold uppercase tracking-wider">
+            <h2 className="mb-3 text-xl font-semibold">
               Contacto
             </h2>
-            <div className="space-y-4 text-gray-300">
+            <div className="space-y-1 text-gray-300">
               <a
                 href={siteConfig.phoneHref}
-                className="flex min-h-11 items-center gap-3"
+                className="flex min-h-11 w-fit items-center gap-3 hover:text-gold"
               >
                 <Phone size={18} className="shrink-0" />
                 {siteConfig.phone}
@@ -34,7 +39,7 @@ export default function Footer() {
                 href={siteConfig.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-11 items-center gap-3"
+                className="flex min-h-11 w-fit items-center gap-3 hover:text-gold"
               >
                 <MessageCircle size={18} className="shrink-0" />
                 Escribir por WhatsApp
@@ -50,15 +55,15 @@ export default function Footer() {
             </div>
           </div>
           <nav aria-label="Servicios">
-            <h2 className="mb-5 font-bold uppercase tracking-wider">
+            <h2 className="mb-3 text-xl font-semibold">
               Servicios
             </h2>
-            <div className="flex flex-col gap-3 text-gray-300">
-              {Object.entries(projectCategories).map(([slug, label]) => (
+            <div className="flex flex-col text-gray-300">
+              {Object.entries({...projectCategories, 'muebles-de-bano': 'Muebles de baño', 'mobiliario-comercial': 'Mobiliario comercial', 'muebles-de-oficina': 'Muebles de oficina'}).map(([slug, label]) => (
                 <Link
                   key={slug}
                   href={`/${slug}`}
-                  className="w-fit py-1 hover:text-[#D9B37A]"
+                  className="inline-flex min-h-11 w-fit items-center hover:text-[#D9B37A]"
                 >
                   {label}
                 </Link>
@@ -66,7 +71,7 @@ export default function Footer() {
             </div>
           </nav>
           <div>
-            <h2 className="mb-5 font-bold uppercase tracking-wider">
+            <h2 className="mb-3 text-xl font-semibold">
               Síguenos
             </h2>
             <div className="flex gap-4">
@@ -101,7 +106,7 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <p className="mt-12 border-t border-white/10 pt-8 text-center text-sm text-gray-400">
+        <p className="mt-8 border-t border-white/10 pt-8 text-center text-sm text-white/75">
           © {new Date().getFullYear()} {siteConfig.name}. Todos los derechos
           reservados.
         </p>

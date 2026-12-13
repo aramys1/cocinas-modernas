@@ -9,13 +9,14 @@ import {
   LayoutGrid,
   DoorOpen,
   Monitor,
-  Mail,
   PaintRoller,
+  Bath, Building2, BriefcaseBusiness, Palette, Users, Heart, ChevronDown,
   Menu,
   X,
 } from 'lucide-react';
 import { FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa';
 import Modal from './Modal';
+import WhatsAppButton from './WhatsAppButton';
 import { siteConfig, whatsappLink } from '@/lib/site-config';
 
 const links = [
@@ -25,52 +26,40 @@ const links = [
   { name: 'Clósets', href: '/closets', icon: DoorOpen },
   { name: 'Centros de TV', href: '/centros-de-tv', icon: Monitor },
   { name: 'Remodelaciones', href: '/remodelaciones', icon: PaintRoller },
-  { name: 'Cotizar', href: '/#cotizar', icon: Mail },
+  { name: 'Muebles de baño', href: '/muebles-de-bano', icon: Bath },
+  { name: 'Mobiliario comercial', href: '/mobiliario-comercial', icon: Building2 },
+  { name: 'Muebles de oficina', href: '/muebles-de-oficina', icon: BriefcaseBusiness },
+  { name: 'Materiales', href: '/materiales', icon: Palette },
+  { name: 'Nosotros', href: '/nosotros', icon: Users },
+  { name: 'Favoritos', href: '/galeria?favoritos=1', icon: Heart },
 ];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const navRef = useRef<HTMLElement>(null);
-  const pathname = usePathname();
-
+  const menu = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    let lastY = window.scrollY;
-    let distance = 0;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const y = Math.max(0, window.scrollY);
-      const delta = y - lastY;
-      if (delta * distance < 0) distance = 0;
-      distance += delta;
-      setScrolled(y > 80);
-      if (y < 80 || navRef.current?.contains(document.activeElement)) {
-        setVisible(true);
-        distance = 0;
-      } else if (distance > 100) {
-        setVisible(false);
-        distance = 0;
-      } else if (distance < -20) {
-        setVisible(true);
-        distance = 0;
-      }
-      lastY = y;
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', onScroll);
-    };
+    function outside(event: PointerEvent) {
+      if (menu.current && !menu.current.contains(event.target as Node)) menu.current.open = false;
+    }
+    document.addEventListener('pointerdown', outside);
+    return () => document.removeEventListener('pointerdown', outside);
   }, []);
+  const focusQuote = useRef(false);
+  const pathname = usePathname();
+  const quoteHref = links.some(({ href }) => href === pathname)
+    ? '#cotizar'
+    : '/#cotizar';
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 1280px)');
+    // Wait until the modal has restored focus to the menu button.
+    if (!isOpen && focusQuote.current) {
+      focusQuote.current = false;
+      document.getElementById('cotizar')?.focus({ preventScroll: true });
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 1024px)');
     const closeDesktop = () => {
       if (media.matches) setIsOpen(false);
     };
@@ -81,37 +70,64 @@ export default function Navbar() {
   return (
     <>
       <nav
-        ref={navRef}
         aria-label="Navegación principal"
-        onFocusCapture={() => setVisible(true)}
-        className={`site-nav fixed inset-x-0 top-0 z-50 py-3 text-white ${visible || isOpen ? 'translate-y-0' : '-translate-y-full'} ${scrolled ? 'bg-black/95 shadow-lg backdrop-blur-md' : 'bg-black'}`}
+        className="site-nav fixed inset-x-0 top-0 z-50 bg-[#211e1b] text-white"
       >
-        <div className="mx-auto flex h-8 max-w-[1584px] items-center justify-between gap-6 px-6 md:px-12">
+        <div className="mx-auto flex min-h-16 max-w-[1584px] items-center gap-1 px-3 min-[390px]:px-2 min-[420px]:px-5 sm:gap-4 sm:px-6 md:min-h-[72px] md:px-12">
           <Link
             href="/"
-            className="shrink-0 font-display text-sm font-bold uppercase tracking-[0.12em] md:text-base"
+            className="mr-auto font-display text-[clamp(.72rem,3.5vw,.875rem)] font-bold uppercase tracking-[0.12em] md:text-base"
           >
             {siteConfig.name}
           </Link>
-          <div className="hidden items-center gap-5 text-xs font-medium uppercase tracking-[0.12em] xl:flex 2xl:gap-8">
-            {links.map(({ name, href }) => (
+          <div className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-7">
+            {links.slice(0, 2).map(({ name, href }) => (
+              <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}
+                className="py-3 hover:text-gold aria-[current=page]:text-gold">{name}</Link>
+            ))}
+            <details ref={menu} className="group relative"
+              onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false; }}
+              onKeyDown={e => {
+                if (e.key === 'Escape') {
+                  e.currentTarget.open = false;
+                  e.currentTarget.querySelector('summary')?.focus();
+                }
+              }}>
+              <summary className="flex min-h-11 list-none items-center gap-2 hover:text-gold">Servicios <ChevronDown aria-hidden="true" size={16} className="group-open:rotate-180" /></summary>
+              <div className="absolute left-0 top-full flex min-w-60 flex-col rounded-sm bg-walnut px-5 py-3 shadow-lg">
+                {links.slice(2, 9).map(({ name, href }) => (
+                  <Link href={href} key={href} onClick={() => { if (menu.current) menu.current.open = false; }}
+                    className="py-3 hover:text-gold aria-[current=page]:text-gold" aria-current={pathname === href ? 'page' : undefined}>
+                    {name}
+                  </Link>
+                ))}
+              </div>
+            </details>
+            {links.slice(9).map(({ name, href }) => (
               <Link
                 key={href}
                 href={href}
                 aria-current={pathname === href ? 'page' : undefined}
-                className="whitespace-nowrap py-3 transition-colors hover:text-[#D9B37A]"
+                className="whitespace-nowrap py-3 underline-offset-8 transition-colors hover:text-gold aria-[current=page]:text-gold aria-[current=page]:underline"
               >
                 {name}
               </Link>
             ))}
           </div>
+          <WhatsAppButton />
+          <a
+            href={quoteHref}
+            className="inline-flex min-h-11 items-center rounded-md bg-gold px-3 text-sm font-bold text-walnut transition-colors hover:bg-paper active:bg-white sm:px-5"
+          >
+            Cotizar
+          </a>
           <button
             type="button"
             aria-label="Abrir menú"
             aria-expanded={isOpen}
             aria-controls={isOpen ? 'menu-movil' : undefined}
             onClick={() => setIsOpen(true)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center xl:hidden"
+            className="flex h-11 w-11 shrink-0 items-center justify-center lg:hidden"
           >
             <Menu size={27} />
           </button>
@@ -125,7 +141,7 @@ export default function Navbar() {
         >
           <div
             id="menu-movil"
-            className="ml-auto flex min-h-full w-[88%] max-w-[380px] flex-col border-l border-white/10 bg-[#121212] p-6 text-white sm:p-8"
+            className="ml-auto flex min-h-full w-[88%] max-w-[380px] flex-col border-l border-white/10 bg-[#211e1b] p-6 text-white sm:p-8"
           >
             <div className="mb-6 flex justify-end">
               <button
@@ -145,12 +161,22 @@ export default function Navbar() {
                   href={href}
                   aria-current={pathname === href ? 'page' : undefined}
                   onClick={() => setIsOpen(false)}
-                  className="flex min-h-11 items-center gap-4 py-2 text-lg text-white/90 hover:text-[#D9B37A]"
+                  className="flex min-h-11 items-center gap-4 py-2 text-lg text-white/90 hover:text-gold aria-[current=page]:text-gold aria-[current=page]:underline aria-[current=page]:underline-offset-4"
                 >
                   <Icon size={22} strokeWidth={1.5} />
                   {name}
                 </Link>
               ))}
+              <Link
+                href={quoteHref}
+                onNavigate={() => {
+                  focusQuote.current = true;
+                  setIsOpen(false);
+                }}
+                className="button-gold mt-3"
+              >
+                Solicitar cotización
+              </Link>
             </nav>
             <div className="my-6 border-t border-white/10" />
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#D9B37A]">

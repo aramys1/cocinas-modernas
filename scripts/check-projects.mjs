@@ -1,18 +1,7 @@
 ﻿import fs from 'node:fs';
 import path from 'node:path';
-import ts from 'typescript';
+import { projects, projectCategories } from './catalog.mjs';
 
-// Use the existing TypeScript compiler: no extra runtime dependencies.
-const source = fs.readFileSync('data/projects.ts', 'utf8');
-const compiled = ts.transpileModule(source, {
-  compilerOptions: {
-    module: ts.ModuleKind.ESNext,
-    target: ts.ScriptTarget.ES2022,
-  },
-}).outputText;
-const { projects, projectCategories } = await import(
-  `data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`
-);
 const ids = new Set();
 const root = path.resolve('public');
 for (const project of projects) {
@@ -23,7 +12,10 @@ for (const project of projects) {
     throw new Error(`Falta title o alt: ${project.id}`);
   if (!Object.hasOwn(projectCategories, project.category))
     throw new Error(`Categoría inválida: ${project.id}`);
-  for (const image of [project.image, project.homeImage].filter(Boolean)) {
+  const views = project.views ?? [];
+  if (views.some(view => !view.alt?.trim() || !view.image))
+    throw new Error(`Vista sin imagen o texto alternativo: ${project.id}`);
+  for (const image of [project.image, project.homeImage, ...views.flatMap(v => [v.image, v.video])].filter(Boolean)) {
     const file = path.resolve(root, '.' + image);
     if (
       !image.startsWith('/') ||
@@ -32,7 +24,7 @@ for (const project of projects) {
       !fs.statSync(file).isFile()
     ) {
       throw new Error(
-        `Imagen inexistente o ruta inválida en ${project.id}: ${image}`,
+        `Archivo inexistente o ruta inválida en ${project.id}: ${image}`,
       );
     }
   }

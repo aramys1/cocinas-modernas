@@ -2,6 +2,7 @@
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: { qualities: [75, 85] },
   async redirects() {
     return [{ source: '/tv', destination: '/centros-de-tv', permanent: true }];
   },

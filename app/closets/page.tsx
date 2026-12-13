@@ -1,14 +1,12 @@
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { serviceProjects } from '@/data/projects';
+import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
-
-import { Layers, Wrench, Lightbulb, Boxes } from 'lucide-react';
 
 import ServiceHero from '@/components/ServiceHero';
 
 import ServiceProjects from '@/components/ServiceProjects';
 
-import ServiceBenefits from '@/components/ServiceBenefits';
+import ServiceGuide, { type GuideOption } from '@/components/ServiceGuide';
 
 import ServiceFAQ, { type FAQItem } from '@/components/ServiceFAQ';
 
@@ -16,13 +14,17 @@ import Materials, { type MaterialItem } from '@/components/Materials';
 
 import Process from '@/components/Process';
 import Cotizar from '@/components/Cotizar';
-import Reveal from '@/components/Reveal';
+
+const cover = projectPhoto('closet-marron-repisas-laterales');
+const secondCover = projectPhoto('vestidor-iluminado-con-bandejas');
+const processPhoto = projectPhoto('closet-veteado-estantes-centrales');
 
 export const metadata = pageMetadata(
   'Clósets a Medida en Panamá',
   'Diseño, fabricación e instalación de clósets a medida en Panamá. Creamos soluciones modernas y funcionales para aprovechar mejor cada espacio.',
   '/closets',
-  '/closet.png',
+  cover.image,
+  cover.alt,
 );
 
 /* =================================
@@ -32,29 +34,35 @@ export const metadata = pageMetadata(
 const closetProjects = serviceProjects('closets');
 
 /* =================================
-   BENEFICIOS
+   GUÍA DEL PROYECTO
 ================================= */
 
-const benefits = [
+const guideOptions: GuideOption[] = [
   {
-    title: 'Aprovechamiento del espacio',
-
+    title: 'Puertas corredizas o abatibles',
     description:
-      'Diseñamos cada clóset según las dimensiones disponibles para aprovechar mejor paredes, esquinas y áreas de almacenamiento.',
+      'Las corredizas se desplazan sobre el mismo frente, una ventaja si la cama queda cerca. Las abatibles permiten abrir varios módulos al mismo tiempo cuando hay suficiente espacio delante.',
+    links: [
+      { topic: 'Corredizos', label: 'Puertas corredizas' },
+      { topic: 'Abatibles', label: 'Puertas abatibles' },
+    ],
   },
-
   {
-    title: 'Distribución personalizada',
-
+    title: 'Gavetas, barras y zapateras',
     description:
-      'Podemos organizar espacios para ropa, gavetas, repisas y diferentes tipos de almacenamiento según tus necesidades.',
+      'Separa lo que guardas doblado de las prendas largas. Podemos reservar altura para vestidos, ubicar las gavetas a tu alcance y colocar bandejas para zapatos en la parte baja.',
+    links: [
+      { topic: 'Con gavetas', label: 'Clósets con gavetas' },
+      { topic: 'Zapateras', label: 'Zapateras extraíbles' },
+    ],
   },
-
   {
-    title: 'Diseño integrado al ambiente',
-
+    title: 'Vestidor abierto',
     description:
-      'Seleccionamos colores, acabados y distribución para que el clóset se integre naturalmente con el dormitorio o espacio donde será instalado.',
+      'En un vestidor podemos combinar dos paredes y dejar las prendas de uso diario a la vista. Para decidir dónde van las barras, toma en cuenta la entrada de luz, las esquinas y el espacio para cambiarte.',
+    links: [
+      { topic: 'Vestidores', label: 'Ver vestidores' },
+    ],
   },
 ];
 
@@ -67,26 +75,22 @@ const closetMaterials: MaterialItem[] = [
     title: 'Tableros y acabados',
 
     description:
-      'Materiales seleccionados para crear estructuras resistentes, superficies uniformes y acabados modernos.',
+      'Puedes elegir tonos lisos o vetas del catálogo de melaminas de IMECA para combinar las puertas con el dormitorio.',
 
     image: '/aglomerado-hidrofugo.png',
 
     alt: 'Tableros para fabricación de clósets a medida en Panamá',
-
-    icon: Layers,
   },
 
   {
     title: 'Herrajes y correderas',
 
     description:
-      'Bisagras, correderas y accesorios que permiten un funcionamiento cómodo y duradero.',
+      'Para puertas abatibles y gavetas podemos cotizar bisagras y rieles ocultos Blum.',
 
     image: '/herraje.png',
 
     alt: 'Herrajes y correderas para clósets fabricados a medida',
-
-    icon: Wrench,
   },
 
   {
@@ -98,8 +102,6 @@ const closetMaterials: MaterialItem[] = [
     image: '/luces-led.png',
 
     alt: 'Iluminación LED integrada en clóset moderno a medida',
-
-    icon: Lightbulb,
   },
 
   {
@@ -111,8 +113,6 @@ const closetMaterials: MaterialItem[] = [
     image: '/espacios-funcionales.png',
 
     alt: 'Distribución interior personalizada de clóset a medida',
-
-    icon: Boxes,
   },
 ];
 
@@ -154,14 +154,14 @@ const faqs: FAQItem[] = [
       '¿Pueden fabricar clósets en espacios pequeños, irregulares o hasta el techo?',
 
     answer:
-      'Sí. Al fabricar a medida buscamos aprovechar al máximo el espacio disponible, incluyendo rincones, columnas, paredes irregulares e instalaciones hasta el techo. Si existen desniveles o descuadres importantes, se toman en cuenta durante el diseño y se explican las limitaciones que puedan influir en el resultado final.',
+      'Sí. Nuestro equipo suele trabajar en el lugar de instalación para ajustar el mueble a las paredes, columnas y desniveles reales. Durante la visita de medición revisamos si conviene llevar las puertas hasta el techo.',
   },
 
   {
     question: '¿Puedo ver un diseño o render antes de fabricar el clóset?',
 
     answer:
-      'Sí. Podemos preparar diseños o renders para ayudar a visualizar la distribución, proporciones y apariencia del clóset. El cliente también puede presentar sus propias ideas o referencias para desarrollar el diseño.',
+      'Según el proyecto, podemos preparar un render ilustrativo. Suele estar incluido en el precio final, aunque las solicitudes adicionales pueden cambiar el costo. Acordamos el alcance contigo antes de prepararlo.',
   },
 
   {
@@ -212,120 +212,31 @@ export default function ClosetsPage() {
       ================================= */}
 
       <ServiceHero
-        eyebrow="Diseño · Fabricación · Instalación"
-
         title="Clósets a medida en Panamá"
-
-        description="
-          Diseñamos y fabricamos clósets personalizados
-          para aprovechar mejor cada espacio y crear
-          soluciones de almacenamiento funcionales,
-          modernas y adaptadas a tu hogar.
-        "
-
-        image="/closet.png"
-
-        imageAlt="
-          Clóset moderno fabricado a medida en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar un clóset a medida.
-        "
-
-        ctaLabel="Cotizar mi clóset"
-
+        description="Combinamos barras, repisas y gavetas según la ropa que guardas y el espacio de tu habitación."
+        image={cover.image}
+        imageAlt={cover.alt}
+        companion={secondCover}
+        whatsappMessage="Hola, quisiera cotizar un clóset a medida."
         projectsHref="#proyectos"
+        projectsLabel="Ver proyectos de clósets"
       />
-
-      {/* =================================
-          INTRODUCCIÓN
-      ================================= */}
-
-      <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto grid max-w-[1584px] grid-cols-1 gap-10 px-6 md:px-12 lg:grid-cols-2 lg:gap-20 lg:px-12">
-          {/* IZQUIERDA */}
-          <Reveal>
-            <div>
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#816037]">
-                Almacenamiento personalizado
-              </p>
-
-              <h2
-                className="max-w-xl text-black section-title"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                }}
-              >
-                Un clóset pensado para tu espacio
-              </h2>
-
-              <div className="mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-            </div>
-          </Reveal>
-
-          {/* DERECHA */}
-          <Reveal delay={180} direction="right">
-            <div className="flex h-full flex-col justify-center gap-5 text-base leading-relaxed text-gray-600 md:text-lg">
-              <p>
-                Un clóset a medida permite utilizar mejor el espacio disponible
-                y organizar cada área según las necesidades de quien lo usa.
-              </p>
-
-              <p>
-                Diseñamos distribuciones con espacios para ropa, gavetas,
-                repisas y almacenamiento, buscando que cada elemento tenga una
-                función clara.
-              </p>
-
-              <p>
-                El resultado es un mueble integrado al ambiente, con
-                dimensiones, colores y acabados adaptados al estilo de cada
-                habitación.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* =================================
-          PROYECTOS
-      ================================= */}
 
       <ServiceProjects
-        eyebrow="Proyectos realizados"
-
-        title="Clósets diseñados para aprovechar cada espacio"
-
-        description="
-          Conoce algunos de nuestros proyectos de clósets
-          personalizados. Abre cada fotografía para observar
-          los detalles y cotizar un diseño similar.
-        "
-
+        title="Proyectos de clósets"
         projects={closetProjects}
-
         galleryHref="/galeria?categoria=closets"
-
-        galleryLabel="Ver más proyectos de clósets"
       />
 
       {/* =================================
-          BENEFICIOS
+          GUÍA DEL PROYECTO
       ================================= */}
 
-      <ServiceBenefits
-        eyebrow="Diseño personalizado"
-
-        title="Más organización sin desperdiciar espacio"
-
-        description="
-          Diseñamos cada distribución pensando en cómo
-          utilizarás el clóset y en las dimensiones reales
-          disponibles.
-        "
-
-        benefits={benefits}
+      <ServiceGuide
+        category="closets"
+        title="¿Cómo organizar tu clóset?"
+        introduction="Mide el ancho, el alto y la profundidad del espacio. Incluye la distancia hasta la cama u otros muebles para saber cuánto espacio queda para abrir las puertas y las gavetas."
+        options={guideOptions}
       />
 
       {/* =================================
@@ -333,16 +244,8 @@ export default function ClosetsPage() {
       ================================= */}
 
       <Materials
-        eyebrow="Opciones y acabados"
-
         title="Detalles que completan tu clóset"
-
-        description="
-          Combinamos materiales, herrajes, iluminación
-          y una distribución interior adaptada a tus
-          necesidades de almacenamiento.
-        "
-
+        description="Combinamos materiales, herrajes, iluminación y una distribución interior adaptada a tus necesidades de almacenamiento."
         materials={closetMaterials}
       />
 
@@ -351,17 +254,9 @@ export default function ClosetsPage() {
       ================================= */}
 
       <Process
-        image="/galeria-closet.png"
-
-        imageAlt="
-          Proceso de diseño y fabricación de clóset a medida en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar un clóset a medida.
-        "
-
-        ctaLabel="Cotizar mi clóset"
+        image={processPhoto.image}
+        imageAlt={processPhoto.alt}
+        whatsappMessage="Hola, quisiera cotizar un clóset a medida."
       />
 
       {/* =================================
@@ -369,16 +264,8 @@ export default function ClosetsPage() {
       ================================= */}
 
       <ServiceFAQ
-        eyebrow="Preguntas frecuentes"
-
         title="Preguntas sobre nuestros clósets"
-
-        description="
-          Conoce más sobre el diseño, personalización,
-          fabricación e instalación de nuestros clósets
-          y soluciones de almacenamiento a medida.
-        "
-
+        description="Conoce más sobre el diseño, personalización, fabricación e instalación de nuestros clósets y soluciones de almacenamiento a medida."
         faqs={faqs}
       />
 
@@ -386,7 +273,7 @@ export default function ClosetsPage() {
           COTIZACIÓN
       ================================= */}
 
-      <Cotizar />
+      <Cotizar defaultProject="Clóset residencial" />
     </main>
   );
 }

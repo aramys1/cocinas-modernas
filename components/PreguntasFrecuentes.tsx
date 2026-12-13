@@ -1,6 +1,15 @@
+import ServiceFAQ from './ServiceFAQ';
 import JsonLd from './JsonLd';
 
 const faqs = [
+  {
+    question: '¿Qué necesitan para preparar una cotización?',
+    answer: 'Para empezar, cuéntanos dónde está el proyecto y qué necesitas. Una foto y medidas aproximadas nos ayudan a orientarte. Para calcular el precio revisamos el espacio en una visita, tomamos medidas y acordamos contigo el diseño y los acabados.',
+  },
+  {
+    question: '¿Qué métodos de pago aceptan?',
+    answer: 'Aceptamos efectivo, Yappy y transferencia bancaria.',
+  },
   {
     question: '¿Cuánto tiempo toma un proyecto?',
     answer:
@@ -9,7 +18,7 @@ const faqs = [
   {
     question: '¿Qué materiales utilizan en sus muebles?',
     answer:
-      'Trabajamos principalmente con aglomerado de melamina hidrófugo y diferentes opciones de colores, acabados y herrajes. Para los sobres de cocina se pueden utilizar cuarzo o granito según el proyecto.',
+      'Trabajamos principalmente con aglomerado de melamina hidrófugo y diferentes opciones de colores, acabados y herrajes. Para los sobres de cocina se pueden utilizar cuarzo, granito o piedra sinterizada según el proyecto.',
   },
   {
     question: '¿Qué áreas y servicios abarcan?',
@@ -19,7 +28,7 @@ const faqs = [
   {
     question: '¿Trabajan con diseños o renders previos?',
     answer:
-      'Sí. Cuando corresponde, podemos preparar diseños o renders para visualizar la propuesta antes de fabricar. Pueden tener un costo adicional según el proyecto. En las cocinas, el cliente debe aprobar el diseño antes de iniciar la fabricación.',
+      'Sí. Cuando corresponde, podemos preparar diseños o renders para visualizar la propuesta antes de fabricar. Normalmente se incluyen en el precio final, aunque las solicitudes especiales pueden tener un costo adicional. Son ilustrativos y pertenecen a Cocinas Modernas, salvo acuerdo distinto con el cliente. En las cocinas, el cliente debe aprobar el diseño antes de iniciar la fabricación.',
   },
   {
     question: '¿En qué zonas trabajan?',
@@ -35,7 +44,7 @@ const faqs = [
 
 export default function PreguntasFrecuentes() {
   return (
-    <section className="bg-[#F5F5F5] py-20 md:py-24">
+    <>
       <JsonLd
         data={{
           '@context': 'https://schema.org',
@@ -47,36 +56,7 @@ export default function PreguntasFrecuentes() {
           })),
         }}
       />
-      <div className="mx-auto max-w-[1584px] px-6 md:px-12">
-        <div className="mb-14 text-center">
-          <h2 className="section-title mb-5">Preguntas frecuentes</h2>
-          <p className="mx-auto max-w-2xl leading-relaxed text-gray-600">
-            Encuentra respuestas a las dudas más comunes sobre nuestros
-            materiales, tiempos de instalación y servicios.
-          </p>
-        </div>
-        <div className="grid items-start gap-5 md:grid-cols-2">
-          {faqs.map(({ question, answer }) => (
-            <details
-              key={question}
-              className="group overflow-hidden rounded-2xl bg-[#EFE7DA] shadow-sm"
-            >
-              <summary className="flex min-h-16 list-none items-center justify-between gap-4 px-6 py-5 font-semibold text-black">
-                {question}
-                <span
-                  aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#D9B37A] text-xl transition-transform group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="px-6 pb-6 leading-relaxed text-gray-700">
-                {answer}
-              </p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
+      <ServiceFAQ title="Preguntas frecuentes" faqs={faqs} />
+    </>
   );
 }

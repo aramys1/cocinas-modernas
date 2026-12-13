@@ -1,27 +1,14 @@
+import Link from 'next/link';
 import Image from 'next/image';
-
-import {
-  Droplets,
-  Square,
-  Gem,
-  Lightbulb,
-  Wrench,
-  Boxes,
-  type LucideIcon,
-} from 'lucide-react';
-
-import Reveal from '@/components/Reveal';
 
 export type MaterialItem = {
   title: string;
   description: string;
   image: string;
   alt?: string;
-  icon: LucideIcon;
 };
 
 type MaterialsProps = {
-  eyebrow?: string;
   title?: string;
   description?: string;
   materials?: MaterialItem[];
@@ -29,146 +16,83 @@ type MaterialsProps = {
 
 const defaultMaterials: MaterialItem[] = [
   {
-    title: 'Aglomerado Hidrófugo',
+    title: 'Aglomerado hidrófugo',
     description:
       'Tableros resistentes a la humedad para muebles de uso diario.',
     image: '/aglomerado-hidrofugo.png',
     alt: 'Aglomerado hidrófugo para fabricación de muebles a medida',
-    icon: Droplets,
   },
   {
     title: 'Sobres de granito',
-    description: 'Piedra natural de alta resistencia y elegancia.',
+    description: 'Piedra natural con variaciones de tono y veta.',
     image: '/granito.png',
     alt: 'Sobre de granito para cocinas a medida',
-    icon: Square,
   },
   {
     title: 'Sobres de cuarzo',
-    description: 'Superficies modernas con acabados premium.',
+    description: 'Superficies de cuarzo para el área de trabajo.',
     image: '/cuarzo.png',
     alt: 'Sobre de cuarzo para cocina moderna',
-    icon: Gem,
   },
   {
-    title: 'Luces LED decorativas',
-    description: 'Iluminación funcional para crear ambientes únicos.',
+    title: 'Iluminación LED',
+    description: 'Luz integrada bajo gabinetes y en repisas.',
     image: '/luces-led.png',
     alt: 'Iluminación LED integrada en muebles a medida',
-    icon: Lightbulb,
   },
   {
-    title: 'Herrajes premium',
-    description: 'Bisagras y accesorios de alta calidad.',
+    title: 'Herrajes',
+    description: 'Bisagras, brazos de apertura y rieles ocultos con opciones Blum.',
     image: '/herraje.png',
     alt: 'Herrajes para muebles fabricados a medida',
-    icon: Wrench,
   },
   {
-    title: 'Espacios funcionales',
-    description: 'Soluciones inteligentes para aprovechar cada rincón.',
+    title: 'Distribución interior',
+    description: 'Divisiones y repisas según lo que necesitas guardar.',
     image: '/espacios-funcionales.png',
     alt: 'Diseño funcional de muebles y almacenamiento',
-    icon: Boxes,
   },
 ];
 
 export default function Materials({
-  eyebrow = 'Materiales y acabados',
-  title = 'Materiales seleccionados para tu proyecto',
-  description = 'Seleccionamos materiales de calidad para crear muebles duraderos, funcionales y con acabados cuidadosamente trabajados.',
+  title = 'Materiales y acabados',
+  description,
   materials = defaultMaterials,
 }: MaterialsProps) {
-  const gridColumns =
-    materials.length >= 6
-      ? 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6'
-      : materials.length === 5
-        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
-        : materials.length === 4
-          ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
-          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+  const columns = materials.length === 6
+    ? 'md:grid-cols-3 xl:grid-cols-6'
+    : 'lg:grid-cols-4';
 
   return (
-    <section className="bg-[#f8f8f8] py-20 md:py-24">
-      <div className="mx-auto max-w-[1584px] px-6 md:px-12">
-        {/* HEADER */}
-        <Reveal>
-          <div className="mb-14 text-center">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#816037]">
-              {eyebrow}
+    <section className="site-width py-14 md:py-20">
+      <h2 className="section-title max-w-4xl">{title}</h2>
+      {description && (
+        <p className="mt-4 max-w-2xl leading-relaxed text-muted">{description}</p>
+      )}
+      <ul className={`mt-8 grid gap-x-4 gap-y-8 min-[370px]:grid-cols-2 md:gap-x-6 ${columns}`}>
+        {materials.map((item) => (
+          <li key={item.title}>
+            <div className="relative aspect-[3/2] overflow-hidden rounded-sm bg-paper">
+              <Image
+                src={item.image}
+                alt={item.alt ?? item.title}
+                fill
+                sizes={materials.length === 6
+                  ? '(min-width: 1280px) 230px, (min-width: 768px) 30vw, (min-width: 370px) 45vw, 90vw'
+                  : '(min-width: 1024px) 350px, (min-width: 370px) 45vw, 90vw'}
+                className="object-cover"
+              />
+            </div>
+            <h3 className="mt-4 text-lg leading-tight font-semibold md:text-xl">
+              {item.title}
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {item.description}
             </p>
-
-            <h2
-              className="mx-auto max-w-4xl text-black section-title"
-              style={{
-                fontFamily: 'var(--font-display)',
-              }}
-            >
-              {title}
-            </h2>
-
-            <div className="mx-auto mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-gray-600 md:text-base">
-              {description}
-            </p>
-          </div>
-        </Reveal>
-
-        {/* GRID */}
-        <div
-          className={`
-            grid
-            gap-5
-            ${gridColumns}
-          `}
-        >
-          {materials.map((item, index) => (
-            <Reveal key={item.title} delay={index * 120} className="h-full">
-              <article className="group h-full overflow-hidden rounded-3xl bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl">
-                {/* IMAGEN */}
-                <div className="relative h-[170px] overflow-hidden">
-                  <Image
-                    src={item.image}
-                    alt={item.alt ?? item.title}
-                    fill
-                    sizes={
-                      materials.length >= 6
-                        ? '(max-width: 639px) 100vw, (max-width: 767px) 50vw, (max-width: 1279px) 33vw, 240px'
-                        : '(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 350px'
-                    }
-                    className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-
-                  <div className="absolute inset-0 bg-black/10" />
-                </div>
-
-                {/* ICONO */}
-                <div className="relative flex justify-center">
-                  <div className="absolute -top-7 z-10 flex h-14 w-14 items-center justify-center rounded-full border-4 border-white bg-[#D9B37A] shadow-lg">
-                    <item.icon
-                      size={24}
-                      strokeWidth={1.8}
-                      className="text-black"
-                    />
-                  </div>
-                </div>
-
-                {/* CONTENIDO */}
-                <div className="px-5 pb-8 pt-12 text-center">
-                  <h3 className="mb-3 text-lg font-bold leading-tight text-black">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-sm leading-relaxed text-gray-600">
-                    {item.description}
-                  </p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ul>
+      <Link href="/materiales" className="text-link mt-6">Comparar y guardar materiales y herrajes</Link>
     </section>
   );
 }

@@ -1,7 +1,9 @@
-import Image from 'next/image';
-import { pageMetadata } from '@/lib/seo';
-import { siteConfig } from '@/lib/site-config';
 import Link from 'next/link';
+import Transformation from '@/components/Transformation';
+import { projectPhoto } from '@/data/projects';
+import { pageMetadata } from '@/lib/seo';
+import HomeHero from '@/components/HomeHero';
+import { HeroLayout } from '@/components/ServiceHero';
 
 import Benefits from '@/components/Benefits';
 import Process from '@/components/Process';
@@ -9,90 +11,59 @@ import Galeria from '@/components/Galeria';
 import Materials from '@/components/Materials';
 import PreguntasFrecuentes from '@/components/PreguntasFrecuentes';
 import Cotizar from '@/components/Cotizar';
-import Reveal from '@/components/Reveal';
+
+const cover = projectPhoto('cocina-isla-ventana-gabinetes-veteados');
+const slides = [
+  cover,
+  projectPhoto('centro-tv-repisas-doradas-chimenea'),
+  projectPhoto('salon-sillones-pedicura'),
+].map(({ category, image, alt, position }) => ({
+  category,
+  image,
+  imageAlt: alt,
+  imagePosition: category === 'cocinas' ? '65% 50%' : position,
+}));
+const processPhoto = projectPhoto('cocina-barra-lamparas-colgantes');
 
 export const metadata = pageMetadata(
   'Muebles a medida en Panamá',
   'Diseño, fabricación e instalación de cocinas, clósets, muebles de TV y mobiliario a medida. Panamá Oeste, con servicio en todo Panamá.',
   '/',
+  cover.image,
+  cover.alt,
 );
 
 export default function Home() {
   return (
     <main id="contenido" tabIndex={-1}>
-      {/* HERO */}
-      <section className="relative min-h-[100svh] overflow-hidden">
-        {/* IMAGEN DE FONDO */}
-        <Image
-          src="/cocina-gris-hero.png"
-          alt="Cocina gris con mobiliario a medida"
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-center"
-        />
+      <HeroLayout
+        title="Muebles a medida en Panamá"
+        description="Diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV a la medida de tu espacio."
+        whatsappMessage="Hola, quisiera cotizar muebles a medida."
+      >
+        <HomeHero slides={slides} />
+      </HeroLayout>
 
-        {/* DEGRADADO DE IZQUIERDA A DERECHA */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(0,0,0,0.98) 0%, rgba(0,0,0,0.88) 25%, rgba(0,0,0,0.55) 50%, rgba(0,0,0,0.12) 75%, rgba(0,0,0,0) 100%)',
-          }}
-        />
-
-        <div
-          className="absolute inset-0 bg-black/25 sm:bg-transparent"
-          aria-hidden="true"
-        />
-
-        {/* CONTENIDO DEL HERO */}
-        <div className="relative z-10 flex min-h-[100svh] items-center py-28">
-          <div className="mx-auto w-full max-w-[1584px] px-6 md:px-12">
-            <div className="max-w-3xl">
-              {/* TÍTULO */}
-              <Reveal delay={100}>
-                <h1 className="max-w-3xl font-serif tracking-tight text-white page-title">
-                  Diseño y Fabricación
-                  <span className="block">de Muebles a Medida en Panamá</span>
-                </h1>
-              </Reveal>
-
-              {/* LÍNEA DECORATIVA */}
-              <Reveal delay={250}>
-                <div className="mb-8 mt-8 h-[3px] w-20 bg-white" />
-              </Reveal>
-
-              {/* TEXTO */}
-              <Reveal delay={400}>
-                <p className="max-w-xl text-lg leading-relaxed text-white/85 md:text-2xl">
-                  Diseñamos y fabricamos muebles a medida para crear espacios
-                  únicos, funcionales y adaptados a tu estilo.
-                </p>
-              </Reveal>
-
-              {/* BOTÓN */}
-              <Reveal delay={550}>
-                <div className="mt-10">
-                  <Link
-                    href={siteConfig.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-xl bg-white px-8 py-4 text-base font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:bg-neutral-200 md:text-lg"
-                  >
-                    Cotizar mi proyecto
-                  </Link>
-                </div>
-              </Reveal>
-            </div>
+      <Galeria />
+      <section className="bg-paper">
+        <div className="site-width grid gap-6 py-12 md:grid-cols-2 md:py-16">
+          <div>
+            <h2 className="section-title">Más de 20 años en remodelaciones</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-muted">Con personal propio y maquinaria especializada, trabajamos en sitio para ajustar los muebles a las paredes de tu espacio.</p>
+            <Link href="/nosotros" className="text-link mt-2">Conoce al equipo y nuestra forma de trabajar</Link>
+          </div>
+          <div className="flex flex-col justify-center divide-y divide-walnut/20">
+            {[['muebles-de-bano', 'Muebles de baño'], ['mobiliario-comercial', 'Mobiliario comercial'], ['muebles-de-oficina', 'Muebles de oficina']].map(([slug, label]) => (
+              <Link key={slug} href={'/' + slug} className="flex items-center justify-between py-4 font-display text-2xl hover:text-brass">
+                {label}<span aria-hidden="true">↗</span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
-
-      {/* SECCIONES */}
-      <Galeria />
+      <Transformation />
       <Benefits />
-      <Process />
+      <Process image={processPhoto.image} imageAlt={processPhoto.alt} />
       <Materials />
       <PreguntasFrecuentes />
       <Cotizar />

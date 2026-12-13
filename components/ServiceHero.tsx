@@ -1,114 +1,121 @@
-import { whatsappLink } from '@/lib/site-config';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { whatsappLink } from '@/lib/site-config';
 
-import { ArrowUpRight } from 'lucide-react';
+const pairSizes =
+  '(min-width: 1584px) 420px, (min-width: 1024px) 28vw, (min-width: 768px) calc(50vw - 54px), calc(50vw - 28px)';
 
-import Reveal from '@/components/Reveal';
-
-type ServiceHeroProps = {
-  eyebrow: string;
+type HeroCopy = {
   title: string;
   description: string;
-  image: string;
-  imageAlt: string;
-  whatsappMessage: string;
-  projectsHref?: string;
-  ctaLabel?: string;
+  whatsappMessage?: string;
 };
 
-export default function ServiceHero({
-  eyebrow,
+export type HeroPhotos = {
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
+  companion?: { image: string; alt: string };
+};
+
+export function HeroLayout({
   title,
   description,
-  image,
-  imageAlt,
   whatsappMessage,
-  projectsHref,
-  ctaLabel = 'Cotizar mi proyecto',
-}: ServiceHeroProps) {
-  const whatsappUrl = whatsappLink(whatsappMessage);
-
+  children,
+}: HeroCopy & { children: ReactNode }) {
   return (
-    <section className="relative min-h-[82svh] overflow-hidden bg-black">
-      {/* IMAGEN */}
-      <Image
-        src={image}
-        alt={imageAlt}
-        fill
-        preload
-        sizes="100vw"
-        className="object-cover"
-      />
-
-      {/* OVERLAY */}
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/65 to-black/15" />
-
-      {/* CONTENIDO */}
-      <div className="relative z-10 mx-auto flex min-h-[82svh] max-w-[1584px] items-center px-6 py-28 md:px-12">
-        <div className="max-w-3xl">
-          {/* TEXTO SUPERIOR */}
-          <Reveal delay={100}>
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-[#D9B37A]">
-              {eyebrow}
-            </p>
-          </Reveal>
-
-          {/* TITULO */}
-          <Reveal delay={220}>
-            <h1
-              className="max-w-3xl tracking-tight text-white page-title"
-              style={{
-                fontFamily: 'var(--font-display)',
-              }}
+    <section
+      aria-labelledby="inicio-titulo"
+      className="bg-paper pb-6 pt-24 md:pb-9 md:pt-28"
+    >
+      <div className="site-width grid gap-6 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:items-center lg:gap-12">
+        <div className="hero-copy min-w-0 lg:py-6">
+          <h1 id="inicio-titulo" className="page-title max-w-xl">
+            {title}
+          </h1>
+          <p className="mt-4 max-w-md text-base leading-relaxed text-[#4d4943] sm:text-lg lg:mt-6">
+            {description}
+          </p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 lg:mt-8">
+            <a
+              href={whatsappLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-primary"
             >
-              {title}
-            </h1>
-          </Reveal>
-
-          {/* LINEA */}
-          <Reveal delay={360}>
-            <div className="my-7 h-[2px] w-20 bg-[#D9B37A]" />
-          </Reveal>
-
-          {/* DESCRIPCION */}
-          <Reveal delay={480}>
-            <p className="max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
-              {description}
-            </p>
-          </Reveal>
-
-          {/* BOTONES */}
-          <Reveal delay={620}>
-            <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-              {/* WHATSAPP */}
-              <Link
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-3 rounded-xl bg-[#D9B37A] px-7 py-4 font-semibold text-black transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#C9A66B]"
-              >
-                {ctaLabel}
-
-                <ArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
-
-              {/* VER PROYECTOS */}
-              {projectsHref && (
-                <Link
-                  href={projectsHref}
-                  className="inline-flex items-center gap-2 px-2 py-3 font-semibold text-white transition-colors duration-300 hover:text-[#D9B37A]"
-                >
-                  Ver nuestros proyectos
-                </Link>
-              )}
-            </div>
-          </Reveal>
+              Cotizar por WhatsApp
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+            <a href="#cotizar" className="text-link">
+              Usar formulario
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
+        {children}
       </div>
     </section>
+  );
+}
+
+export function HeroImages({
+  image, imageAlt, imagePosition, companion, preload = false,
+}: HeroPhotos & { preload?: boolean }) {
+  return (
+    <div className={companion ? 'grid h-full grid-cols-2 gap-2 md:gap-3' : 'h-full'}>
+      <div className="relative h-full overflow-hidden rounded-sm bg-[#ded6cb]">
+        <Image
+          src={image}
+          alt={imageAlt}
+          quality={85}
+          fill
+          style={{ objectPosition: imagePosition }}
+          preload={preload}
+          loading={preload ? undefined : 'eager'}
+          sizes={companion ? pairSizes : '(min-width: 1584px) 850px, (min-width: 1024px) 56vw, (min-width: 768px) calc(100vw - 96px), calc(100vw - 40px)'}
+          className="object-cover"
+        />
+      </div>
+      {companion && (
+        <div className="relative overflow-hidden rounded-sm bg-[#ded6cb]">
+          <Image
+            src={companion.image}
+            alt={companion.alt}
+            quality={85}
+            fill
+            loading="eager"
+            sizes={pairSizes}
+            className="object-cover"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function ServiceHero({
+  title, description, whatsappMessage, projectsHref, projectsLabel, ...photos
+}: HeroCopy & HeroPhotos & { projectsHref: string; projectsLabel: string }) {
+  return (
+    <HeroLayout title={title} description={description} whatsappMessage={whatsappMessage}>
+      <figure>
+        <div className={photos.companion ? 'aspect-[4/3]' : 'aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/3]'}>
+          <HeroImages {...photos} preload />
+        </div>
+        <figcaption className="mt-1">
+          <Link
+            href={projectsHref}
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#42342a] underline-offset-4 hover:underline"
+          >
+            {projectsLabel}
+            <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
+        </figcaption>
+      </figure>
+    </HeroLayout>
   );
 }

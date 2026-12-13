@@ -39,6 +39,11 @@ export const sitePaths = [
   '/closets',
   '/centros-de-tv',
   '/remodelaciones',
+  '/muebles-de-bano',
+  '/mobiliario-comercial',
+  '/muebles-de-oficina',
+  '/materiales',
+  '/nosotros',
 ] as const;
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();
 export const whatsappLink = (message?: string) =>

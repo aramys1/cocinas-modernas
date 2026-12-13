@@ -1,9 +1,17 @@
-﻿# Añadir un proyecto en menos de 5 minutos
+# Incorporar fotografías al portafolio
 
-1. Copia tu foto WebP a `public/proyectos/`. Crea la carpeta si no existe. Usa un nombre sencillo, por ejemplo `cocina-nueva.webp`, sin espacios y con las mismas mayúsculas/minúsculas que usarás en el código. Exporta una imagen de buena calidad de unos 1600–2000 px de ancho; evita subir el original de cámara de muchos megabytes.
-2. Abre **`data/projects.ts`** y añade un objeto dentro de `projects`. No necesitas modificar ninguna página.
+1. Guarda los originales en `imagenes-originales/` y ejecuta `node scripts/process-photos.mjs` desde la raíz. Las fotos nuevas quedan pendientes en `inventario-fotos.json`. Revisa el encuadre, los reflejos, los nombres de archivo y la privacidad antes de compartir el inventario o publicar.
+2. En la entrada elegida añade `archivo` (nombre WebP único en minúsculas y guiones), `ubicacion` (lista de secciones, por ejemplo ["galería", "inicio: portada"]) y elimina el motivo de exclusión si lo tenía. El sufijo «portada» reserva mayor resolución. Opcionalmente usa `sombras` (0 sin ajuste, 10 para un realce suave) y `recorte` con left, top, width y height en píxeles tras orientar.
+3. Añade la ficha en `data/projects.ts` con la ruta /proyectos/nombre.webp. Para otras vistas del mismo trabajo usa `views: [{ image, alt }]` en la ficha. Asigna un alt diferente por toma y describe solo detalles comprobables.
+4. Repite el comando y ejecuta `npm.cmd run check:projects`. Sharp genera los archivos y completa medidas, pesos y textos del inventario. Se omiten exportaciones idénticas por firma. Usa `--force` para regenerarlas. La compilación solo valida el catálogo. Si retiras una foto revisa manualmente las referencias y la copia pública, el script no borra archivos.
 
-Este es un ejemplo real del catálogo actual:
+### Ajustes opcionales
+
+- `nitidez` controla el radio en píxeles del enfoque de Sharp tras redimensionar. Empieza con 1 y compara los bordes a tamaño real. Omite el campo en tomas nítidas.
+- `mascaras` admite rectángulos `[x, y, ancho, alto]` para difuminar retratos impresos. Las coordenadas se toman en una vista previa orientada de 600 px de ancho, antes del recorte. Un quinto elemento `"plano"` interpola entre las franjas superior e inferior de una superficie lisa. Para un espejo circular usa `[centroX, centroY, radio]` como quinto elemento. Verifica las zonas de muestra y los límites a tamaño completo. Mantén las máscaras fuera del mobiliario.
+- Revisa cada exportación antes de integrarla. Si cambias el encuadre de origen, vuelve a medir las máscaras.
+
+Ejemplo de estructura para una ficha destacada
 
 ```ts
 {
@@ -33,14 +41,13 @@ Para un proyecto nuevo, copia la estructura y cambia `id` por uno único, `title
 
 Los datos opcionales se omiten si no los conoces. El visor no muestra títulos vacíos. `homeImage` y `homeAlt` conservan una imagen alternativa existente en Inicio; normalmente **no necesitas usarlos**. No borres los renders o imágenes actuales sin una sustitución adecuada. Una imagen en `public` es accesible mediante su URL incluso si el proyecto tiene `published: false`; no subas información privada.
 
-3. Comprueba y publica:
+## Comprobación local
 
-```bash
-npm run lint
-npm run build
-git add public/proyectos data/projects.ts
-git commit -m "content: add project"
-git push
+```powershell
+npm.cmd run lint
+npm.cmd test
+npm.cmd run build
+npx.cmd --no-install tsc --noEmit
 ```
 
-El build comprueba automáticamente IDs, categorías e imágenes del catálogo. Con el repositorio conectado a tu hosting, el push activa el despliegue según su configuración. Sin despliegue automático, solicita un redeploy desde tu hosting.
+La publicación requiere autorización explícita.

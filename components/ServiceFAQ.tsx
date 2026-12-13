@@ -1,4 +1,4 @@
-import Reveal from '@/components/Reveal';
+import { Plus } from 'lucide-react';
 
 export type FAQItem = {
   question: string;
@@ -6,63 +6,38 @@ export type FAQItem = {
 };
 
 type ServiceFAQProps = {
-  eyebrow: string;
   title: string;
-  description: string;
+  description?: string;
   faqs: FAQItem[];
 };
 
 export default function ServiceFAQ({
-  eyebrow,
   title,
   description,
   faqs,
 }: ServiceFAQProps) {
   return (
-    <section className="bg-white py-20 md:py-24">
-      <div className="mx-auto max-w-[1100px] px-6 md:px-12">
-        <Reveal>
-          <div className="mb-12 text-center">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#816037]">
-              {eyebrow}
+    <section className="site-width grid gap-7 py-14 md:py-20 lg:grid-cols-[2fr_3fr] lg:gap-16">
+      <div>
+        <h2 className="section-title">{title}</h2>
+        {description && (
+          <p className="mt-4 max-w-xl leading-relaxed text-muted">
+            {description}
+          </p>
+        )}
+      </div>
+      <div className="divide-y divide-[#d8d1c8] border-y border-[#d8d1c8]">
+        {faqs.map(({ question, answer }) => (
+          <details key={question} className="group">
+            <summary className="flex min-h-14 list-none items-center justify-between gap-4 py-5 font-semibold hover:text-brass md:text-lg">
+              {question}
+              <Plus className="shrink-0 text-brass transition-transform group-open:rotate-45" size={21} aria-hidden="true" />
+            </summary>
+            <p className="max-w-3xl pb-6 leading-relaxed text-muted md:pr-10">
+              {answer}
             </p>
-
-            <h2
-              className="text-black section-title"
-              style={{
-                fontFamily: 'var(--font-display)',
-              }}
-            >
-              {title}
-            </h2>
-
-            <div className="mx-auto mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-600">
-              {description}
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="divide-y divide-gray-200 border-y border-gray-200">
-          {faqs.map((faq, index) => (
-            <Reveal key={faq.question} delay={index * 100}>
-              <details className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold text-black md:text-xl">
-                  {faq.question}
-
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-300 text-lg font-normal transition-transform duration-300 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-
-                <p className="max-w-3xl pb-6 pr-10 leading-relaxed text-gray-600">
-                  {faq.answer}
-                </p>
-              </details>
-            </Reveal>
-          ))}
-        </div>
+          </details>
+        ))}
       </div>
     </section>
   );

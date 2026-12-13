@@ -1,14 +1,12 @@
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { serviceProjects } from '@/data/projects';
+import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
-
-import { Layers, Lightbulb, Wrench, Boxes } from 'lucide-react';
 
 import ServiceHero from '@/components/ServiceHero';
 
 import ServiceProjects from '@/components/ServiceProjects';
 
-import ServiceBenefits from '@/components/ServiceBenefits';
+import ServiceGuide, { type GuideOption } from '@/components/ServiceGuide';
 
 import ServiceFAQ, { type FAQItem } from '@/components/ServiceFAQ';
 
@@ -16,13 +14,16 @@ import Materials, { type MaterialItem } from '@/components/Materials';
 
 import Process from '@/components/Process';
 import Cotizar from '@/components/Cotizar';
-import Reveal from '@/components/Reveal';
+
+const cover = projectPhoto('centro-tv-repisas-doradas-chimenea');
+const processPhoto = projectPhoto('mueble-tv-listones-asimetricos');
 
 export const metadata = pageMetadata(
   'Centros de Entretenimiento a Medida en Panamá',
   'Diseño y fabricación de centros de entretenimiento y muebles de TV a medida en Panamá. Diseños modernos, funcionales y adaptados a cada espacio.',
   '/centros-de-tv',
-  '/centro-entretenimiento-gris.png',
+  cover.image,
+  cover.alt,
 );
 
 /* =================================
@@ -32,29 +33,34 @@ export const metadata = pageMetadata(
 const tvProjects = serviceProjects('centros-de-tv');
 
 /* =================================
-   BENEFICIOS
+   GUÍA DEL PROYECTO
 ================================= */
 
-const benefits = [
+const guideOptions: GuideOption[] = [
   {
-    title: 'Diseño adaptado a tu pared',
-
+    title: 'Mueble suspendido',
     description:
-      'Diseñamos el mueble según las dimensiones de la pared, el tamaño del televisor y la distribución general del espacio.',
+      'Si quieres dejar libre el piso, podemos evaluar un módulo suspendido. Comparamos el ancho de la pantalla con el espacio entre puertas y esquinas, y revisamos la pared antes de definir los anclajes.',
+    links: [
+      { topic: 'Suspendidos', label: 'Ver muebles suspendidos' },
+    ],
   },
-
   {
-    title: 'Organización y almacenamiento',
-
+    title: 'Panelado y conexiones',
     description:
-      'Integramos módulos, gavetas, repisas y espacios para equipos electrónicos sin perder una apariencia limpia y ordenada.',
+      'Un panel continuo puede integrar el cableado. Los listones ayudan a enmarcar la pantalla o delimitar una zona lateral. Cuéntanos dónde van la barra de sonido y las consolas para prever acceso a sus conexiones.',
+    links: [
+      { topic: 'Con listones', label: 'Ver paneles con listones' },
+    ],
   },
-
   {
-    title: 'Acabados personalizados',
-
+    title: 'Repisas e iluminación',
     description:
-      'Podemos combinar colores, texturas, panelados e iluminación para crear un centro de entretenimiento integrado al ambiente.',
+      'Piensa qué objetos quieres exhibir y cuáles prefieres guardar. Podemos combinar repisas iluminadas con gavetas para controles y compartimentos para los equipos.',
+    links: [
+      { topic: 'Con iluminación', label: 'Ver muebles iluminados' },
+      { topic: 'Con chimenea', label: 'Ver diseños con chimenea' },
+    ],
   },
 ];
 
@@ -72,8 +78,6 @@ const tvMaterials: MaterialItem[] = [
     image: '/aglomerado-hidrofugo.png',
 
     alt: 'Panelados para centro de entretenimiento a medida en Panamá',
-
-    icon: Layers,
   },
 
   {
@@ -85,8 +89,6 @@ const tvMaterials: MaterialItem[] = [
     image: '/luces-led.png',
 
     alt: 'Iluminación LED en centro de entretenimiento moderno',
-
-    icon: Lightbulb,
   },
 
   {
@@ -98,8 +100,6 @@ const tvMaterials: MaterialItem[] = [
     image: '/herraje.png',
 
     alt: 'Herrajes para muebles de televisión y centros de entretenimiento',
-
-    icon: Wrench,
   },
 
   {
@@ -111,8 +111,6 @@ const tvMaterials: MaterialItem[] = [
     image: '/espacios-funcionales.png',
 
     alt: 'Almacenamiento integrado en centro de entretenimiento a medida',
-
-    icon: Boxes,
   },
 ];
 
@@ -163,7 +161,7 @@ const faqs: FAQItem[] = [
       '¿Puedo ver un diseño antes de fabricar el centro de entretenimiento?',
 
     answer:
-      'Sí. Podemos trabajar con diseños o representaciones visuales para definir la distribución, proporciones, panelados, iluminación y almacenamiento antes de iniciar la fabricación.',
+      'Podemos preparar un render ilustrativo según el proyecto. Suele incluirse en el precio final. Si tu solicitud requiere trabajo adicional, revisamos el costo contigo antes de prepararlo.',
   },
 
   {
@@ -214,120 +212,30 @@ export default function CentrosDeTVPage() {
       ================================= */}
 
       <ServiceHero
-        eyebrow="Diseño · Fabricación · Instalación"
-
         title="Centros de entretenimiento a medida en Panamá"
-
-        description="
-          Diseñamos y fabricamos muebles de TV personalizados
-          que combinan almacenamiento, diseño y funcionalidad
-          para crear espacios modernos y organizados.
-        "
-
-        image="/centro-entretenimiento-gris.png"
-
-        imageAlt="
-          Centro de entretenimiento moderno fabricado a medida en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar un centro de entretenimiento a medida.
-        "
-
-        ctaLabel="Cotizar mi centro de TV"
-
+        description="Diseñamos muebles de TV con paneles, iluminación y espacio para tus equipos electrónicos."
+        image={cover.image}
+        imageAlt={cover.alt}
+        whatsappMessage="Hola, quisiera cotizar un centro de entretenimiento a medida."
         projectsHref="#proyectos"
+        projectsLabel="Ver proyectos de TV"
       />
-
-      {/* =================================
-          INTRODUCCIÓN
-      ================================= */}
-
-      <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto grid max-w-[1584px] grid-cols-1 gap-10 px-6 md:px-12 lg:grid-cols-2 lg:gap-20 lg:px-12">
-          {/* IZQUIERDA */}
-          <Reveal>
-            <div>
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#816037]">
-                Diseño para tu sala
-              </p>
-
-              <h2
-                className="max-w-xl text-black section-title"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                }}
-              >
-                Más que un mueble para el televisor
-              </h2>
-
-              <div className="mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-            </div>
-          </Reveal>
-
-          {/* DERECHA */}
-          <Reveal delay={180} direction="right">
-            <div className="flex h-full flex-col justify-center gap-5 text-base leading-relaxed text-gray-600 md:text-lg">
-              <p>
-                Un centro de entretenimiento a medida puede convertirse en uno
-                de los elementos principales de una sala, integrando el
-                televisor con almacenamiento y detalles decorativos.
-              </p>
-
-              <p>
-                Diseñamos cada mueble considerando el tamaño de la pared, las
-                dimensiones del televisor, los equipos electrónicos y la
-                distribución general del espacio.
-              </p>
-
-              <p>
-                El resultado es un diseño integrado al ambiente, con módulos,
-                panelados e iluminación que ayudan a mantener el espacio
-                organizado y visualmente limpio.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* =================================
-          PROYECTOS
-      ================================= */}
 
       <ServiceProjects
-        eyebrow="Proyectos realizados"
-
-        title="Centros de entretenimiento diseñados a medida"
-
-        description="
-          Explora algunos de nuestros muebles de TV y
-          centros de entretenimiento. Abre cada fotografía
-          para observar los detalles y cotizar un diseño similar.
-        "
-
+        title="Proyectos de centros de TV"
         projects={tvProjects}
-
         galleryHref="/galeria?categoria=centros-de-tv"
-
-        galleryLabel="Ver más centros de entretenimiento"
       />
 
       {/* =================================
-          BENEFICIOS
+          GUÍA DEL PROYECTO
       ================================= */}
 
-      <ServiceBenefits
-        eyebrow="Diseño personalizado"
-
-        title="Una solución que forma parte de tu espacio"
-
-        description="
-          Cada centro de entretenimiento se diseña pensando
-          tanto en la apariencia como en la organización y
-          funcionalidad del área.
-        "
-
-        benefits={benefits}
+      <ServiceGuide
+        category="centros-de-tv"
+        title="Planifica tu pared de TV"
+        introduction="Además de la diagonal en pulgadas, anota el ancho y alto reales del televisor. Una foto frontal de la pared nos ayuda a ubicar las tomas, las ventanas y los equipos."
+        options={guideOptions}
       />
 
       {/* =================================
@@ -335,16 +243,8 @@ export default function CentrosDeTVPage() {
       ================================= */}
 
       <Materials
-        eyebrow="Diseño y acabados"
-
         title="Panelados, iluminación y almacenamiento"
-
-        description="
-          Combinamos mobiliario, panelados, iluminación
-          y soluciones de almacenamiento para crear un
-          centro de entretenimiento integrado al espacio.
-        "
-
+        description="Puedes combinar paneles lisos con listones, elegir el tono del módulo bajo y definir dónde quieres luz de acento."
         materials={tvMaterials}
       />
 
@@ -353,17 +253,9 @@ export default function CentrosDeTVPage() {
       ================================= */}
 
       <Process
-        image="/galeria-tv.jpeg"
-
-        imageAlt="
-          Proceso de diseño y fabricación de centro de entretenimiento a medida en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar un centro de entretenimiento a medida.
-        "
-
-        ctaLabel="Cotizar mi centro de TV"
+        image={processPhoto.image}
+        imageAlt={processPhoto.alt}
+        whatsappMessage="Hola, quisiera cotizar un centro de entretenimiento a medida."
       />
 
       {/* =================================
@@ -371,15 +263,8 @@ export default function CentrosDeTVPage() {
       ================================= */}
 
       <ServiceFAQ
-        eyebrow="Preguntas frecuentes"
-
         title="Preguntas sobre nuestros centros de entretenimiento"
-
-        description="
-          Algunas respuestas útiles antes de comenzar
-          el diseño de tu mueble de TV a medida.
-        "
-
+        description="Algunas respuestas útiles antes de comenzar el diseño de tu mueble de TV a medida."
         faqs={faqs}
       />
 
@@ -387,7 +272,7 @@ export default function CentrosDeTVPage() {
           COTIZAR
       ================================= */}
 
-      <Cotizar />
+      <Cotizar defaultProject="Centro de entretenimiento" />
     </main>
   );
 }

@@ -1,50 +1,34 @@
 import { whatsappLink } from '@/lib/site-config';
 import Image from 'next/image';
-import Link from 'next/link';
-
-import {
-  Ruler,
-  Calculator,
-  CheckSquare,
-  Settings,
-  Truck,
-  ArrowUpRight,
-} from 'lucide-react';
-
-import Reveal from '@/components/Reveal';
+import { ArrowUpRight } from 'lucide-react';
 
 const steps = [
   {
     number: '01',
-    icon: Ruler,
     title: 'Medición del espacio',
     description:
       'Evaluamos el espacio y tomamos medidas para planificar el diseño y la instalación.',
   },
   {
     number: '02',
-    icon: Calculator,
     title: 'Cotización personalizada',
     description:
       'Te presentamos el diseño, materiales y presupuesto adaptado a tu proyecto.',
   },
   {
     number: '03',
-    icon: CheckSquare,
     title: 'Aprobación y pago',
     description:
       'Ajustamos los detalles finales, apruebas el proyecto y confirmas tu pedido.',
   },
   {
     number: '04',
-    icon: Settings,
     title: 'Fabricación',
     description:
-      'Fabricamos cada módulo con precisión utilizando materiales de alta calidad.',
+      'Normalmente trabajamos en sitio para ajustar los módulos a los ángulos y desniveles de cada pared.',
   },
   {
     number: '05',
-    icon: Truck,
     title: 'Instalación final',
     description:
       'Instalamos tus muebles y completamos los trabajos contemplados en el alcance acordado.',
@@ -55,114 +39,52 @@ type ProcessProps = {
   image?: string;
   imageAlt?: string;
   whatsappMessage?: string;
-  ctaLabel?: string;
 };
 
 export default function Process({
   image = '/process.png',
-  imageAlt = 'Proceso de fabricación de muebles a medida en Panamá',
+  imageAlt = 'Cocina con gabinetes en acabado madera',
   whatsappMessage = 'Hola, quisiera cotizar un trabajo de ebanistería.',
-  ctaLabel = 'Cotizar mi proyecto',
 }: ProcessProps) {
-  const whatsappUrl = whatsappLink(whatsappMessage);
-
   return (
-    <section className="bg-[#F5F5F5] py-20 md:py-24">
-      <div className="mx-auto max-w-[1584px]">
-        {/* GRID PRINCIPAL */}
-        <div className="grid grid-cols-1 items-stretch lg:min-h-[850px] lg:grid-cols-2">
-          {/* LADO IZQUIERDO */}
-          <div className="flex flex-col justify-center px-6 md:px-12">
-            {/* ENCABEZADO */}
-            <Reveal delay={100}>
-              <div className="mb-10">
-                <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-[#816037]">
-                  Cómo trabajamos
-                </p>
-
-                <h2 className="max-w-lg text-black section-title">
-                  Un proceso simple y transparente
-                </h2>
-
-                <div className="mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-              </div>
-            </Reveal>
-
-            {/* PASOS */}
-            <div className="flex flex-col gap-5">
-              {steps.map((step, index) => (
-                <Reveal key={step.number} delay={200 + index * 140}>
-                  <div className="flex items-start gap-3 sm:items-center sm:gap-4">
-                    {/* NÚMERO */}
-                    <div className="flex h-[54px] min-w-[54px] items-center justify-center rounded-full bg-[#D9B37A] text-sm font-bold text-black shadow-md">
-                      {step.number}
-                    </div>
-
-                    {/* ESPACIO */}
-
-                    {/* ICONO */}
-                    <div className="hidden w-8 shrink-0 justify-center sm:flex">
-                      <step.icon
-                        size={32}
-                        strokeWidth={1.7}
-                        className="text-black"
-                      />
-                    </div>
-
-                    {/* ESPACIO */}
-
-                    {/* TEXTO */}
-                    <div className="max-w-md">
-                      <h3 className="mb-1 text-lg font-bold text-black">
-                        {step.title}
-                      </h3>
-
-                      <p className="text-sm leading-relaxed text-gray-600">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-
-            {/* BOTÓN */}
-            <Reveal delay={950}>
-              <div className="mt-12">
-                <Link
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-3 rounded-xl bg-[#D9B37A] px-7 py-4 text-base font-semibold text-black shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#C9A66B] hover:shadow-md md:text-lg"
-                >
-                  {ctaLabel}
-
-                  <ArrowUpRight
-                    size={20}
-                    strokeWidth={1.8}
-                    className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </Link>
-
-                <p className="mt-3 text-sm text-gray-500">
-                  Cuéntanos sobre tu proyecto y solicita una cotización.
-                </p>
-              </div>
-            </Reveal>
-          </div>
-
-          {/* IMAGEN DERECHA */}
-          <Reveal delay={250} className="h-full">
-            <div className="relative mt-14 h-[400px] lg:mt-0 lg:h-full">
-              <Image
-                src={image}
-                alt={imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-          </Reveal>
+    <section className="bg-paper py-14 md:py-20">
+      <div className="site-width grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className="relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-sm lg:aspect-[4/5] lg:max-w-none">
+          <Image
+            src={image}
+            alt={imageAlt}
+            quality={85}
+            fill
+            sizes="(min-width: 1584px) 715px, (min-width: 1024px) 46vw, (min-width: 600px) 560px, calc(100vw - 40px)"
+            className="object-cover"
+          />
+        </div>
+        <div>
+          <h2 className="section-title">Cómo trabajamos</h2>
+          <ol className="mt-7 space-y-5 md:mt-9">
+            {steps.map((step) => (
+              <li key={step.number} className="flex items-baseline gap-4 md:gap-6">
+                <span aria-hidden="true" className="shrink-0 font-display text-xl font-medium text-brass tabular-nums">
+                  {step.number}
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold md:text-xl">{step.title}</h3>
+                  <p className="mt-1 max-w-lg text-sm leading-relaxed text-muted md:text-base">
+                    {step.description}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <a
+            href={whatsappLink(whatsappMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link mt-6"
+          >
+            Cotizar por WhatsApp
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

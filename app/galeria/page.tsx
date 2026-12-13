@@ -1,41 +1,47 @@
+import { connection } from 'next/server';
 import Cotizar from '@/components/Cotizar';
 import ProjectGallery from '@/components/ProjectGallery';
-import { publishedProjects, parseCategory } from '@/data/projects';
+import { projectPhoto, publishedProjects } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
 
-export const metadata = pageMetadata(
+const cover = projectPhoto('cocina-gris-torre-lateral');
+
+const galleryMetadata = pageMetadata(
   'Galería de muebles a medida en Panamá',
   'Explora cocinas, clósets, muebles de TV y remodelaciones. Encuentra ideas para tu próximo proyecto a medida en Panamá.',
   '/galeria',
+  cover.image,
+  cover.alt,
 );
 
-export default async function GaleriaPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ categoria?: string | string[] }>;
+export async function generateMetadata({ searchParams }: {
+  searchParams: Promise<{ proyecto?: string; foto?: string }>;
 }) {
-  const params = await searchParams;
-  const category = parseCategory(
-    typeof params.categoria === 'string' ? params.categoria : null,
-  );
+  const { proyecto, foto } = await searchParams;
+  const project = publishedProjects.find(p => p.id === proyecto);
+  if (!project) return galleryMetadata;
+  const view = project.views?.[Number(foto) - 2] ?? project;
+  const metadata = pageMetadata(project.title, project.description ?? project.alt, '/galeria', view.image, view.alt);
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      url: '/galeria?proyecto=' + project.id + (view === project ? '' : '&foto=' + Number(foto)),
+    },
+  };
+}
+
+export default async function GaleriaPage() {
+  await connection();
   return (
     <main id="contenido" tabIndex={-1} className="bg-white">
-      <section className="px-6 pb-10 pt-28 md:px-12 md:pb-14 md:pt-32">
-        <div className="mx-auto max-w-[1584px] text-center">
-          <p className="eyebrow mb-4">Nuestro trabajo</p>
-          <h1 className="page-title">Galería de proyectos</h1>
-          <div className="mx-auto mt-6 h-0.5 w-20 bg-[#D9B37A]" />
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
-            Explora nuestros diseños y proyectos de muebles a medida y encuentra
-            inspiración para transformar tu espacio.
-          </p>
-        </div>
-      </section>
-      <ProjectGallery
-        key={category}
-        projects={publishedProjects}
-        initialCategory={category}
-      />
+      <header className="site-width pt-24 pb-5 md:pt-32 md:pb-8">
+        <h1 className="page-title">Galería de proyectos</h1>
+        <p className="mt-3 text-muted sm:text-lg">
+          Abre un proyecto o guarda tus favoritos para cotizarlos juntos.
+        </p>
+      </header>
+      <ProjectGallery projects={publishedProjects} />
       <Cotizar />
     </main>
   );

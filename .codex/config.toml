@@ -1,0 +1,9 @@
+[mcp_servers.playwright]
+command = "cmd.exe"
+args = ["/d", "/c", "npx.cmd", "--yes", "@playwright/mcp@0.0.87", "--isolated"]
+startup_timeout_sec = 60
+
+[mcp_servers.next-devtools]
+command = "cmd.exe"
+args = ["/d", "/c", "npx.cmd", "--yes", "next-devtools-mcp@0.4.2"]
+startup_timeout_sec = 60

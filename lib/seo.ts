@@ -6,6 +6,7 @@ export function pageMetadata(
   description: string,
   path: string,
   image = '/cocina-gris-hero.png',
+  imageAlt = title,
 ): Metadata {
   const fullTitle = `${title} | ${siteConfig.name}`;
   return {
@@ -20,13 +21,13 @@ export function pageMetadata(
       title: fullTitle,
       description,
       url: absoluteUrl(path),
-      images: [{ url: absoluteUrl(image), alt: title }],
+      images: [{ url: absoluteUrl(image), alt: imageAlt }],
     },
     twitter: {
       card: 'summary_large_image',
       title: fullTitle,
       description,
-      images: [absoluteUrl(image)],
+      images: [{ url: absoluteUrl(image), alt: imageAlt }],
     },
   };
 }

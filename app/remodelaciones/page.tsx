@@ -1,14 +1,12 @@
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { serviceProjects } from '@/data/projects';
+import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
-
-import { Layers, Lightbulb, Wrench, Boxes } from 'lucide-react';
 
 import ServiceHero from '@/components/ServiceHero';
 
 import ServiceProjects from '@/components/ServiceProjects';
 
-import ServiceBenefits from '@/components/ServiceBenefits';
+import ServiceGuide, { type GuideOption } from '@/components/ServiceGuide';
 
 import ServiceFAQ, { type FAQItem } from '@/components/ServiceFAQ';
 
@@ -16,13 +14,16 @@ import Materials, { type MaterialItem } from '@/components/Materials';
 
 import Process from '@/components/Process';
 import Cotizar from '@/components/Cotizar';
-import Reveal from '@/components/Reveal';
+
+const cover = projectPhoto('salon-sillones-pedicura');
+const processPhoto = projectPhoto('bano-doble-gavetas-tiradores-negros');
 
 export const metadata = pageMetadata(
   'Remodelaciones Residenciales y Comerciales en Panamá',
   'Remodelaciones residenciales y comerciales en Panamá. Coordinamos mobiliario a medida, albañilería, plomería, electricidad y acabados para transformar cada espacio.',
   '/remodelaciones',
-  '/galeria-remodelaciones.jpeg',
+  cover.image,
+  cover.alt,
 );
 
 /* =================================
@@ -32,29 +33,36 @@ export const metadata = pageMetadata(
 const remodelingProjects = serviceProjects('remodelaciones');
 
 /* =================================
-   BENEFICIOS
+   GUÍA DEL PROYECTO
 ================================= */
 
-const benefits = [
+const guideOptions: GuideOption[] = [
   {
-    title: 'Proyecto completo de principio a fin',
-
+    title: 'Residencias y apartamentos',
     description:
-      'Podemos coordinar mobiliario, desmontajes, albañilería, plomería, electricidad y acabados para facilitar la remodelación y entregar el espacio listo para usar.',
+      'En baños y terrazas, la posición de las tuberías influye en el diseño de los muebles. Muéstranos el espacio actual y cuéntanos si quieres conservar las instalaciones o cambiar la distribución.',
+    links: [
+      { href: '/muebles-de-bano', label: 'Muebles de baño' },
+      { topic: 'Terrazas', label: 'Ver terrazas' },
+    ],
   },
-
   {
-    title: 'Muebles diseñados para la remodelación',
-
+    title: 'Locales y espacios de atención',
     description:
-      'Fabricamos muebles a medida que se integran con el nuevo diseño del espacio y ayudan a aprovechar mejor cada área disponible.',
+      'En salones de belleza, clínicas y consultorios odontológicos planificamos las áreas de recepción, atención y almacenamiento según el recorrido del personal y los clientes.',
+    links: [
+      { href: '/mobiliario-comercial', label: 'Mobiliario comercial' },
+      { topic: 'Comercial', label: 'Ver proyectos comerciales' },
+    ],
   },
-
   {
-    title: 'Diseño y acabados coordinados',
-
+    title: 'Oficinas e instituciones',
     description:
-      'Buscamos que colores, materiales, iluminación y mobiliario funcionen en conjunto para lograr un resultado coherente y adaptado al proyecto.',
+      'Hemos trabajado con firmas de abogados, edificios empresariales, hospitales y entidades públicas. Definimos la cantidad de puestos, las áreas compartidas y las etapas de trabajo según los horarios del lugar.',
+    links: [
+      { href: '/muebles-de-oficina', label: 'Muebles de oficina' },
+      { topic: 'Oficinas', label: 'Ver oficinas' },
+    ],
   },
 ];
 
@@ -72,8 +80,6 @@ const remodelingMaterials: MaterialItem[] = [
     image: '/aglomerado-hidrofugo.png',
 
     alt: 'Panelados y revestimientos para remodelaciones de interiores en Panamá',
-
-    icon: Layers,
   },
 
   {
@@ -85,8 +91,6 @@ const remodelingMaterials: MaterialItem[] = [
     image: '/luces-led.png',
 
     alt: 'Iluminación LED integrada en remodelación de interiores',
-
-    icon: Lightbulb,
   },
 
   {
@@ -98,8 +102,6 @@ const remodelingMaterials: MaterialItem[] = [
     image: '/herraje.png',
 
     alt: 'Herrajes y mobiliario a medida para remodelaciones',
-
-    icon: Wrench,
   },
 
   {
@@ -111,8 +113,6 @@ const remodelingMaterials: MaterialItem[] = [
     image: '/espacios-funcionales.png',
 
     alt: 'Soluciones funcionales y almacenamiento en remodelación de interiores',
-
-    icon: Boxes,
   },
 ];
 
@@ -125,7 +125,7 @@ const faqs: FAQItem[] = [
     question: '¿Qué tipo de espacios pueden remodelar?',
 
     answer:
-      'Podemos trabajar en prácticamente cualquier tipo de espacio residencial, comercial o institucional. Si el cliente tiene una idea o propuesta, evaluamos el lugar y buscamos la mejor forma de desarrollarla teniendo en cuenta sus condiciones, dimensiones y limitaciones.',
+      'Remodelamos espacios residenciales, comerciales e institucionales. Para definir el precio nos reunimos contigo y medimos el lugar. La cotización considera los trabajos necesarios, los materiales y los acabados que elijas.',
   },
 
   {
@@ -162,7 +162,7 @@ const faqs: FAQItem[] = [
     question: '¿Pueden preparar un diseño o render antes de comenzar?',
 
     answer:
-      'Sí. Dependiendo del proyecto podemos trabajar con diseños o renders para ayudar a visualizar la propuesta antes de iniciar. En remodelaciones de mayor tamaño o complejidad, este servicio puede representar un costo adicional.',
+      'Podemos preparar un render ilustrativo según el alcance del proyecto. Suele estar incluido en el precio final, pero las solicitudes adicionales pueden tener un costo. El render pertenece a Cocinas Modernas salvo acuerdo previo contigo.',
   },
 
   {
@@ -222,121 +222,30 @@ export default function RemodelacionesPage() {
       ================================= */}
 
       <ServiceHero
-        eyebrow="Diseño · Renovación · Muebles a medida"
-
         title="Remodelaciones en Panamá"
-
-        description="
-          Transformamos espacios residenciales, comerciales
-          e institucionales con mobiliario a medida,
-          instalaciones y acabados adaptados a las
-          necesidades de cada proyecto.
-        "
-
-        image="/galeria-remodelaciones.jpeg"
-
-        imageAlt="
-          Remodelación de interior con muebles a medida en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar una remodelación.
-        "
-
-        ctaLabel="Cotizar mi remodelación"
-
+        description="Renovamos espacios residenciales, comerciales e institucionales con mobiliario a medida, instalaciones y acabados."
+        image={cover.image}
+        imageAlt={cover.alt}
+        whatsappMessage="Hola, quisiera cotizar una remodelación."
         projectsHref="#proyectos"
+        projectsLabel="Ver proyectos de remodelación"
       />
-
-      {/* =================================
-          INTRODUCCIÓN
-      ================================= */}
-
-      <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto grid max-w-[1584px] grid-cols-1 gap-10 px-6 md:px-12 lg:grid-cols-2 lg:gap-20 lg:px-12">
-          {/* IZQUIERDA */}
-          <Reveal>
-            <div>
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#816037]">
-                Renovación de espacios
-              </p>
-
-              <h2
-                className="max-w-xl text-black section-title"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                }}
-              >
-                Dale una nueva vida a tu espacio
-              </h2>
-
-              <div className="mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-            </div>
-          </Reveal>
-
-          {/* DERECHA */}
-          <Reveal delay={180} direction="right">
-            <div className="flex h-full flex-col justify-center gap-5 text-base leading-relaxed text-gray-600 md:text-lg">
-              <p>
-                Una remodelación permite mejorar tanto la apariencia como la
-                funcionalidad de un espacio que ya no responde a las necesidades
-                actuales.
-              </p>
-
-              <p>
-                Analizamos la distribución, el mobiliario y los acabados
-                existentes para proponer soluciones que aprovechen mejor el área
-                disponible.
-              </p>
-
-              <p>
-                Podemos integrar mobiliario, instalaciones y otros trabajos
-                dentro del mismo proyecto para facilitar el proceso y conseguir
-                un resultado más coherente y listo para usar.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* =================================
-          PROYECTOS
-      ================================= */}
 
       <ServiceProjects
-        eyebrow="Proyectos realizados"
-
-        title="Espacios que hemos transformado"
-
-        description="
-          Explora algunos de nuestros proyectos de remodelación.
-          Puedes abrir cada fotografía para observar los detalles
-          y cotizar una transformación similar para tu espacio.
-        "
-
+        title="Remodelación de interiores"
         projects={remodelingProjects}
-
         galleryHref="/galeria?categoria=remodelaciones"
-
-        galleryLabel="Ver más proyectos de remodelación"
       />
 
       {/* =================================
-          BENEFICIOS
+          GUÍA DEL PROYECTO
       ================================= */}
 
-      <ServiceBenefits
-        eyebrow="Transformación personalizada"
-
-        title="Una remodelación pensada para mejorar tu espacio"
-
-        description="
-          Cada proyecto parte de las condiciones reales del lugar,
-          del alcance acordado y de las necesidades de quienes
-          utilizarán el espacio.
-        "
-
-        benefits={benefits}
+      <ServiceGuide
+        category="remodelaciones"
+        title="¿Qué espacio vas a renovar?"
+        introduction="Llevamos más de 20 años trabajando en remodelaciones. Nuestro personal revisa contigo qué conservar, qué retirar y cómo adaptar el nuevo mobiliario a las condiciones del lugar."
+        options={guideOptions}
       />
 
       {/* =================================
@@ -344,17 +253,8 @@ export default function RemodelacionesPage() {
       ================================= */}
 
       <Materials
-        eyebrow="Soluciones para tu espacio"
-
         title="Materiales y acabados según cada remodelación"
-
-        description="
-          Puedes seleccionar los materiales y acabados de tu proyecto
-          o permitirnos gestionar las compras con nuestros proveedores
-          para facilitar el proceso y asegurar que todo esté disponible
-          al momento de la instalación.
-        "
-
+        description="Coordinamos los acabados de las paredes con el mobiliario. Si el proyecto incluye sobres, puedes elegir cuarzo, granito o piedra sinterizada."
         materials={remodelingMaterials}
       />
 
@@ -363,17 +263,9 @@ export default function RemodelacionesPage() {
       ================================= */}
 
       <Process
-        image="/galeria-remodelaciones.jpeg"
-
-        imageAlt="
-          Proceso de remodelación de espacio interior en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar una remodelación.
-        "
-
-        ctaLabel="Cotizar mi remodelación"
+        image={processPhoto.image}
+        imageAlt={processPhoto.alt}
+        whatsappMessage="Hola, quisiera cotizar una remodelación."
       />
 
       {/* =================================
@@ -381,16 +273,8 @@ export default function RemodelacionesPage() {
       ================================= */}
 
       <ServiceFAQ
-        eyebrow="Preguntas frecuentes"
-
         title="Preguntas sobre nuestras remodelaciones"
-
-        description="
-          Conoce más sobre el alcance, planificación,
-          ejecución y garantía de nuestros proyectos
-          de remodelación.
-        "
-
+        description="Conoce más sobre el alcance, planificación, ejecución y garantía de nuestros proyectos de remodelación."
         faqs={faqs}
       />
 
@@ -398,7 +282,7 @@ export default function RemodelacionesPage() {
           COTIZAR
       ================================= */}
 
-      <Cotizar />
+      <Cotizar defaultProject="Remodelación residencial" />
     </main>
   );
 }

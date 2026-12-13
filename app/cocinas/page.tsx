@@ -1,14 +1,12 @@
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { serviceProjects } from '@/data/projects';
+import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
-
-import { Droplets, Gem, Square, Lightbulb, Wrench, Boxes } from 'lucide-react';
 
 import ServiceHero from '@/components/ServiceHero';
 
 import ServiceProjects from '@/components/ServiceProjects';
 
-import ServiceBenefits from '@/components/ServiceBenefits';
+import ServiceGuide, { type GuideOption } from '@/components/ServiceGuide';
 
 import ServiceFAQ, { type FAQItem } from '@/components/ServiceFAQ';
 
@@ -16,13 +14,19 @@ import Materials, { type MaterialItem } from '@/components/Materials';
 
 import Process from '@/components/Process';
 import Cotizar from '@/components/Cotizar';
-import Reveal from '@/components/Reveal';
+
+const cover = {
+  image: '/cocina-gris-hero.png',
+  alt: 'Cocina gris con isla central, luz bajo los gabinetes y horno junto a la refrigeradora',
+};
+const processPhoto = projectPhoto('cocina-horno-empotrado-vetas');
 
 export const metadata = pageMetadata(
   'Cocinas y Muebles de Cocina a Medida en Panamá',
   'Diseño y fabricación de cocinas y muebles de cocina a medida en Panamá. Gabinetes, gavetas, almacenamiento y acabados adaptados a cada espacio.',
   '/cocinas',
-  '/cocina-gris-hero.png',
+  cover.image,
+  cover.alt,
 );
 
 /* =================================
@@ -32,29 +36,35 @@ export const metadata = pageMetadata(
 const kitchenProjects = serviceProjects('cocinas');
 
 /* =================================
-   BENEFICIOS
+   GUÍA DEL PROYECTO
 ================================= */
 
-const benefits = [
+const guideOptions: GuideOption[] = [
   {
-    title: 'Diseño adaptado a tu espacio',
-
+    title: 'Un frente o dos paredes en L',
     description:
-      'Cada cocina se diseña según las medidas y distribución real de tu hogar para aprovechar mejor cada área disponible.',
+      'Una cocina lineal reúne todo en una pared y deja libre el paso. Si tienes una esquina disponible, la distribución en L permite separar el fregador de la zona de cocción y ganar superficie de trabajo.',
+    links: [
+      { topic: 'Lineales', label: 'Cocinas lineales' },
+      { topic: 'En L', label: 'Cocinas en L' },
+    ],
   },
-
   {
-    title: 'Almacenamiento funcional',
-
+    title: 'Tres paredes en U',
     description:
-      'Planificamos módulos, gavetas y espacios de almacenamiento pensando en comodidad, organización y uso diario.',
+      'Una U ofrece más gavetas y gabinetes en el perímetro. Antes de elegirla, comprueba cuánto espacio queda entre los dos frentes con la refrigeradora y el horno abiertos.',
+    links: [
+      { topic: 'En U', label: 'Cocinas en U' },
+    ],
   },
-
   {
-    title: 'Tu cocina lista para usar',
-
+    title: 'Isla central o barra',
     description:
-      'Podemos encargarnos de los muebles, instalación, plomería y electricidad básica, además de la colocación de fregadores, extractores y electrodomésticos contemplados en el proyecto.',
+      'Una isla necesita paso a su alrededor. Si el recorrido queda estrecho, una barra unida al mueble puede ofrecer un espacio para comer o preparar alimentos sin ocupar el centro.',
+    links: [
+      { topic: 'Con isla', label: 'Cocinas con isla' },
+      { topic: 'Con barra', label: 'Cocinas con barra' },
+    ],
   },
 ];
 
@@ -64,16 +74,14 @@ const benefits = [
 
 const kitchenMaterials: MaterialItem[] = [
   {
-    title: 'Aglomerado Hidrófugo',
+    title: 'Aglomerado hidrófugo',
 
     description:
-      'Tableros resistentes a la humedad, ideales para el uso diario en cocinas.',
+      'Trabajamos principalmente con tableros de aglomerado hidrófugo revestidos de melamina de IMECA.',
 
     image: '/aglomerado-hidrofugo.png',
 
     alt: 'Aglomerado hidrófugo para muebles de cocina a medida en Panamá',
-
-    icon: Droplets,
   },
 
   {
@@ -85,8 +93,6 @@ const kitchenMaterials: MaterialItem[] = [
     image: '/cuarzo.png',
 
     alt: 'Sobre de cuarzo para cocina moderna a medida',
-
-    icon: Gem,
   },
 
   {
@@ -98,21 +104,17 @@ const kitchenMaterials: MaterialItem[] = [
     image: '/granito.png',
 
     alt: 'Sobre de granito para cocina a medida en Panamá',
-
-    icon: Square,
   },
 
   {
-    title: 'Herrajes de calidad',
+    title: 'Herrajes para puertas y gavetas',
 
     description:
-      'Bisagras, correderas y accesorios pensados para un uso cómodo y duradero.',
+      'Podemos incluir bisagras, rieles ocultos y brazos de apertura Blum según el diseño.',
 
     image: '/herraje.png',
 
     alt: 'Herrajes para muebles de cocina fabricados a medida',
-
-    icon: Wrench,
   },
 
   {
@@ -124,8 +126,6 @@ const kitchenMaterials: MaterialItem[] = [
     image: '/luces-led.png',
 
     alt: 'Iluminación LED integrada en cocina moderna',
-
-    icon: Lightbulb,
   },
 
   {
@@ -137,8 +137,6 @@ const kitchenMaterials: MaterialItem[] = [
     image: '/espacios-funcionales.png',
 
     alt: 'Distribución funcional de cocina diseñada a medida',
-
-    icon: Boxes,
   },
 ];
 
@@ -174,7 +172,7 @@ const faqs: FAQItem[] = [
       '¿Pueden encargarse también de plomería, electricidad y albañilería?',
 
     answer:
-      'Sí. Si el proyecto lo requiere, podemos coordinar estos trabajos para facilitar la remodelación y mantener una mejor integración entre instalaciones, acabados y mobiliario. De esta manera el cliente reduce la necesidad de coordinar diferentes contratistas por separado.',
+      'Sí. Definimos contigo qué trabajos hacen falta y los incluimos en el alcance de la cotización. Así podemos coordinar los puntos de agua y electricidad antes de instalar los gabinetes.',
   },
 
   {
@@ -188,7 +186,7 @@ const faqs: FAQItem[] = [
     question: '¿Puedo elegir los materiales, colores y acabados?',
 
     answer:
-      'Sí. Cada proyecto puede personalizarse con diferentes colores, texturas, herrajes, iluminación y superficies. También contamos con opciones de sobres de cuarzo o granito según las características del proyecto.',
+      'Sí. La cotización de los tableros parte del catálogo de IMECA. Si prefieres un acabado de otra tienda de confianza, confirmamos la disponibilidad y actualizamos la cotización con los precios de ese proveedor.',
   },
 
   {
@@ -232,120 +230,30 @@ export default function CocinasPage() {
       ================================= */}
 
       <ServiceHero
-        eyebrow="Diseño · Fabricación · Instalación"
-
         title="Cocinas a medida en Panamá"
-
-        description="
-          Diseñamos y fabricamos muebles de cocina a medida,
-          combinando funcionalidad, almacenamiento y acabados
-          personalizados para aprovechar mejor cada espacio.
-        "
-
-        image="/cocina-gris-hero.png"
-
-        imageAlt="
-          Cocina moderna a medida fabricada en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar una cocina a medida.
-        "
-
-        ctaLabel="Cotizar mi cocina"
-
+        description="Diseñamos y fabricamos gabinetes, gavetas e islas según el espacio disponible y tu forma de cocinar."
+        image={cover.image}
+        imageAlt={cover.alt}
+        whatsappMessage="Hola, quisiera cotizar una cocina a medida."
         projectsHref="#proyectos"
+        projectsLabel="Ver proyectos de cocinas"
       />
-
-      {/* =================================
-          INTRODUCCIÓN
-      ================================= */}
-
-      <section className="bg-white py-20 md:py-24">
-        <div className="mx-auto grid max-w-[1584px] grid-cols-1 gap-10 px-6 md:px-12 lg:grid-cols-2 lg:gap-20 lg:px-12">
-          {/* IZQUIERDA */}
-          <Reveal>
-            <div>
-              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-[#816037]">
-                Cocinas personalizadas
-              </p>
-
-              <h2
-                className="max-w-xl text-black section-title"
-                style={{
-                  fontFamily: 'var(--font-display)',
-                }}
-              >
-                Una cocina diseñada para tu forma de vivir
-              </h2>
-
-              <div className="mt-6 h-[2px] w-20 bg-[#D9B37A]" />
-            </div>
-          </Reveal>
-
-          {/* DERECHA */}
-          <Reveal delay={180} direction="right">
-            <div className="flex h-full flex-col justify-center gap-5 text-base leading-relaxed text-gray-600 md:text-lg">
-              <p>
-                Una cocina a medida permite aprovechar mejor el espacio
-                disponible. Diseñamos gabinetes, gavetas y módulos según las
-                medidas y necesidades reales de cada hogar.
-              </p>
-
-              <p>
-                La distribución, el almacenamiento, los materiales, la
-                iluminación y los acabados se planifican para crear un espacio
-                funcional y agradable para el uso diario.
-              </p>
-
-              <p>
-                Cada proyecto se desarrolla de acuerdo con las medidas del
-                espacio y las preferencias del cliente, buscando un equilibrio
-                entre diseño, comodidad y durabilidad.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* =================================
-          PROYECTOS
-      ================================= */}
 
       <ServiceProjects
-        eyebrow="Proyectos realizados"
-
-        title="Cocinas que hemos diseñado y fabricado"
-
-        description="
-          Explora algunos de nuestros proyectos de cocinas
-          a medida. Puedes abrir cada fotografía para
-          observar los detalles y cotizar un proyecto similar.
-        "
-
+        title="Proyectos de cocina"
         projects={kitchenProjects}
-
         galleryHref="/galeria?categoria=cocinas"
-
-        galleryLabel="Ver más proyectos de cocinas"
       />
 
       {/* =================================
-          BENEFICIOS
+          GUÍA DEL PROYECTO
       ================================= */}
 
-      <ServiceBenefits
-        eyebrow="Diseño a tu medida"
-
-        title="Pensamos cada detalle de tu cocina"
-
-        description="
-          Una cocina funcional comienza con una buena
-          planificación del espacio y de las necesidades
-          de quienes la utilizan.
-        "
-
-        benefits={benefits}
+      <ServiceGuide
+        category="cocinas"
+        title="¿Qué distribución te conviene?"
+        introduction="Anota el largo de cada pared y dónde están las puertas, ventanas y tomas de agua. Una foto y las medidas de tus electrodomésticos nos ayudan a orientar la primera conversación."
+        options={guideOptions}
       />
 
       {/* =================================
@@ -353,16 +261,8 @@ export default function CocinasPage() {
       ================================= */}
 
       <Materials
-        eyebrow="Materiales para cocinas"
-
         title="Materiales y acabados para tu cocina"
-
-        description="
-          Seleccionamos materiales resistentes y acabados
-          pensados para crear cocinas funcionales, duraderas
-          y adaptadas a tu estilo.
-        "
-
+        description="Elige entre sobres de cuarzo, granito o piedra sinterizada. Podemos combinar el sobre con frentes lisos o veteados del catálogo de IMECA."
         materials={kitchenMaterials}
       />
 
@@ -371,17 +271,9 @@ export default function CocinasPage() {
       ================================= */}
 
       <Process
-        image="/process.png"
-
-        imageAlt="
-          Proceso de diseño y fabricación de cocina a medida en Panamá
-        "
-
-        whatsappMessage="
-          Hola, quisiera cotizar una cocina a medida.
-        "
-
-        ctaLabel="Cotizar mi cocina"
+        image={processPhoto.image}
+        imageAlt={processPhoto.alt}
+        whatsappMessage="Hola, quisiera cotizar una cocina a medida."
       />
 
       {/* =================================
@@ -389,15 +281,8 @@ export default function CocinasPage() {
       ================================= */}
 
       <ServiceFAQ
-        eyebrow="Preguntas frecuentes"
-
         title="Preguntas sobre nuestras cocinas"
-
-        description="
-          Conoce más sobre el diseño, fabricación,
-          instalación y entrega de nuestras cocinas a medida.
-        "
-
+        description="Conoce más sobre el diseño, fabricación, instalación y entrega de nuestras cocinas a medida."
         faqs={faqs}
       />
 
@@ -405,7 +290,7 @@ export default function CocinasPage() {
           COTIZAR
       ================================= */}
 
-      <Cotizar />
+      <Cotizar defaultProject="Cocina residencial" />
     </main>
   );
 }

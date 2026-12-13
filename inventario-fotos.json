@@ -1,0 +1,3052 @@
+[
+  {
+    "original": "Centros de tv/centro-tv-blanco-repisas/centro-tv-blanco-repisas-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      960,
+      720
+    ],
+    "bytes": 21188,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "archivo": "tv-blanco-repisas-oscuras.webp",
+    "sombras": 16,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 32,
+      "top": 42,
+      "width": 795,
+      "height": 610
+    },
+    "mascaras": [
+      [
+        85,
+        99,
+        30,
+        35
+      ],
+      [
+        67,
+        208,
+        18,
+        26
+      ],
+      [
+        100,
+        206,
+        22,
+        26
+      ],
+      [
+        418,
+        149,
+        19,
+        25
+      ],
+      [
+        398,
+        211,
+        20,
+        26
+      ],
+      [
+        438,
+        213,
+        19,
+        26
+      ],
+      [
+        380,
+        298,
+        21,
+        26
+      ]
+    ],
+    "nitidez": 1.1,
+    "proyecto": "tv-blanco-repisas-oscuras",
+    "alt": "Pantalla entre repisas oscuras con gabinetes blancos arriba y un módulo bajo con gavetas",
+    "descripcion": "Los espacios abiertos bajo la pantalla dejan sitio para los equipos entre dos módulos cerrados.",
+    "firma": "e73737063dc3c82dd0047c5662da2961ccabda1a7455e4e0073271481b3fa87c",
+    "sha256": "b37ef5262f6800fd91f7a555ef950ff6c59f37d44c55dc5d3dc8d79bc499fdba",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      795,
+      610
+    ],
+    "bytesFinales": 25708
+  },
+  {
+    "original": "Centros de tv/centro-tv-chimenea/centro-tv-chimenea-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 116010,
+    "estado": "integrada",
+    "archivo": "centro-tv-repisas-doradas-chimenea.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería",
+      "centros-de-tv: portada",
+      "inicio: destacados"
+    ],
+    "recorte": {
+      "left": 100,
+      "top": 0,
+      "width": 1380,
+      "height": 785
+    },
+    "proyecto": "centro-tv-repisas-doradas-chimenea",
+    "alt": "Pantalla entre dos columnas de repisas iluminadas sobre una chimenea",
+    "descripcion": "La base clara une las dos estanterías y enmarca la chimenea bajo la pantalla.",
+    "orientacionCorregida": false,
+    "calidadWebP": 86,
+    "dimensionesFinales": [
+      1380,
+      785
+    ],
+    "bytesFinales": 90470,
+    "formato": "webp",
+    "firma": "9131703dd2521d25cc7bc922d599efe6859a61695f2073ab551ca96158faa25d",
+    "sha256": "973b0c9ef547fb6d7c9bc71cc7074fa962fa51a98dad9fcd6ebde7606b1fc440",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Centros de tv/centro-tv-chocolate-chimenea/centro-tv-chocolate-chimenea-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      1600,
+      900
+    ],
+    "bytes": 83496,
+    "estado": "integrada",
+    "archivo": "centro-tv-listones-chimenea.webp",
+    "sombras": 10,
+    "ubicacion": [
+      "galería",
+      "centros-de-tv: proyectos"
+    ],
+    "proyecto": "centro-tv-listones-chimenea",
+    "alt": "Televisor sobre listones verticales y mueble bajo con chimenea encendida",
+    "descripcion": "Los listones se prolongan más allá de la pantalla y el módulo bajo recorre el panel.",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1600,
+      900
+    ],
+    "bytesFinales": 81762,
+    "formato": "webp",
+    "firma": "dcbe5f4bd901538c15f4e362171a2067527129a7734fcf807bd5a20310a22ad6",
+    "sha256": "a529ce1ae78ea54d8374589fa758a1927be33a1edfcc31a18c12bdd74d5efec9",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Centros de tv/centro-tv-chocolate/centro-tv-chocolate-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 71988,
+    "estado": "integrada",
+    "archivo": "mueble-tv-listones-asimetricos.webp",
+    "sombras": 14,
+    "ubicacion": [
+      "galería",
+      "centros-de-tv: proceso"
+    ],
+    "proyecto": "mueble-tv-listones-asimetricos",
+    "alt": "Mueble oscuro bajo el televisor con nicho iluminado y listones laterales",
+    "descripcion": "Los listones de distintas alturas enmarcan el panel claro y el nicho central.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 93962,
+    "formato": "webp",
+    "firma": "0bbf4e67c2aea7af733518f8c1362b80351846ac22f639212530c7fb19a8d3a8",
+    "sha256": "62e76b007a6df13eb4a1a714474482b18a80059935b3a78634609e98f781d672",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Centros de tv/centro-tv-empresa/centro-tv-empresa-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 123106,
+    "estado": "integrada",
+    "archivo": "panel-tv-negro-listones-claros.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería",
+      "centros-de-tv: proyectos"
+    ],
+    "proyecto": "panel-tv-negro-listones-claros",
+    "alt": "Pantalla sobre panel negro con vetas claras y listones a ambos lados",
+    "descripcion": "Un mueble bajo de frentes lisos se extiende de lado a lado bajo el panel.",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1600,
+      1200
+    ],
+    "bytesFinales": 83644,
+    "formato": "webp",
+    "firma": "99a6fe4582f88352a657c01c67d2795a19c07a8c6210f07a55f243848b8d5208",
+    "sha256": "0108d34c490a74d831c07bb920b9b8e7aef83aad547c63a2965f27af0ab965fc",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Centros de tv/centro-tv-gris/centro-tv-gris-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 45422,
+    "estado": "excluida",
+    "motivo": "Alternativa de menor interés por luz, encuadre o elementos en obra",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "centro-tv-gris"
+  },
+  {
+    "original": "Centros de tv/centro-tv-gris/centro-tv-gris-vista-02.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 43592,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "centro-tv-gris"
+  },
+  {
+    "original": "Centros de tv/centro-tv-minimalista-blanco/centro-tv-minimalista-blanco-vista-01.webp",
+    "categoria": "centros-de-tv",
+    "dimensiones": [
+      1600,
+      1200
+    ],
+    "bytes": 64032,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "archivo": "tv-blanco-suspendido-repisas.webp",
+    "sombras": 20,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 245,
+      "top": 165,
+      "width": 1155,
+      "height": 910
+    },
+    "mascaras": [
+      [
+        360,
+        116,
+        36,
+        30
+      ],
+      [
+        391,
+        256,
+        33,
+        29
+      ],
+      [
+        189,
+        257,
+        11,
+        11
+      ],
+      [
+        321,
+        136,
+        13,
+        16
+      ],
+      [
+        379,
+        272,
+        12,
+        12
+      ]
+    ],
+    "nitidez": 1,
+    "proyecto": "tv-blanco-suspendido-repisas",
+    "alt": "Mueble blanco suspendido bajo la pantalla con dos repisas a distinta altura",
+    "descripcion": "El módulo bajo de puertas lisas deja el piso libre y las repisas se extienden a ambos lados de la pantalla.",
+    "firma": "d61db2f3eb9934183eacc48568a1c269be944fbdbfcc3cf2347339219c8e7c24",
+    "sha256": "b97678a9c0e87f7d6850ce3f9f7a72fedec9b159c9982bc2ec02c3b5c2d9ac0a",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1155,
+      910
+    ],
+    "bytesFinales": 51022
+  },
+  {
+    "original": "Closets/closet-blanco-sencillo/closet-blanco-sencillo-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 83172,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-blanco-sencillo"
+  },
+  {
+    "original": "Closets/closet-chocolate-betas/closet-chocolate-betas-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 172770,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "closet-veteado-estantes-centrales.webp",
+    "sombras": 22,
+    "ubicacion": [
+      "galería",
+      "closets: proceso"
+    ],
+    "proyecto": "closet-veteado-estantes-centrales",
+    "alt": "Clóset de veta vertical con tres espacios abiertos sobre las gavetas",
+    "descripcion": "Las puertas altas a ambos lados dejan libre el centro para organizar objetos de uso diario.",
+    "firma": "354c4fc04080b1b513e4f891edb74b9679b26b50c9c2f50863ac84a950a76bb3",
+    "sha256": "fb2af038eab58b7a43eb25ce2f2d51e3e043367b0f7ea1eec6135d66c429b2b4",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      901,
+      1600
+    ],
+    "bytesFinales": 96398
+  },
+  {
+    "original": "Closets/closet-chocolate-oscuro-betas/closet-chocolate-oscuro-betas-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 142214,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "closet-marron-repisas-laterales.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería",
+      "closets: portada"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 90,
+      "width": 1050,
+      "height": 1720
+    },
+    "proyecto": "closet-marron-repisas-laterales",
+    "alt": "Clóset marrón con puertas superiores y repisas sobre cuatro gavetas laterales",
+    "descripcion": "Una columna abierta permite acceder a las repisas sin abrir las puertas altas.",
+    "firma": "559cb073a2095accb351252944a11692ed4c57a3ff8d304c733c4891682b9a0d",
+    "sha256": "bfccbc737f400c1eca654eca13cbaba978712f63f921fbd68d8ffd6cb7e03402",
+    "orientacionCorregida": false,
+    "calidadWebP": 86,
+    "dimensionesFinales": [
+      1050,
+      1720
+    ],
+    "bytesFinales": 110368
+  },
+  {
+    "original": "Closets/closet-corredizo-blanco-uso/closet-corredizo-blanco-uso-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 136120,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "closet-corredizo-zapateras.webp",
+    "sombras": 8,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 45,
+      "width": 1150,
+      "height": 1950
+    },
+    "mascaras": [
+      [
+        52,
+        399,
+        34,
+        29
+      ]
+    ],
+    "proyecto": "closet-corredizo-zapateras",
+    "alt": "Clóset blanco con una puerta corrediza abierta y tres bandejas para zapatos",
+    "descripcion": "Las bandejas salen por debajo de las repisas y dejan a la vista los zapatos de cada nivel.",
+    "firma": "85a1d2aff6e4e8e10175fa63dabadadb2d559f375494a26231be03930716388e",
+    "sha256": "c74fc274db5c54b62c868b7b8dc50de11485ee272b1c4f44dfacf52e7add6fbd",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      944,
+      1600
+    ],
+    "bytesFinales": 86778
+  },
+  {
+    "original": "Closets/closet-corredizo-chocolate-madera/closet-corredizo-chocolate-madera-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 173096,
+    "estado": "integrada",
+    "archivo": "closet-corredizo-interior-blanco.webp",
+    "sombras": 7,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "closet-corredizo-interior-blanco",
+    "alt": "Puerta corrediza veteada junto a un interior blanco con barra y gavetas",
+    "descripcion": "La puerta se desliza para dar acceso al módulo de gavetas sin ocupar espacio frente al clóset.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 103510,
+    "formato": "webp",
+    "firma": "40f948fc15cc940ff83c858ff1331859046a53b118eb0a74375e732cb3e40b63",
+    "sha256": "55ba39800f5881a5c452574e318c3f58799a2aedce10b2ac3347cc376f970e1a",
+    "orientacion": "vertical"
+  },
+  {
+    "original": "Closets/closet-corredizo-crema/closet-corredizo-crema-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1125,
+      2000
+    ],
+    "bytes": 84972,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-corredizo-crema"
+  },
+  {
+    "original": "Closets/closet-corredizo-crema/closet-corredizo-crema-vista-02.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 152156,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-corredizo-crema"
+  },
+  {
+    "original": "Closets/closet-corredizo-crema/closet-corredizo-crema-vista-03.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 91078,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-corredizo-crema"
+  },
+  {
+    "original": "Closets/closet-corredizo-crema/closet-corredizo-crema-vista-04.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 48382,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-corredizo-crema"
+  },
+  {
+    "original": "Closets/closet-corridezo-blanco/closet-corredizo-blanco-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 48402,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "closet-corredizo-blanco-casilleros.webp",
+    "sombras": 18,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 40,
+      "top": 90,
+      "width": 1160,
+      "height": 1380
+    },
+    "proyecto": "closet-corredizo-blanco-casilleros",
+    "alt": "Puerta corrediza blanca junto a una columna de casilleros y cinco gavetas",
+    "descripcion": "Los pequeños compartimentos separan los accesorios encima de las gavetas.",
+    "firma": "970548f5e288b41f926f1107f24fea80ec353857838c57e4145310bf3ccaa52c",
+    "sha256": "138dae908e65b6020f13e6c5a785a80bdbb2a665d99c8baeb23bb99cda0ddb74",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1160,
+      1380
+    ],
+    "bytesFinales": 59366,
+    "nitidez": 1
+  },
+  {
+    "original": "Closets/closet-estandar-chocolate/closet-estandar-chocolate-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      810,
+      1440
+    ],
+    "bytes": 56240,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-estandar-chocolate"
+  },
+  {
+    "original": "Closets/closet-grande-chocolate/closet-grande-chocolate-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1600,
+      1200
+    ],
+    "bytes": 130440,
+    "estado": "integrada",
+    "archivo": "closet-pared-completa-veta-vertical.webp",
+    "sombras": 10,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "closet-pared-completa-veta-vertical",
+    "alt": "Clóset de puertas altas con veta vertical y tiradores metálicos",
+    "descripcion": "Las puertas cubren el ancho del espacio entre dos columnas blancas.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1600,
+      1200
+    ],
+    "bytesFinales": 171686,
+    "formato": "webp",
+    "firma": "679404996a6ae7cc73e5a12e9c29abec2608bd7f3e388e02cfd4ea1274dac8c1",
+    "sha256": "0e3f2654f1927127296f41dae3244dbe64e98dcab114053a0853a86934f1f640",
+    "orientacion": "horizontal",
+    "nitidez": 1
+  },
+  {
+    "original": "Closets/closet-gris-oscuro/closet-gris-oscuro-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 29612,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-gris-oscuro"
+  },
+  {
+    "original": "Closets/closet-habitacion-blanco/closet-habitacion-blanco-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 256898,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-habitacion-blanco"
+  },
+  {
+    "original": "Closets/closet-habitacion-blanco/closet-habitacion-blanco-vista-02.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 297756,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-habitacion-blanco"
+  },
+  {
+    "original": "Closets/closet-habitacion-blanco/closet-habitacion-blanco-vista-03.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 47830,
+    "estado": "integrada",
+    "archivo": "closet-blanco-repisas-laterales.webp",
+    "sombras": 9,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "closet-blanco-repisas-laterales",
+    "alt": "Clóset blanco de puertas corredizas con estantes abiertos en un extremo",
+    "descripcion": "Las repisas exteriores quedan accesibles con las puertas cerradas.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 47892,
+    "formato": "webp",
+    "firma": "acde8ef8cdeccbcddd2d8933eae9ed7beb2d9d7417069baa48b01d29e9e0a7e8",
+    "sha256": "385f70c3d81d4e8a3c8104e51e237566a37d767ba2ac721082abfdcdbbde3d9a",
+    "orientacion": "vertical",
+    "nitidez": 1.3
+  },
+  {
+    "original": "Closets/closet-habitacion-chocolate-oscuro/closet-habitacion-chocolate-oscuro-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      576,
+      960
+    ],
+    "bytes": 25520,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-habitacion-chocolate-oscuro"
+  },
+  {
+    "original": "Closets/closet-minimalista-gris/closet-minimalista-gris-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      960,
+      1280
+    ],
+    "bytes": 22720,
+    "estado": "integrada",
+    "archivo": "closet-gris-puertas-cerradas.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería: ampliación",
+      "closets: ampliación"
+    ],
+    "proyecto": "closet-gris-gavetas-interiores",
+    "alt": "Frente liso del clóset gris con todas las puertas cerradas",
+    "descripcion": "Al cerrar las puertas, las repisas y gavetas quedan ocultas tras un frente continuo.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      960,
+      1280
+    ],
+    "bytesFinales": 28990,
+    "formato": "webp",
+    "firma": "994fc7b87e479788b550fedc8f77835da36b0d7b0ac9d61c7151bb3f736de959",
+    "sha256": "d4f4f9cc077a4567966291c88d2a6b6646fcfa1df81e3d70ef9957ad3280baa2",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Closets/closet-minimalista-gris/closet-minimalista-gris-vista-02.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      960,
+      1280
+    ],
+    "bytes": 26856,
+    "estado": "integrada",
+    "archivo": "closet-gris-gavetas-interiores.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería",
+      "inicio: destacados",
+      "closets: proyectos"
+    ],
+    "proyecto": "closet-gris-gavetas-interiores",
+    "alt": "Clóset gris abierto con repisas y cuatro gavetas centrales",
+    "descripcion": "Al cerrar las puertas, las repisas y gavetas quedan ocultas tras un frente continuo.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      960,
+      1280
+    ],
+    "bytesFinales": 36746,
+    "formato": "webp",
+    "firma": "d7b1b6f9ffe440606de30d4821f4a9d6791e17f776a28716fba73f93696219ad",
+    "sha256": "ab06bcd913228c612b277d71c43711e27087e944cb0e4e0bb556bb434f1d2260",
+    "orientacion": "vertical",
+    "nitidez": 1.3
+  },
+  {
+    "original": "Closets/closet-pared-chocolate/closet-pared-chocolate-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 91876,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-pared-chocolate"
+  },
+  {
+    "original": "Closets/closet-pared-chocolate/closet-pared-chocolate-vista-02.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 74716,
+    "estado": "integrada",
+    "archivo": "closet-claro-tiradores-oscuros.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería",
+      "closets: proyectos"
+    ],
+    "proyecto": "closet-claro-tiradores-oscuros",
+    "alt": "Clóset de acabado claro con tiradores oscuros y dos columnas de gavetas",
+    "descripcion": "Las puertas superiores aprovechan el espacio sobre los dos módulos de gavetas.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 89896,
+    "formato": "webp",
+    "firma": "ed21db48d410489894583ade7e52ee13601129a0d32fc718d758702434b11d1f",
+    "sha256": "ee7fda097c87463cc9f0e84848bc9bd5166c8787f235c1d66d3147a1aa51cf35",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Closets/closet-walk-in-crema-02/closet-walk-in-crema-02-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 53088,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-walk-in-crema-02"
+  },
+  {
+    "original": "Closets/closet-walk-in-crema/closet-walk-in-crema-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1080,
+      1406
+    ],
+    "bytes": 43368,
+    "estado": "integrada",
+    "archivo": "vestidor-claro-gavetas-esquina.webp",
+    "sombras": 7,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "vestidor-claro-gavetas-esquina",
+    "alt": "Vestidor claro con dos módulos de gavetas y barras para ropa",
+    "descripcion": "Las repisas se distribuyen a ambos lados de la zona para prendas largas.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1080,
+      1406
+    ],
+    "bytesFinales": 56440,
+    "formato": "webp",
+    "firma": "58bf8b09598193b1368410932b3e68e10275ae8fe789e692c72263bb532f9417",
+    "sha256": "24a205d23547d855b9cf8d70d6f4d2a9cf58e8a90c868653b055185f753c7c72",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Closets/closet-walk-in-luces/closet-walk-in-luces-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 62566,
+    "estado": "integrada",
+    "archivo": "vestidor-iluminado-con-bandejas.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería",
+      "closets: portada"
+    ],
+    "proyecto": "vestidor-iluminado-con-bandejas",
+    "alt": "Vestidor en esquina con barras, repisas y bandejas bajo una luz integrada",
+    "descripcion": "Un módulo iluminado reúne las bandejas junto a las barras para colgar ropa.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      972,
+      1296
+    ],
+    "bytesFinales": 80190,
+    "formato": "webp",
+    "firma": "8d97256a1b8ad960d8b6f504c1798797ec633278fba1a05a502d16819ae7159e",
+    "sha256": "3fa48da18485e0807347d2927e15870d3717d4989ebcada5d772df1bf651f87a",
+    "orientacion": "vertical",
+    "nitidez": 1.3
+  },
+  {
+    "original": "Closets/closet-walk-in/closet-walk-in-vista-01.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1080,
+      1416
+    ],
+    "bytes": 29108,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-walk-in"
+  },
+  {
+    "original": "Closets/closet-walk-in/closet-walk-in-vista-02.webp",
+    "categoria": "closets",
+    "dimensiones": [
+      1080,
+      1349
+    ],
+    "bytes": 52534,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "closet-walk-in"
+  },
+  {
+    "original": "Cocinas/base-cocina-crema-negro/base-cocina-crema-negro-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1280,
+      720
+    ],
+    "bytes": 29956,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "base-cocina-crema-negro"
+  },
+  {
+    "original": "Cocinas/base-cocina-u-blanca/base-cocina-u-blanca-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1126
+    ],
+    "bytes": 128550,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "archivo": "cocina-blanca-sobre-moteado.webp",
+    "sombras": 28,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "cocina-blanca-sobre-moteado",
+    "alt": "Gabinetes blancos y sobre gris moteado alrededor de un fregador doble",
+    "descripcion": "Las gavetas ocupan un lateral y el fregador queda bajo la ventana, entre dos superficies de trabajo.",
+    "firma": "7f922214e0d65f7efd92f5152b7aa111d13245d4f617ed6ee8f9f40a7109449d",
+    "sha256": "8873acea3b11b9f43f2cc1b442c0620b725788264b93a297fb7a5ed9d5752f75",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 81596
+  },
+  {
+    "original": "Cocinas/cocina-azul-entera/cocina-azul-entera-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      640,
+      1422
+    ],
+    "bytes": 34044,
+    "estado": "excluida",
+    "motivo": "Captura de pantalla",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-azul-entera"
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-betas-chica/cocina-chocolate-betas-chica-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 157094,
+    "estado": "integrada",
+    "archivo": "cocina-horno-empotrado-vetas.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería",
+      "cocinas: proceso"
+    ],
+    "proyecto": "cocina-horno-empotrado-vetas",
+    "alt": "Horno bajo una estufa negra entre gabinetes de acabado veteado",
+    "descripcion": "Una fila de gabinetes altos deja un espacio abierto sobre la estufa.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 92682,
+    "formato": "webp",
+    "firma": "845d49883716238d5fdc59b4a876d99bb68a6c1fd4fcb4f3afbb35b82c7cd760",
+    "sha256": "179be46bd92ff2952e8d7440280c210cd9f672aea33253e1ce2e1e20c2b6b398",
+    "orientacion": "vertical"
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-claro-entera/cocina-chocolate-claro-entera-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 252952,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-chocolate-claro-entera"
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-claro-entera/cocina-chocolate-claro-entera-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 176308,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-lineal-horno-fregador.webp",
+    "sombras": 14,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 190,
+      "top": 140,
+      "width": 1260,
+      "height": 1640
+    },
+    "proyecto": "cocina-lineal-horno-fregador",
+    "alt": "Fregador, gavetas y horno en línea bajo gabinetes altos de tono claro",
+    "descripcion": "Un tramo de sobre entre el fregador y la estufa sirve de superficie de preparación.",
+    "firma": "8a73f5bed03b212548d7b5558f3232790a0c027467d2ee984b432243bae61127",
+    "sha256": "02cdb5da03a43c1371051316cf2b8926a9217e524976f45f48646d3c9333d506",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1229,
+      1600
+    ],
+    "bytesFinales": 108948
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-oscuro-grande/cocina-chocolate-oscuro-grande-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 64498,
+    "estado": "integrada",
+    "archivo": "cocina-lineal-fregador-negro.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "cocina-lineal-fregador-negro",
+    "alt": "Gabinetes de tono madera con tiradores largos y fregador negro",
+    "descripcion": "La zona de lavado comparte un frente con las gavetas y el espacio de preparación.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 82848,
+    "formato": "webp",
+    "firma": "4756c9f5cd3b4ae7906826ffafb5ecd8fff2ebc3c2bfabac4a131b2dfa0470be",
+    "sha256": "d240779f9445069422a47420938f49ac137ea74fbb6f5286e062bd182fa5aba2",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-oscuro-granito/cocina-chocolate-oscuro-granito-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      576,
+      960
+    ],
+    "bytes": 49522,
+    "estado": "excluida",
+    "motivo": "Alternativa de menor interés por luz, encuadre o elementos en obra",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-chocolate-oscuro-granito"
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-oscuro-u/cocina-chocolate-oscuro-u-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 115792,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-microondas-divisiones.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "recorte": {
+      "left": 85,
+      "top": 238,
+      "width": 648,
+      "height": 820
+    },
+    "proyecto": "cocina-veteada-estufa-negra",
+    "alt": "Detalle del microondas con cuatro divisiones abiertas sobre el equipo",
+    "descripcion": "El sobre continúa a ambos lados de la estufa y gira hacia el fregador.",
+    "firma": "14231308728f5696859513fd9b37945a1704e621ddf0fe4e77d5754754c7f171",
+    "sha256": "56e1d34bbdab442177563beaf374e83daa60e4513e74888b62c6962ff6d668be",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      648,
+      820
+    ],
+    "bytesFinales": 27728
+  },
+  {
+    "original": "Cocinas/cocina-chocolate-oscuro-u/cocina-chocolate-oscuro-u-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 116382,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-veteada-estufa-negra.webp",
+    "sombras": 18,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 160,
+      "width": 1126,
+      "height": 1580
+    },
+    "nitidez": 1,
+    "proyecto": "cocina-veteada-estufa-negra",
+    "alt": "Estufa negra con campana bajo gabinetes veteados junto a un sobre gris",
+    "descripcion": "El sobre continúa a ambos lados de la estufa y gira hacia el fregador.",
+    "firma": "b0f86133dbe5b8521e7f424b81a4e8d141a00c11b82cc632925fc5a918bffaa4",
+    "sha256": "44e8ce467338d3e8c79f179444521a9894b356e3aff2f1d55fc01cff6e87170e",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1126,
+      1580
+    ],
+    "bytesFinales": 132726
+  },
+  {
+    "original": "Cocinas/cocina-empresa-chocolate/cocina-empresa-chocolate-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      720,
+      1280
+    ],
+    "bytes": 34788,
+    "estado": "excluida",
+    "motivo": "Alternativa de menor interés por luz, encuadre o elementos en obra",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-empresa-chocolate"
+  },
+  {
+    "original": "Cocinas/cocina-empresa-chocolate/cocina-empresa-chocolate-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1280,
+      720
+    ],
+    "bytes": 29148,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-empresa-chocolate"
+  },
+  {
+    "original": "Cocinas/cocina-entera-chocolate-betas/cocina-entera-chocolate-betas-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 88888,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-entera-chocolate-betas"
+  },
+  {
+    "original": "Cocinas/cocina-entera-chocolate-betas/cocina-entera-chocolate-betas-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 60286,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-entera-chocolate-betas"
+  },
+  {
+    "original": "Cocinas/cocina-entera-gris-betas-taupe/cocina-entera-gris-betas-taupe-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 67230,
+    "estado": "integrada",
+    "archivo": "cocina-gris-columna-microondas.webp",
+    "sombras": 7,
+    "ubicacion": [
+      "galería: ampliación",
+      "cocinas: ampliación"
+    ],
+    "proyecto": "cocina-gris-gavetas-veteadas",
+    "alt": "Vista de la columna con microondas junto a la refrigeradora",
+    "descripcion": "El tramo de sobre iluminado conecta la estufa con la columna del microondas.",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 67304,
+    "formato": "webp",
+    "firma": "39c4ead118fa207f4e8138aed86fdf0eb318778de3f13540f5967e9ff3451a15",
+    "sha256": "ce41604c7aebcdc49bb473659b215c6c8921a06684131c9f244353f3dfe2524c",
+    "orientacion": "vertical"
+  },
+  {
+    "original": "Cocinas/cocina-entera-gris-betas-taupe/cocina-entera-gris-betas-taupe-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 61946,
+    "estado": "integrada",
+    "archivo": "cocina-gris-gavetas-veteadas.webp",
+    "sombras": 8,
+    "ubicacion": [
+      "galería",
+      "cocinas: proyectos"
+    ],
+    "proyecto": "cocina-gris-gavetas-veteadas",
+    "alt": "Gavetas de veta gris junto a la estufa en una cocina en L",
+    "descripcion": "El tramo de sobre iluminado conecta la estufa con la columna del microondas.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 84002,
+    "formato": "webp",
+    "firma": "b3ddf84f823ad6f9176eb6017c1c7275e5af8e6b779dba098562b3405b33ea2c",
+    "sha256": "72b56e4297c09a457efcce0ab06a10beb656e1be54c3d618c487da21a126cca6",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Cocinas/cocina-grande-l-blanca/cocina-grande-l-blanca-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 226290,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-grande-l-blanca"
+  },
+  {
+    "original": "Cocinas/cocina-grande-taupe-madera/cocina-grande-taupe-madera-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1126
+    ],
+    "bytes": 92014,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-grande-taupe-madera"
+  },
+  {
+    "original": "Cocinas/cocina-grande-taupe-madera/cocina-grande-taupe-madera-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1125
+    ],
+    "bytes": 73066,
+    "estado": "integrada",
+    "archivo": "cocina-isla-vista-lateral.webp",
+    "sombras": 9,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "proyecto": "cocina-isla-ventana-gabinetes-veteados",
+    "alt": "Vista lateral de la isla y del fregador con grifo negro",
+    "descripcion": "La luz bajo los gabinetes recorre la esquina. Frente al fregador, la isla amplía la superficie de trabajo.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      900
+    ],
+    "bytesFinales": 43920,
+    "formato": "webp",
+    "firma": "69cde4cbcb813e9b49c9dd8d6dc42a8674be9469a0c40b79fbadaf0e97100c60",
+    "sha256": "e332d3a848e1ab1e9679fd6835ac614ac3d0a6e3e61f7926d664bdd1e1f8fb0e",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Cocinas/cocina-grande-taupe-madera/cocina-grande-taupe-madera-vista-03.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1125,
+      2000
+    ],
+    "bytes": 86262,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-grande-taupe-madera"
+  },
+  {
+    "original": "Cocinas/cocina-grande-taupe-madera/cocina-grande-taupe-madera-vista-04.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1125
+    ],
+    "bytes": 113522,
+    "estado": "integrada",
+    "archivo": "cocina-isla-ventana-gabinetes-veteados.webp",
+    "sombras": 18,
+    "ubicacion": [
+      "galería",
+      "inicio: portada"
+    ],
+    "proyecto": "cocina-isla-ventana-gabinetes-veteados",
+    "alt": "Cocina en L con isla clara, gabinetes superiores veteados y fregador negro bajo la ventana",
+    "descripcion": "La luz bajo los gabinetes recorre la esquina. Frente al fregador, la isla amplía la superficie de trabajo.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1920,
+      1080
+    ],
+    "bytesFinales": 134270,
+    "formato": "webp",
+    "firma": "06e9cdc47ef3f51520a2eed6898818f617d463090357a8ef3fa18f86722b5bb6",
+    "sha256": "c2d47d27484094a776490c514be136dac1159e87aa3b90f7ccd4ba69cdbb419e",
+    "orientacion": "horizontal",
+    "nitidez": 1
+  },
+  {
+    "original": "Cocinas/cocina-grande-taupe-madera/cocina-grande-taupe-madera-vista-05.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1125
+    ],
+    "bytes": 114620,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-grande-taupe-madera"
+  },
+  {
+    "original": "Cocinas/cocina-grande-u-blanca/cocina-grande-u-blanca-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1080,
+      1463
+    ],
+    "bytes": 47768,
+    "estado": "excluida",
+    "motivo": "Alternativa de menor interés por luz, encuadre o elementos en obra",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-grande-u-blanca"
+  },
+  {
+    "original": "Cocinas/cocina-gris-chocolate-cuarzo-completa/cocina-gris-chocolate-cuarzo-completa-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      901,
+      1600
+    ],
+    "bytes": 113316,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-gris-chocolate-cuarzo-completa"
+  },
+  {
+    "original": "Cocinas/cocina-gris-chocolate-cuarzo-completa/cocina-gris-chocolate-cuarzo-completa-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 99734,
+    "estado": "integrada",
+    "archivo": "cocina-antes-instalacion.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería: ampliación",
+      "cocinas: ampliación"
+    ],
+    "proyecto": "cocina-gris-torre-lateral",
+    "alt": "Cocina antes de instalar los gabinetes, con ventana lateral y soportes a la vista",
+    "descripcion": "Los gabinetes superiores de tono cálido contrastan con los frentes grises. El sobre continúa bajo la ventana lateral.",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 96088,
+    "formato": "webp",
+    "firma": "9b80df188d9f449f631d860b30ca25568d8fa61998da070dc22dbe46f536e462",
+    "sha256": "41cbdf48025fbe205ade8e6702a6707070e194fe0b76f262598e05e8dfa8d287",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Cocinas/cocina-gris-chocolate-cuarzo-completa/cocina-gris-chocolate-cuarzo-completa-vista-03.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 83846,
+    "estado": "integrada",
+    "archivo": "cocina-gris-torre-lateral.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería",
+      "inicio: destacados",
+      "cocinas: proyectos",
+      "galer�a: metadatos"
+    ],
+    "proyecto": "cocina-gris-torre-lateral",
+    "alt": "Cocina gris con sobre claro, fregador central y gabinete alto a la derecha",
+    "descripcion": "Los gabinetes superiores de tono cálido contrastan con los frentes grises. El sobre continúa bajo la ventana lateral.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 116636,
+    "formato": "webp",
+    "firma": "08baf5b4483727c0d0f70ca3619eb5f956d460ea17ffa004c84b47d4ed7209c4",
+    "sha256": "282fb20087f159819519c479c5f604178ce3789656ace017f837b99d6a9f6efb",
+    "orientacion": "horizontal",
+    "nitidez": 1
+  },
+  {
+    "original": "Cocinas/cocina-gris-chocolate-cuarzo-completa/cocina-gris-chocolate-cuarzo-completa-vista-04.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 65120,
+    "estado": "integrada",
+    "archivo": "cocina-gris-detalle-fregador.webp",
+    "sombras": 8,
+    "ubicacion": [
+      "galería: ampliación",
+      "cocinas: ampliación"
+    ],
+    "proyecto": "cocina-gris-torre-lateral",
+    "alt": "Detalle del fregador junto a las gavetas grises",
+    "descripcion": "Los gabinetes superiores de tono cálido contrastan con los frentes grises. El sobre continúa bajo la ventana lateral.",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 63724,
+    "formato": "webp",
+    "firma": "19e26484913a97e05dd0695378fdc2b757f84c477c099f61b68f4e0ba63522c7",
+    "sha256": "26c90817b44163d414f49f762abd2ea6c1aa99ce97c13016c7b0f2a9f131b02c",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Cocinas/cocina-gris-chocolate-cuarzo-completa/cocina-gris-chocolate-cuarzo-completa-vista-05.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      901,
+      1600
+    ],
+    "bytes": 138756,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-gris-chocolate-cuarzo-completa"
+  },
+  {
+    "original": "Cocinas/cocina-gris-claro-grande/cocina-gris-claro-grande-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 73212,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-gris-horno-casilleros.webp",
+    "sombras": 24,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 120,
+      "width": 714,
+      "height": 1170
+    },
+    "nitidez": 1,
+    "proyecto": "cocina-gris-horno-casilleros",
+    "alt": "Horno empotrado en una columna gris junto a casilleros verticales y un sobre negro",
+    "descripcion": "La columna del horno marca el extremo de la cocina. Los casilleros aprovechan la esquina sobre el área de trabajo.",
+    "firma": "397c141782ae2a51749d82ed8f915681bcebe0343adb00c8d89cfee511ba2a88",
+    "sha256": "9b273000c8f58b914bd167c622197e8dca1fe939b32db921d5f2736586287686",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      714,
+      1170
+    ],
+    "bytesFinales": 31086
+  },
+  {
+    "original": "Cocinas/cocina-gris-claro-grande/cocina-gris-claro-grande-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 43360,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-gris-claro-grande"
+  },
+  {
+    "original": "Cocinas/cocina-gris-claro-l/cocina-gris-claro-l-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1280,
+      720
+    ],
+    "bytes": 23138,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-gris-claro-l"
+  },
+  {
+    "original": "Cocinas/cocina-gris-grande/cocina-gris-grande-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1125
+    ],
+    "bytes": 104658,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-gris-grande"
+  },
+  {
+    "original": "Cocinas/cocina-gris-mediana/cocina-gris-mediana-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 61594,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-gris-mediana"
+  },
+  {
+    "original": "Cocinas/cocina-isla-bar/cocina-isla-bar-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 164702,
+    "estado": "excluida",
+    "motivo": "Alternativa de menor interés por luz, encuadre o elementos en obra",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-isla-bar"
+  },
+  {
+    "original": "Cocinas/cocina-l-blanca-uso/cocina-l-blanca-uso-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 103214,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-blanca-gabinetes-refrigeradora.webp",
+    "sombras": 17,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 80,
+      "top": 375,
+      "width": 1310,
+      "height": 1370
+    },
+    "mascaras": [
+      [
+        304,
+        358,
+        68,
+        105,
+        "plano"
+      ],
+      [
+        372,
+        358,
+        9,
+        66,
+        "plano"
+      ],
+      [
+        395,
+        363,
+        112,
+        165,
+        "plano"
+      ]
+    ],
+    "proyecto": "cocina-blanca-gabinetes-refrigeradora",
+    "alt": "Cocina blanca en L con lámparas colgantes y gabinetes sobre la refrigeradora",
+    "descripcion": "La fila de puertas altas continúa sobre la refrigeradora y deja un estante abierto en el extremo.",
+    "firma": "88e3e087774a4084c3ac484fe882f6c69ce1b6ba7ed268a655460a19ee44f757",
+    "sha256": "8a7ac77115efa0946d447e1960c168516dd4ecf3d36bd9ab7aa77518c81a6456",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1310,
+      1370
+    ],
+    "bytesFinales": 60884
+  },
+  {
+    "original": "Cocinas/cocina-l-pequena-crema/cocina-l-pequena-crema-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 67224,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-l-pequena-crema"
+  },
+  {
+    "original": "Cocinas/cocina-l-pequena-crema/cocina-l-pequena-crema-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 100484,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-l-pequena-crema"
+  },
+  {
+    "original": "Cocinas/cocina-mediana-negra/cocina-mediana-negra-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 167096,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-mediana-negra"
+  },
+  {
+    "original": "Cocinas/cocina-pequena-chocolate-taupe/cocina-pequena-chocolate-taupe-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 50570,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-compacta-columna-repisas.webp",
+    "sombras": 20,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 235,
+      "width": 938,
+      "height": 990
+    },
+    "mascaras": [
+      [
+        46,
+        392,
+        58,
+        54
+      ],
+      [
+        146,
+        362,
+        20,
+        19
+      ],
+      [
+        161,
+        384,
+        36,
+        49
+      ]
+    ],
+    "nitidez": 1.2,
+    "proyecto": "cocina-compacta-columna-repisas",
+    "alt": "Gabinetes claros con una columna de repisas junto al microondas y gavetas bajo el sobre",
+    "descripcion": "Las repisas estrechas ocupan el espacio entre la refrigeradora y el microondas. El fregador doble queda a la derecha.",
+    "firma": "83219a24d7e3816fa53198492ec2c1e8e9fa63f6d52d75d2e9b598952bb6605b",
+    "sha256": "815f30a6e9410d9f1c72cba1e7b6b9bb785c6db294ea93b962ddbc109ec5ba67",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      938,
+      990
+    ],
+    "bytesFinales": 61470
+  },
+  {
+    "original": "Cocinas/cocina-pequena-crema/cocina-pequena-crema-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 76998,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-pequena-crema"
+  },
+  {
+    "original": "Cocinas/cocina-pequena-veterinaria/cocina-pequena-veterinaria-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 154524,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-pequena-veterinaria"
+  },
+  {
+    "original": "Cocinas/cocina-pequena-veterinaria/cocina-pequena-veterinaria-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1125,
+      2000
+    ],
+    "bytes": 209000,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-pequena-veterinaria"
+  },
+  {
+    "original": "Cocinas/cocina-taupe-l-completa/cocina-taupe-l-completa-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 72962,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "archivo": "cocina-fregador-persiana.webp",
+    "sombras": 32,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 175,
+      "top": 45,
+      "width": 1055,
+      "height": 855
+    },
+    "proyecto": "cocina-fregador-persiana",
+    "alt": "Fregador negro frente a una persiana de franjas, junto a gavetas de frente liso",
+    "descripcion": "El sobre claro se prolonga desde la ventana hasta el módulo con iluminación inferior.",
+    "firma": "93be1f52d8cf7025724e3272d224f31048c338d2ac751dc2cf1f7b689435e1c8",
+    "sha256": "1475af0040fe707a2c39978363adae93219229e29174d0f2038fe3dcd11b0b7a",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1055,
+      855
+    ],
+    "bytesFinales": 46714
+  },
+  {
+    "original": "Cocinas/cocina-taupe-l-completa/cocina-taupe-l-completa-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 75152,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "cocina-taupe-l-completa"
+  },
+  {
+    "original": "Cocinas/cocina-u-gris-betas/cocina-u-gris-betas-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 50996,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-u-gris-betas"
+  },
+  {
+    "original": "Cocinas/cocina-u-gris-betas/cocina-u-gris-betas-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 54688,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-u-gris-betas"
+  },
+  {
+    "original": "Cocinas/cocina-u-gris-blanco/cocina-u-gris-blanco-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 77924,
+    "estado": "integrada",
+    "archivo": "cocina-clara-campana-curva.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "cocina-clara-campana-curva",
+    "alt": "Estufa negra bajo una campana curva entre gabinetes claros",
+    "descripcion": "El sobre rodea la zona de cocción y deja espacio de trabajo a ambos lados.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      1200
+    ],
+    "bytesFinales": 49476,
+    "formato": "webp",
+    "firma": "6b8e5d5f0e28e087c618cf49380ed5b8440f448b772fd43c8ebf6b0f34b48174",
+    "sha256": "d230c4ae433e2aa1c211ec837fb1ca84533b617e99d4386f9499d1349b6b2c31",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Cocinas/cocina-u-led/cocina-u-led-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 80662,
+    "estado": "integrada",
+    "archivo": "cocina-barra-lamparas-colgantes.webp",
+    "sombras": 8,
+    "ubicacion": [
+      "galería",
+      "inicio: proceso"
+    ],
+    "proyecto": "cocina-barra-lamparas-colgantes",
+    "alt": "Barra blanca bajo tres lámparas colgantes frente a la cocina",
+    "descripcion": "La barra delimita la cocina y deja un espacio abierto hacia el comedor.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 76482,
+    "formato": "webp",
+    "firma": "d0f80560fb83d2d40b43f9087d6662d2fc6f2364a365824e6c669f67b5f44ab0",
+    "sha256": "e9e5a1e4555537add3319e7e4e78bdd69d5b9b91bff5bb11b9418c19da3dbf85",
+    "orientacion": "vertical"
+  },
+  {
+    "original": "Cocinas/cocina-u-led/cocina-u-led-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 48274,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-u-led"
+  },
+  {
+    "original": "Cocinas/cocina-xl-taupe/cocina-xl-taupe-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 59030,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "cocina-pasaplatos-gabinetes-vidriados.webp",
+    "sombras": 30,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 250,
+      "width": 1200,
+      "height": 1190
+    },
+    "proyecto": "cocina-pasaplatos-gabinetes-vidriados",
+    "alt": "Frente de cocina con gavetas bajo una abertura amplia y gabinetes superiores de puertas translúcidas",
+    "descripcion": "El sobre continuo conecta la zona de cocción con el pasaplatos.",
+    "firma": "4f39f3edf11c72c61adca1d57a29a6aed5ee55de3341b0af8941ae40591e49e5",
+    "sha256": "698e3aced9adcd06a1e07f128e32a21bda1e69e11c1a7cb01bb85d72983b69f8",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1200,
+      1190
+    ],
+    "bytesFinales": 55102
+  },
+  {
+    "original": "Cocinas/cocina-xl-taupe/cocina-xl-taupe-vista-02.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 51942,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "cocina-xl-taupe"
+  },
+  {
+    "original": "Cocinas/estructura-cocina-crema-larga/estructura-cocina-crema-larga-vista-01.webp",
+    "categoria": "cocinas",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 93292,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "estructura-cocina-crema-larga"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-area-social-edificio/remodelacion-area-social-edificio-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1126
+    ],
+    "bytes": 103160,
+    "estado": "integrada",
+    "archivo": "muro-escalada-vista-frontal.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "proyecto": "muro-escalada-revestimiento-claro",
+    "alt": "Vista de frente de los agarres de colores y las barras del muro de escalada",
+    "descripcion": "El muro de escalada ocupa un lateral del espacio junto al piso verde.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 61388,
+    "formato": "webp",
+    "firma": "ee1679eee16c9330cba6e480272a0fa627585a6d2e534192d24737bebc076af6",
+    "sha256": "c90337e449a19cbde044fe0391c436d12d632df0d6d39b307404fc35a82e08ec",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-area-social-edificio/remodelacion-area-social-edificio-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1126
+    ],
+    "bytes": 98846,
+    "estado": "integrada",
+    "archivo": "muro-escalada-revestimiento-claro.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "muro-escalada-revestimiento-claro",
+    "alt": "Muro gris con agarres de colores junto a una pared de acabado claro",
+    "descripcion": "El muro de escalada ocupa un lateral del espacio junto al piso verde.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 54486,
+    "formato": "webp",
+    "firma": "765eb22e2ea282fcd3ab5cd52c58cb2af90a5a62b19faad203dddc3112dad0b2",
+    "sha256": "6e80aafca102cfb122ac55047537aa9c373415b452ff3b2e3f439bfd60e282d6",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-doble-taupe/remodelacion-bano-doble-taupe-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 44258,
+    "estado": "integrada",
+    "archivo": "bano-doble-lavamanos-flotante.webp",
+    "sombras": 5,
+    "ubicacion": [
+      "galería",
+      "inicio: destacados",
+      "remodelaciones: proyectos"
+    ],
+    "proyecto": "bano-doble-lavamanos-flotante",
+    "alt": "Dos lavamanos blancos con grifos negros sobre un mueble suspendido",
+    "descripcion": "Una repisa abierta separa el sobre de las gavetas que recorren el mueble.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 56028,
+    "formato": "webp",
+    "firma": "8602b14672af89ade5bb869f12db026eaa109623faceda1c7952652aa598ce21",
+    "sha256": "1e5d155245170f4af1443a0152a6f0ba42f76ddeb1dcae1e37054920196988ec",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-entero/remodelacion-bano-entero-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 47438,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "bano-espejo-redondo-lavamanos.webp",
+    "sombras": 6,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "mascaras": [
+      [
+        467,
+        292,
+        82,
+        110,
+        [
+          422,
+          350,
+          124
+        ]
+      ]
+    ],
+    "nitidez": 1,
+    "proyecto": "bano-mueble-suspendido-espejo-redondo",
+    "alt": "Vista frontal del espejo circular con luz integrada y lavamanos redondo",
+    "descripcion": "La luz bajo el lavamanos destaca el espacio libre hasta el piso.",
+    "firma": "cb3fe2c19cd0c42c93303c1fafecd9c7e9a30d5d876ad16f01714d77f8bbd165",
+    "sha256": "932a52e9b2afa1d14fd4476e17b1f8fa541eb4ef49f2ddb91bc96dad51b9cd0b",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      972,
+      1296
+    ],
+    "bytesFinales": 60636
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-entero/remodelacion-bano-entero-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 41004,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-bano-entero"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-entero/remodelacion-bano-entero-vista-03.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 30912,
+    "estado": "integrada",
+    "archivo": "bano-mueble-suspendido-espejo-redondo.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "bano-mueble-suspendido-espejo-redondo",
+    "alt": "Mueble suspendido de tono madera junto a la ducha y un espejo circular",
+    "descripcion": "La luz bajo el lavamanos destaca el espacio libre hasta el piso.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      972,
+      1296
+    ],
+    "bytesFinales": 37262,
+    "formato": "webp",
+    "firma": "b5c883293a037fbd0a064258319469d30bb820c4c9370149eb885c9847d433c3",
+    "sha256": "d2283232ccf92295b698953e7b962efdf60f3648be7e08012c32c06c966b9c82",
+    "orientacion": "vertical",
+    "nitidez": 1.3
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-led/remodelacion-bano-led-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 78066,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "bano-gavetas-espejo-circular.webp",
+    "sombras": 24,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 185,
+      "top": 90,
+      "width": 1200,
+      "height": 1810
+    },
+    "proyecto": "bano-gavetas-espejo-circular",
+    "alt": "Lavamanos redondo sobre un mueble gris de gavetas junto a un espejo con luz perimetral",
+    "descripcion": "El sobre cuadrado deja espacio a los lados del lavamanos y contrasta con las líneas curvas del espejo.",
+    "firma": "096a64dd49aad7cce4abdebe578ca4ae16a7358b30058161da22d9a3cebeed1e",
+    "sha256": "c0846f79d451b3a00597fce3289516212d637a6fe1a3ff29287d37c8384518cc",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1061,
+      1600
+    ],
+    "bytesFinales": 47414
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-sencillo/remodelacion-bano-sencillo-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1600,
+      1200
+    ],
+    "bytes": 48410,
+    "estado": "integrada",
+    "archivo": "lavamanos-blanco-sobre-negro.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "proyecto": "bano-compacto-gabinete-superior",
+    "alt": "Detalle del lavamanos blanco y el grifo negro sobre el mueble claro",
+    "descripcion": "El gabinete superior añade repisas sobre el inodoro y junto al espejo.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1600,
+      1200
+    ],
+    "bytesFinales": 65390,
+    "formato": "webp",
+    "firma": "524ecb9ff1a8694c77d108b882eb4380212e94162a252eff27e0d2b3f23855b7",
+    "sha256": "3ea44ec608c10f3081f4623fef94476dee4464dcd9382b2acd24c74182399613",
+    "orientacion": "horizontal",
+    "nitidez": 1
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-sencillo/remodelacion-bano-sencillo-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 71890,
+    "estado": "integrada",
+    "archivo": "bano-compacto-gabinete-superior.webp",
+    "sombras": 8,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "bano-compacto-gabinete-superior",
+    "alt": "Lavamanos blanco sobre base clara junto a un gabinete de pared abierto",
+    "descripcion": "El gabinete superior añade repisas sobre el inodoro y junto al espejo.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 62550,
+    "formato": "webp",
+    "firma": "f952f14ce4f6421ee25c3d4454b7652f0af0006749644a7a7a67aadd48b758da",
+    "sha256": "c900ea29741dd3e08988ce50f2dedfff95e9f3bf13a5467429ce47ea8d0c3afa",
+    "orientacion": "vertical"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-taupe/remodelacion-bano-taupe-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      972,
+      1296
+    ],
+    "bytes": 48408,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-bano-taupe"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-taupe/remodelacion-bano-taupe-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 68550,
+    "estado": "integrada",
+    "archivo": "bano-doble-gavetas-tiradores-negros.webp",
+    "sombras": 6,
+    "ubicacion": [
+      "galería",
+      "remodelaciones: proceso"
+    ],
+    "proyecto": "bano-doble-gavetas-tiradores-negros",
+    "alt": "Mueble de baño con dos lavamanos cuadrados, espejo ancho y tiradores negros",
+    "descripcion": "Dos grupos de gavetas flanquean las puertas centrales bajo el sobre claro.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 90824,
+    "formato": "webp",
+    "firma": "bb9746b8db63f16d4f015edf20a714ac47014822c235972e3b554a5a85769f03",
+    "sha256": "2382572a455afee5d46cc195348c1f282a08b656382ea6eb79d45da70064bc17",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Remodelaciones/remodelacion-banio-taupe/remodelacion-bano-taupe-vista-03.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 68550,
+    "estado": "excluida",
+    "motivo": "Duplicado exacto de la vista 02 (97)",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-bano-taupe"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-barbacoa-terraza/remodelacion-barbacoa-terraza-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 545442,
+    "estado": "excluida",
+    "motivo": "Vista de instalación con herramientas sobre el mueble. La toma terminada del mismo proyecto ya está en galería.",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "remodelacion-barbacoa-terraza"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-barbacoa-terraza/remodelacion-barbacoa-terraza-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 475212,
+    "estado": "integrada",
+    "archivo": "terraza-mueble-lineal-fregador.webp",
+    "sombras": 8,
+    "ubicacion": [
+      "galería",
+      "remodelaciones: proyectos"
+    ],
+    "proyecto": "terraza-mueble-lineal-fregador",
+    "alt": "Gabinetes bajos y fregador bajo la abertura de una terraza cubierta",
+    "descripcion": "El sobre continuo aprovecha el largo de la terraza y deja libre la vista al exterior.",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1600,
+      1200
+    ],
+    "bytesFinales": 312532,
+    "formato": "webp",
+    "firma": "c61f676d308d0b587b93bb3ddb91a2a60719c5012dc33ba454ba98c4733d1fa6",
+    "sha256": "73267b49906896c4a0b4e06fdaa85d3da4f3481d13ba1c0d7c35169378f80cf8",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-chimenea/remodelacion-chimenea-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1600,
+      900
+    ],
+    "bytes": 133108,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "remodelacion-chimenea"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-cuna/remodelacion-cuna-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1280,
+      960
+    ],
+    "bytes": 76596,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "remodelacion-cuna"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-empresa-negro/remodelacion-empresa-negro-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 160410,
+    "estado": "excluida",
+    "motivo": "Persona sobre el extremo del escritorio. El proyecto ya incluye tres vistas despejadas.",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-empresa-negro"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-empresa-negro/remodelacion-empresa-negro-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 99160,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "oficina-panel-mesa-reuniones.webp",
+    "sombras": 22,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 140,
+      "width": 1500,
+      "height": 1700
+    },
+    "proyecto": "oficina-panel-mesa-reuniones",
+    "alt": "Mesa de reuniones con sillas negras frente a una pantalla sobre un panel oscuro",
+    "descripcion": "El acabado oscuro de la mesa se repite en el panel que enmarca la pantalla.",
+    "firma": "b755d1bb9ebb9e6fcb562d900bf75d663d4aaf6608a49d53deb1ce8c4801af9c",
+    "sha256": "6f37360218d5c556d74dbb1ad9b43f5e03bb76e12eb368a3b42df8a87dc8a347",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1412,
+      1600
+    ],
+    "bytesFinales": 66600
+  },
+  {
+    "original": "Remodelaciones/remodelacion-empresa-negro/remodelacion-empresa-negro-vista-03.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1500
+    ],
+    "bytes": 285432,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "archivo": "escritorio-oscuro-gaveteras.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "proyecto": "oficina-panel-mesa-reuniones",
+    "alt": "Vista interior del escritorio en L con gavetas en los dos extremos",
+    "descripcion": "El acabado oscuro de la mesa se repite en el panel que enmarca la pantalla.",
+    "firma": "66eb5c1cbc8fafa9ca29d2c29d635e82792dc837ccad7103684141020e4c2ecb",
+    "sha256": "21ed7d6895b71d28181f0639ea71e576852d3837b1dfbe38a2201d13449a7743",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      1200
+    ],
+    "bytesFinales": 175312
+  },
+  {
+    "original": "Remodelaciones/remodelacion-empresa-negro/remodelacion-empresa-negro-vista-04.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 232796,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "escritorio-oscuro-en-l.webp",
+    "sombras": 10,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 375,
+      "width": 1500,
+      "height": 1440
+    },
+    "proyecto": "oficina-panel-mesa-reuniones",
+    "alt": "Escritorio en L con dos sillas de visita frente al tramo largo",
+    "descripcion": "El acabado oscuro de la mesa se repite en el panel que enmarca la pantalla.",
+    "firma": "61b7385bda84af74b548b5cf3d992e975430a635c70a81d0df183e356cd9d721",
+    "sha256": "6a9a1437f833fdeb0b9602e68da540d3f230cbcdf040c35d92372e99325161f1",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1500,
+      1440
+    ],
+    "bytesFinales": 184176
+  },
+  {
+    "original": "Remodelaciones/remodelacion-mesa-recepcion/remodelacion-mesa-recepcion-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 26494,
+    "estado": "integrada",
+    "archivo": "recepcion-blanca-esquina.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "recepcion-blanca-esquina",
+    "alt": "Mostrador blanco con frente elevado y superficie de trabajo en L",
+    "descripcion": "El mostrador continúa en un módulo bajo con puertas junto a la pared lateral.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 31854,
+    "formato": "webp",
+    "firma": "25bdf2fe89149fac0ebc9ab09aa29661f450ecc0014f2668bcb5a4532662236a",
+    "sha256": "453a721771a9a5c478343a3f958cf447c61fe65d7a435519ce126719c1619a83",
+    "orientacion": "vertical",
+    "nitidez": 1.3
+  },
+  {
+    "original": "Remodelaciones/remodelacion-puestos-de-trabajo/remodelacion-puestos-de-trabajo-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1500,
+      2000
+    ],
+    "bytes": 324940,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "archivo": "oficina-estaciones-divisiones.webp",
+    "sombras": 10,
+    "ubicacion": [
+      "galería"
+    ],
+    "recorte": {
+      "left": 819,
+      "top": 355,
+      "width": 680,
+      "height": 1020
+    },
+    "proyecto": "oficina-estaciones-divisiones",
+    "alt": "Escritorios con separadores claros y gabinetes de veta horizontal sobre las pantallas",
+    "descripcion": "Las divisiones separan los puestos y dejan libre la superficie de cada escritorio.",
+    "firma": "71bbde5ca664d462687715cd38893a603ee897099c6590b6c5fdce6167016665",
+    "sha256": "bb2cd933dff17258630b93b8460ad2c720a456bc1a6da9a98216e8baaae437cd",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      680,
+      1020
+    ],
+    "bytesFinales": 64128
+  },
+  {
+    "original": "Remodelaciones/remodelacion-sala-apartamento/remodelacion-sala-apartamento-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 130850,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-sala-apartamento"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-sala-apartamento/remodelacion-sala-apartamento-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1125
+    ],
+    "bytes": 182898,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "remodelacion-sala-apartamento"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-sala-apartamento/remodelacion-sala-apartamento-vista-03.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 37504,
+    "estado": "integrada",
+    "archivo": "pared-blanca-molduras.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería"
+    ],
+    "proyecto": "pared-blanca-molduras",
+    "alt": "Molduras rectangulares blancas en dos filas a lo largo de una pared",
+    "descripcion": "Los marcos de dos alturas dividen el paño de pared en secciones verticales.",
+    "orientacionCorregida": false,
+    "calidadWebP": 88,
+    "dimensionesFinales": [
+      1200,
+      1600
+    ],
+    "bytesFinales": 45968,
+    "formato": "webp",
+    "firma": "579cecaaa632373c732bb505ff3d7fb34ff1dc53e171a46bff466852ab8509fc",
+    "sha256": "1b11f794def15a309c2c19f4729aecec5b4c3bc4a287d76da0fde5211e2f0ec6",
+    "orientacion": "vertical",
+    "nitidez": 1
+  },
+  {
+    "original": "Remodelaciones/remodelacion-sala/remodelacion-sala-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      899,
+      1599
+    ],
+    "bytes": 78848,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-sala"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 98046,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-02.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      2000,
+      1126
+    ],
+    "bytes": 226666,
+    "estado": "integrada",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "archivo": "salon-manicura-mesas-blancas.webp",
+    "sombras": 7,
+    "ubicacion": [
+      "galería",
+      "remodelaciones: portada"
+    ],
+    "recorte": {
+      "left": 0,
+      "top": 0,
+      "width": 1540,
+      "height": 1126
+    },
+    "proyecto": "salon-sillones-pedicura",
+    "alt": "Mesas blancas de manicura con sillas verdes frente al exhibidor de esmaltes",
+    "descripcion": "Las mesas de manicura se distribuyen frente al exhibidor de esmaltes. Al fondo, una fila de sillones ocupa la zona de pedicura.",
+    "firma": "59c6a6a01e15360fd02eacc90d8072594c9fd2ca91d35eb801b03e6ab9d40104",
+    "sha256": "179b3bc46ebdbfc83c4935b66c4efdd00820cad9b74f044142f929b7f5832823",
+    "orientacionCorregida": false,
+    "calidadWebP": 86,
+    "dimensionesFinales": [
+      1540,
+      1126
+    ],
+    "bytesFinales": 180390
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-03.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 130958,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-04.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 91426,
+    "estado": "integrada",
+    "archivo": "salon-sillones-pedicura.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "proyecto": "salon-sillones-pedicura",
+    "alt": "Sillones negros de pedicura junto a un exhibidor blanco de esmaltes",
+    "descripcion": "Las mesas de manicura se distribuyen frente al exhibidor de esmaltes. Al fondo, una fila de sillones ocupa la zona de pedicura.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 87320,
+    "formato": "webp",
+    "firma": "554e1d93f10db999fbb6f3e78272affc478758cd5b5f0e4a2801b42fc27b69d9",
+    "sha256": "98e2aa07611be759f61c18c6743670b06404c9dd786eeef3337ada72f714fb9e",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-05.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 98426,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "horizontal",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-06.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      901,
+      1600
+    ],
+    "bytes": 59938,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-07.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      901,
+      1600
+    ],
+    "bytes": 84874,
+    "estado": "excluida",
+    "motivo": "Vista casi idéntica a otra del mismo grupo",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-08.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 118892,
+    "estado": "integrada",
+    "archivo": "exhibidor-esmaltes-gavetas.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería: ampliación"
+    ],
+    "proyecto": "salon-sillones-pedicura",
+    "alt": "Exhibidor de esmaltes con tres secciones, gavetas y lavamanos lateral",
+    "descripcion": "Las mesas de manicura se distribuyen frente al exhibidor de esmaltes. Al fondo, una fila de sillones ocupa la zona de pedicura.",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 114060,
+    "formato": "webp",
+    "firma": "7a1511f57ecdc384d61f76da07fec949791a0bc6f43e65967617bb388ba02128",
+    "sha256": "940628c186f2979392b0d135fc3bd41a2fd73c619c56a874831ec5a7f681a41f",
+    "orientacion": "horizontal"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-09.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      901,
+      1600
+    ],
+    "bytes": 69816,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-salon-de-belleza-completo/remodelacion-salon-de-belleza-completo-vista-10.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 55076,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-salon-de-belleza-completo"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-sillon/remodelacion-sillon-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1126,
+      2000
+    ],
+    "bytes": 129902,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-sillon"
+  },
+  {
+    "original": "Remodelaciones/remodelacion-terraza/remodelacion-terraza-vista-01.webp",
+    "categoria": "remodelaciones",
+    "dimensiones": [
+      1200,
+      1600
+    ],
+    "bytes": 150866,
+    "estado": "excluida",
+    "motivo": "Reserva: solución similar o toma menos despejada que la selección",
+    "formato": "webp",
+    "orientacion": "vertical",
+    "grupo": "remodelacion-terraza"
+  },
+  {
+    "original": "Seguimiento/cocina-gris-entrada.jpeg",
+    "archivo": "cocina-gris-entrada.webp",
+    "sombras": 12,
+    "ubicacion": [
+      "galería"
+    ],
+    "formato": "jpeg",
+    "orientacion": "vertical",
+    "dimensiones": [
+      901,
+      1600
+    ],
+    "bytes": 170724,
+    "categoria": "cocinas",
+    "proyecto": "cocina-gris-torre-lateral",
+    "alt": "Vista desde la entrada de la cocina instalada con iluminación bajo los gabinetes",
+    "descripcion": "Los gabinetes superiores de tono cálido contrastan con los frentes grises. El sobre continúa bajo la ventana lateral.",
+    "estado": "integrada",
+    "firma": "ce1a16b6eee04f9f8d40b630afb5773e37c6833005a2f0e73af0f93e827c07a6",
+    "sha256": "2ad1a5fa04ce25c03e1c8d26fbf9d15c594bad2cd64f9cec143abd1bafa3e3c2",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      901,
+      1600
+    ],
+    "bytesFinales": 155880
+  },
+  {
+    "original": "Seguimiento/cocina-gris-render.jpeg",
+    "archivo": "cocina-gris-render.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería",
+      "inicio",
+      "nosotros"
+    ],
+    "formato": "jpeg",
+    "orientacion": "horizontal",
+    "dimensiones": [
+      1600,
+      941
+    ],
+    "bytes": 190207,
+    "categoria": "cocinas",
+    "proyecto": "cocina-gris-torre-lateral",
+    "alt": "Render de la cocina en L con gabinetes en tono madera, sobre blanco y torre lateral",
+    "descripcion": "Los gabinetes superiores de tono cálido contrastan con los frentes grises. El sobre continúa bajo la ventana lateral.",
+    "estado": "integrada",
+    "firma": "9000ca15e77b3f66019b62edc3cda152c5a7d171144422a7a4383eaedb02d328",
+    "sha256": "f2055aad545f072e7e1a9e41d502e110683eae0683b4ecb96e4ccbddca1c6144",
+    "orientacionCorregida": false,
+    "calidadWebP": 84,
+    "dimensionesFinales": [
+      1600,
+      941
+    ],
+    "bytesFinales": 62004
+  },
+  {
+    "original": "Seguimiento/fregador-persiana-montaje.jpeg",
+    "archivo": "fregador-persiana-montaje.webp",
+    "sombras": 23,
+    "recorte": {
+      "left": 160,
+      "top": 0,
+      "width": 1210,
+      "height": 515
+    },
+    "ubicacion": [
+      "galería"
+    ],
+    "formato": "jpeg",
+    "orientacion": "horizontal",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 123879,
+    "categoria": "cocinas",
+    "proyecto": "cocina-fregador-persiana",
+    "alt": "Gabinetes superiores aún sin puertas a ambos lados de la ventana durante el montaje",
+    "descripcion": "El sobre claro se prolonga desde la ventana hasta el módulo con iluminación inferior.",
+    "estado": "integrada",
+    "firma": "dd2acaedb880618b42e013ed9038c9e7a5a4a4b20af444394a1768d76754039c",
+    "sha256": "d7be5d1d038ab91662e080421ec784c70d76c8579ced7213b236c1c099e98759",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1210,
+      515
+    ],
+    "bytesFinales": 42224
+  },
+  {
+    "original": "Seguimiento/cocina-lineal-sobre-gris.jpeg",
+    "archivo": "cocina-lineal-sobre-gris.webp",
+    "sombras": 15,
+    "ubicacion": [
+      "galería"
+    ],
+    "formato": "jpeg",
+    "orientacion": "horizontal",
+    "dimensiones": [
+      1600,
+      901
+    ],
+    "bytes": 124168,
+    "categoria": "cocinas",
+    "proyecto": "cocina-lineal-sobre-gris",
+    "alt": "Cocina en instalación con puertas claras, sobre gris y enfriador bajo el módulo izquierdo",
+    "descripcion": "El espacio para la refrigeradora separa el módulo de bebidas de la zona de cocción. La foto muestra los muebles instalados antes de terminar la pared.",
+    "estado": "integrada",
+    "firma": "786cf149d9ca91afdebe2e4d9d38d3a714b6a92a798246bf8e18b5085668f69f",
+    "sha256": "f0e5fff4ee10c9578ccd9ee7f856cf68740cbe2ea41369ece402350f222287c4",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      1600,
+      901
+    ],
+    "bytesFinales": 86534
+  },
+  {
+    "original": "Seguimiento/centro-tv-gris-render.jpeg",
+    "archivo": "centro-tv-gris-render.webp",
+    "sombras": 0,
+    "ubicacion": [
+      "galería"
+    ],
+    "formato": "jpeg",
+    "orientacion": "vertical",
+    "dimensiones": [
+      592,
+      660
+    ],
+    "bytes": 47952,
+    "categoria": "centros-de-tv",
+    "proyecto": "centro-entretenimiento",
+    "alt": "Render del mueble gris de TV con nichos iluminados sobre la pantalla y a su izquierda",
+    "descripcion": "Las repisas iluminadas rodean la pantalla. Un módulo bajo con gavetas ocupa el ancho del panel gris.",
+    "estado": "integrada",
+    "firma": "4fda819868ecc1dd9b365c927362d9888618b569efcab4cf86e110109adb88cc",
+    "sha256": "f0067f171b8eb65b57e6b77efdc22874f128a5e283735b6b9aaa1190d895e050",
+    "orientacionCorregida": false,
+    "calidadWebP": 82,
+    "dimensionesFinales": [
+      592,
+      660
+    ],
+    "bytesFinales": 11200
+  }
+]
