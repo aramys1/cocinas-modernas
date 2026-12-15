@@ -262,6 +262,8 @@ test('preview has noindex policy, blocked robots and no advertised localhost sit
   }).default();
   const sitemap = load('app/sitemap.ts', {
     '@/lib/site-config': config,
+    '@/data/cases': load('data/cases.ts'),
+    '@/data/projects': load('data/projects.ts'),
   }).default();
   const metadata = load('lib/seo.ts', { './site-config': config }).pageMetadata(
     'Prueba',
@@ -282,13 +284,25 @@ test('configured domain generates canonical URLs, OG and sitemap for all pages',
   );
   const sitemap = load('app/sitemap.ts', {
     '@/lib/site-config': config,
+    '@/data/cases': load('data/cases.ts'),
+    '@/data/projects': load('data/projects.ts'),
   }).default();
   const metadata = load('lib/seo.ts', { './site-config': config }).pageMetadata(
     'Prueba',
     'Descripción',
     '/closets',
   );
-  assert.equal(sitemap.length, config.sitePaths.length);
+  const { projectCases } = load('data/cases.ts');
+  const kitchen = sitemap.find(page => page.url.endsWith('/proyectos/cocina-gris-torre-lateral'));
+  assert.ok(kitchen.images.includes('https://example.test/proyectos/cocina-gris-torre-lateral.webp'));
+  const { publishedProjects } = load('data/projects.ts');
+  const { finishes } = load('data/finishes.ts');
+  assert.equal(new Set(sitemap.map(item => item.url)).size, config.sitePaths.length + projectCases.length);
+  for (const entry of projectCases) {
+    assert.ok(publishedProjects.some(p => p.id === entry.id), entry.id);
+    assert.ok(sitemap.some(item => item.url === 'https://example.test/proyectos/' + entry.id));
+    for (const id of entry.finishIds) assert.ok(finishes.some(f => f.id === id), id);
+  }
   assert.ok(
     sitemap.every(({ url }) => url.startsWith('https://example.test/')),
   );
@@ -299,6 +313,33 @@ test('configured domain generates canonical URLs, OG and sitemap for all pages',
     'https://example.test/cocina-gris-hero.png',
   );
   assert.equal(metadata.robots.index, true);
+});
+
+test('simulator links reproduce finishes and reject unknown materials or invalid settings', () => {
+  const simulator = load('lib/project-designs.ts', {
+    '@/data/finishes': load('data/finishes.ts'),
+  });
+  const { projectCases } = load('data/cases.ts');
+  for (const entry of projectCases) {
+    const path = simulator.simulatorLink(entry.id);
+    if (!path) continue;
+    const code = path.split('#d=')[1];
+    const { model, settings } = simulator.decodeDesign(code);
+    assert.equal(simulator.encodeDesign(model, settings), code);
+    for (const id of entry.finishIds.filter(id => id !== 'led')) {
+      assert.ok(settings.materials.includes(id), entry.id);
+    }
+  }
+  const original = simulator.defaults(1);
+  Object.assign(original, {
+    cover: true, paint: 'Verde salvia', light: 'Fría', hood: 'ebony',
+    size: 'Grande', metal: 'gold', layout: simulator.layouts[1], style: 'Perfil',
+  });
+  const code = simulator.encodeDesign(1, original);
+  assert.deepEqual(simulator.decodeDesign(code).settings, original);
+  assert.equal(simulator.decodeDesign(code.replace('garden-oak', 'granito')), undefined);
+  assert.equal(simulator.decodeDesign(code + '0'), undefined);
+  assert.equal(simulator.decodeDesign('v1.99.invalid'), undefined);
 });
 
 test('site URL rejects paths and credentials', () => {

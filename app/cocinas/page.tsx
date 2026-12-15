@@ -1,3 +1,4 @@
+import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
 import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
@@ -22,8 +23,8 @@ const cover = {
 const processPhoto = projectPhoto('cocina-horno-empotrado-vetas');
 
 export const metadata = pageMetadata(
-  'Cocinas y Muebles de Cocina a Medida en Panamá',
-  'Diseño y fabricación de cocinas y muebles de cocina a medida en Panamá. Gabinetes, gavetas, almacenamiento y acabados adaptados a cada espacio.',
+  'Diseño de cocinas a medida en Panamá',
+  'Explora cocinas en L, con isla o lineales. Diseñamos e instalamos gabinetes a medida en Panamá y te ayudamos a elegir sobres y acabados.',
   '/cocinas',
   cover.image,
   cover.alt,
@@ -77,7 +78,7 @@ const kitchenMaterials: MaterialItem[] = [
     title: 'Aglomerado hidrófugo',
 
     description:
-      'Trabajamos principalmente con tableros de aglomerado hidrófugo revestidos de melamina de IMECA.',
+      'Trabajamos principalmente con tableros de aglomerado hidrófugo revestidos de melamina que adquirimos en IMECA.',
 
     image: '/aglomerado-hidrofugo.png',
 
@@ -179,14 +180,14 @@ const faqs: FAQItem[] = [
     question: '¿Cuánto demora la instalación de una cocina?',
 
     answer:
-      'Cuando el espacio está preparado y todos los elementos acordados están disponibles, normalmente buscamos completar la instalación de una cocina residencial en un solo día. Esto permite reducir las molestias dentro del hogar y optimizar el trabajo de instalación. Proyectos o trabajos adicionales pueden requerir más tiempo.',
+      'Una cocina residencial suele instalarse en un día si el espacio está preparado y todos los materiales y electrodomésticos ya están en el lugar. El tamaño de la cocina, el retiro de muebles anteriores y otros trabajos pueden ampliar el plazo.',
   },
 
   {
     question: '¿Puedo elegir los materiales, colores y acabados?',
 
     answer:
-      'Sí. La cotización de los tableros parte del catálogo de IMECA. Si prefieres un acabado de otra tienda de confianza, confirmamos la disponibilidad y actualizamos la cotización con los precios de ese proveedor.',
+      'Sí. Tomamos como referencia el catálogo de Hispanos y cotizamos según los precios y la disponibilidad de IMECA. Si prefieres un acabado de otra tienda de confianza, confirmamos la disponibilidad y actualizamos la cotización con los precios de ese proveedor.',
   },
 
   {
@@ -200,8 +201,7 @@ const faqs: FAQItem[] = [
   {
     question: '¿Qué garantía tienen las cocinas?',
 
-    answer:
-      'Ofrecemos una garantía de 3 meses por defectos relacionados con la instalación. La garantía no cubre daños ocasionados por mal uso, productos de limpieza inadecuados, sustancias abrasivas u otras condiciones ajenas al trabajo de instalación.',
+    answer: installationWarranty,
   },
 ];
 
@@ -211,8 +211,8 @@ export default function CocinasPage() {
   ================================= */
 
   const structuredData = serviceSchema(
-    'Cocinas y Muebles de Cocina a Medida en Panamá',
-    'Diseño y fabricación de cocinas y muebles de cocina a medida en Panamá. Gabinetes, gavetas, almacenamiento y acabados adaptados a cada espacio.',
+    'Diseño de cocinas a medida en Panamá',
+    'Explora cocinas en L, con isla o lineales. Diseñamos e instalamos gabinetes a medida en Panamá y te ayudamos a elegir sobres y acabados.',
     '/cocinas',
     faqs,
   );
@@ -230,7 +230,7 @@ export default function CocinasPage() {
       ================================= */}
 
       <ServiceHero
-        title="Cocinas a medida en Panamá"
+        title="Cocinas modernas a medida en Panamá"
         description="Diseñamos y fabricamos gabinetes, gavetas e islas según el espacio disponible y tu forma de cocinar."
         image={cover.image}
         imageAlt={cover.alt}
@@ -252,7 +252,7 @@ export default function CocinasPage() {
       <ServiceGuide
         category="cocinas"
         title="¿Qué distribución te conviene?"
-        introduction="Anota el largo de cada pared y dónde están las puertas, ventanas y tomas de agua. Una foto y las medidas de tus electrodomésticos nos ayudan a orientar la primera conversación."
+        introduction="Cuéntanos cómo cocinas y qué equipos vas a usar. Nuestro equipo verifica las medidas, las conexiones de agua y la posición de puertas y ventanas durante la visita."
         options={guideOptions}
       />
 
@@ -262,7 +262,7 @@ export default function CocinasPage() {
 
       <Materials
         title="Materiales y acabados para tu cocina"
-        description="Elige entre sobres de cuarzo, granito o piedra sinterizada. Podemos combinar el sobre con frentes lisos o veteados del catálogo de IMECA."
+        description="Elige entre sobres de cuarzo, granito o piedra sinterizada. Podemos combinar el sobre con frentes lisos o veteados del catálogo de Hispanos."
         materials={kitchenMaterials}
       />
 

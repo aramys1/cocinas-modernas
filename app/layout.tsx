@@ -33,8 +33,9 @@ const gaId = /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_ID ?? '')
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  applicationName: siteConfig.name,
   title: {
-    default: 'Muebles a medida en Panamá | Cocinas Modernas',
+    default: 'Cocinas Modernas y muebles a medida en Panamá',
     template: '%s | Cocinas Modernas',
   },
   description:
@@ -74,7 +75,7 @@ export default function RootLayout({
             ],
           }}
         />
-        {gaId && (
+        {isPublicSite && gaId && (
           <>
             <Script
               src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}

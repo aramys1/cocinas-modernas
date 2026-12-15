@@ -1,5 +1,6 @@
 import ServiceFAQ from './ServiceFAQ';
 import JsonLd from './JsonLd';
+import { installationWarranty } from '@/data/faq';
 
 const faqs = [
   {
@@ -11,9 +12,9 @@ const faqs = [
     answer: 'Aceptamos efectivo, Yappy y transferencia bancaria.',
   },
   {
-    question: '¿Cuánto tiempo toma un proyecto?',
+    question: '¿Cuánto tarda la instalación de los muebles?',
     answer:
-      'La duración depende del tamaño y alcance del proyecto. Cuando el espacio está preparado y todos los elementos acordados están disponibles, normalmente buscamos instalar una cocina residencial, un clóset o un centro de entretenimiento en un día. El diseño, la fabricación y los trabajos adicionales requieren su propia planificación.',
+      'La instalación de una cocina, un clóset o un mueble de TV suele tomar un día si el espacio está listo y ya están en el lugar los materiales y los electrodomésticos necesarios. El plazo depende del tamaño y los trabajos adicionales. El diseño y la fabricación se programan por separado.',
   },
   {
     question: '¿Qué materiales utilizan en sus muebles?',
@@ -21,9 +22,9 @@ const faqs = [
       'Trabajamos principalmente con aglomerado de melamina hidrófugo y diferentes opciones de colores, acabados y herrajes. Para los sobres de cocina se pueden utilizar cuarzo, granito o piedra sinterizada según el proyecto.',
   },
   {
-    question: '¿Qué áreas y servicios abarcan?',
+    question: '¿Pueden retirar los muebles anteriores y remodelar el espacio?',
     answer:
-      'Diseñamos, fabricamos e instalamos cocinas, clósets, centros de entretenimiento y mobiliario residencial, comercial y empresarial a medida. También realizamos remodelaciones residenciales, comerciales e institucionales con los trabajos complementarios acordados para cada proyecto.',
+      'Sí. Podemos desmontar y retirar los muebles anteriores. Durante la visita definimos contigo si conviene incluir plomería, electricidad, gypsum, pintura o revestimientos en la cotización.',
   },
   {
     question: '¿Trabajan con diseños o renders previos?',
@@ -37,8 +38,7 @@ const faqs = [
   },
   {
     question: '¿Ofrecen garantía?',
-    answer:
-      'Ofrecemos 3 meses de garantía por defectos relacionados con nuestra instalación. No cubre mal uso, productos de limpieza inadecuados, sustancias abrasivas, otras causas externas ni trabajos realizados por terceros.',
+    answer: installationWarranty,
   },
 ];
 

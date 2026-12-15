@@ -1,8 +1,52 @@
-﻿export const finishes = [
-  {id:'melamina', name:'Melamina hidrófuga', text:'Para puertas, gavetas e interiores usamos principalmente aglomerado hidrófugo con melamina de IMECA. Revisamos la muestra de color contigo.'},
-  {id:'cuarzo', name:'Cuarzo', text:'Para un sobre con un tono definido, compara el fondo y el tamaño de las vetas con las puertas elegidas.'},
-  {id:'granito', name:'Granito', text:'Cada pieza de piedra natural tiene variaciones. Conviene elegir la losa y revisar dónde quedarán las uniones.'},
-  {id:'sinterizada', name:'Piedra sinterizada', text:'Si quieres continuar el diseño del sobre hacia el frente de la pared, revisamos el formato y los cortes necesarios.'},
-  {id:'blum', name:'Herrajes Blum', text:'Podemos cotizar rieles ocultos para gavetas, bisagras y brazos de apertura para puertas elevables según el peso y el tamaño de cada frente.'},
-  {id:'led', name:'Iluminación integrada', text:'Define qué quieres iluminar antes de fabricar. Podemos prever los puntos de luz para un sobre de trabajo, una repisa o el interior del clóset.'},
+﻿export type Finish = {
+  id: string;
+  name: string;
+  group: 'Tableros' | 'Colores de tableros' | 'Sobres' | 'Herrajes' | 'Iluminación';
+  text: string;
+  image?: string;
+  color?: string;
+};
+
+export const finishes: Finish[] = [
+  { id: 'melamina', group: 'Tableros', name: 'Melamina hidrófuga', image: '/aglomerado-hidrofugo.png',
+    text: 'Usamos principalmente aglomerado hidrófugo revestido de melamina para puertas, gavetas e interiores.' },
+  { id: 'blanco', group: 'Colores de tableros', name: 'Blanco', color: '#fafafa',
+    text: 'Un fondo claro para destacar la iluminación y los accesorios.' },
+  { id: 'gris-suave', group: 'Colores de tableros', name: 'Gris suave', color: '#bdbebb',
+    text: 'Combina con puertas superiores en Garden Oak.' },
+  { id: 'taupe', group: 'Colores de tableros', name: 'Taupe', color: '#a79989',
+    text: 'Tono cálido entre gris y beige para combinar con madera.' },
+  { id: 'cenizo', group: 'Colores de tableros', name: 'Cenizo', color: '#898988',
+    text: 'Gris medio para muebles bajos con un sobre blanco.' },
+  { id: 'grafito', group: 'Colores de tableros', name: 'Gris grafito', color: '#474745',
+    text: 'Gris oscuro para combinar con cuarzo negro o un sobre claro.' },
+  { id: 'garden-oak', group: 'Colores de tableros', name: 'Garden Oak', image: '/muestras/garden-oak.webp',
+    text: 'Veta cálida para contrastar con frentes lisos en taupe.' },
+  { id: 'olmo-alaska', group: 'Colores de tableros', name: 'Olmo Alaska', image: '/muestras/olmo-alaska.webp',
+    text: 'Madera clara de veta discreta que combina con cuarzo gris.' },
+  { id: 'olmo-gris', group: 'Colores de tableros', name: 'Olmo gris', image: '/muestras/olmo-gris.webp',
+    text: 'Veta en tonos grises para paneles y muebles de TV.' },
+  { id: 'chiavenna-nogal', group: 'Colores de tableros', name: 'Chiavenna Nogal', image: '/muestras/chiavenna-nogal.webp',
+    text: 'Veta de nogal para acompañar un sobre de granito.' },
+  { id: 'blanco-calido', group: 'Colores de tableros', name: 'Blanco cálido', color: '#f4f1e8', text: 'Un blanco suave para combinar con madera clara.' },
+  { id: 'arena', group: 'Colores de tableros', name: 'Arena', color: '#cfc0ab', text: 'Beige cálido de contraste suave con el blanco.' },
+  { id: 'madera-clara', group: 'Colores de tableros', name: 'Madera clara', image: '/muestras/madera-clara.webp', text: 'Veta sutil en tonos rubios.' },
+  { id: 'madera-miel', group: 'Colores de tableros', name: 'Madera miel', image: '/muestras/madera-miel.webp', text: 'Tono intermedio con matices dorados.' },
+  { id: 'nogal', group: 'Colores de tableros', name: 'Tono nogal', image: '/muestras/nogal.webp', text: 'Marrón profundo con veta marcada.' },
+  { id: 'cuarzo', group: 'Sobres', name: 'Cuarzo', image: '/cuarzo.png',
+    text: 'Si buscas un tono uniforme, compara muestras de grano fino junto al color de tus puertas.' },
+  { id: 'granito', group: 'Sobres', name: 'Granito', image: '/muestras/granito.webp',
+    text: 'Cada losa de piedra natural tiene variaciones. Elige la pieza y revisa dónde quedarán sus uniones.' },
+  { id: 'sinterizada', group: 'Sobres', name: 'Piedra sinterizada', image: '/muestras/sinterizada.webp',
+    text: 'Para prolongar las vetas del sobre hacia la pared, revisamos el formato, los cortes y los cantos expuestos.' },
+  { id: 'cuarzo-blanco', group: 'Sobres', name: 'Cuarzo blanco', image: '/muestras/cuarzo.webp',
+    text: 'El acabado brillante combina con puertas en gris suave y la veta de Garden Oak.' },
+  { id: 'cuarzo-gris', group: 'Sobres', name: 'Cuarzo gris', image: '/muestras/cuarzo-gris.webp',
+    text: 'Contrasta con las puertas claras en Olmo Alaska.' },
+  { id: 'cuarzo-negro', group: 'Sobres', name: 'Cuarzo negro', image: '/muestras/cuarzo-negro.webp',
+    text: 'Un sobre oscuro para mantener la continuidad con frentes en gris grafito.' },
+  { id: 'blum', group: 'Herrajes', name: 'Herrajes Blum', image: '/herraje.png',
+    text: 'Podemos cotizar rieles ocultos, bisagras y brazos de apertura según el peso y tamaño de cada frente.' },
+  { id: 'led', group: 'Iluminación', name: 'Iluminación integrada', image: '/luces-led.png',
+    text: 'Planificamos los puntos de luz para el sobre de trabajo, las repisas o el interior del clóset.' },
 ];

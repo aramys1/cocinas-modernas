@@ -1,3 +1,4 @@
+import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
 import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
@@ -20,8 +21,8 @@ const secondCover = projectPhoto('vestidor-iluminado-con-bandejas');
 const processPhoto = projectPhoto('closet-veteado-estantes-centrales');
 
 export const metadata = pageMetadata(
-  'Clósets a Medida en Panamá',
-  'Diseño, fabricación e instalación de clósets a medida en Panamá. Creamos soluciones modernas y funcionales para aprovechar mejor cada espacio.',
+  'Clósets y vestidores a medida en Panamá',
+  'Elige puertas corredizas o abatibles, barras, gavetas e iluminación para tu clóset o vestidor. Diseñamos e instalamos a medida en Panamá.',
   '/closets',
   cover.image,
   cover.alt,
@@ -75,7 +76,7 @@ const closetMaterials: MaterialItem[] = [
     title: 'Tableros y acabados',
 
     description:
-      'Puedes elegir tonos lisos o vetas del catálogo de melaminas de IMECA para combinar las puertas con el dormitorio.',
+      'Puedes elegir tonos lisos o vetas del catálogo de melaminas de Hispanos para combinar las puertas con el dormitorio.',
 
     image: '/aglomerado-hidrofugo.png',
 
@@ -174,8 +175,7 @@ const faqs: FAQItem[] = [
   {
     question: '¿Cuánto demora la instalación y qué garantía ofrecen?',
 
-    answer:
-      'La instalación de un clóset residencial suele completarse en un día cuando el espacio está preparado y el proyecto se mantiene según lo acordado. Ofrecemos 3 meses de garantía por defectos relacionados con la instalación. La garantía no cubre daños ocasionados por mal uso, productos de limpieza inadecuados, sustancias abrasivas u otras causas ajenas a la instalación.',
+    answer: `La instalación de un clóset suele tomar un día si el espacio está listo y los materiales están en el lugar. El tamaño y los detalles pueden ampliar ese plazo. ${installationWarranty}`,
   },
 
   {
@@ -193,8 +193,8 @@ export default function ClosetsPage() {
   ================================= */
 
   const structuredData = serviceSchema(
-    'Clósets a Medida en Panamá',
-    'Diseño, fabricación e instalación de clósets a medida en Panamá. Creamos soluciones modernas y funcionales para aprovechar mejor cada espacio.',
+    'Clósets y vestidores a medida en Panamá',
+    'Elige puertas corredizas o abatibles, barras, gavetas e iluminación para tu clóset o vestidor. Diseñamos e instalamos a medida en Panamá.',
     '/closets',
     faqs,
   );
@@ -212,7 +212,7 @@ export default function ClosetsPage() {
       ================================= */}
 
       <ServiceHero
-        title="Clósets a medida en Panamá"
+        title="Clósets y vestidores a medida en Panamá"
         description="Combinamos barras, repisas y gavetas según la ropa que guardas y el espacio de tu habitación."
         image={cover.image}
         imageAlt={cover.alt}
@@ -235,7 +235,7 @@ export default function ClosetsPage() {
       <ServiceGuide
         category="closets"
         title="¿Cómo organizar tu clóset?"
-        introduction="Mide el ancho, el alto y la profundidad del espacio. Incluye la distancia hasta la cama u otros muebles para saber cuánto espacio queda para abrir las puertas y las gavetas."
+        introduction="Piensa en qué prendas necesitas colgar y qué prefieres tener en gavetas. Durante la visita verificamos el espacio disponible para abrir puertas y cajones."
         options={guideOptions}
       />
 

@@ -10,7 +10,12 @@ import {
   referenceLimit,
 } from '@/lib/contact';
 import { useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { CheckCircle2, LoaderCircle, MessageCircle, Send } from 'lucide-react';
+
+const QuoteAssistant = dynamic(() => import('./QuoteAssistant'), {
+  loading: () => <p role="status" className="text-sm">Abriendo asistente…</p>,
+});
 
 type CotizarProps = {
   defaultProject?: (typeof contactProjectTypes)[number];
@@ -75,6 +80,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export default function Cotizar({ defaultProject }: CotizarProps) {
+  const [showAssistant, setShowAssistant] = useState(false);
   const [project, setProject] = useState<string>(defaultProject ?? '');
   const [preferences, setPreferences] = useState<Record<string, string>>({});
   const [reference, setReference] = useState('');
@@ -256,15 +262,32 @@ export default function Cotizar({ defaultProject }: CotizarProps) {
           <p className="mt-4 max-w-md leading-relaxed text-[#4d4943] md:text-lg">
             Cuéntanos qué necesitas y en qué zona. Por WhatsApp puedes compartir tus ideas y fotos directamente con nuestro equipo.
           </p>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button-primary mt-5"
-          >
-            <MessageCircle size={18} aria-hidden="true" />
-            Escribir por WhatsApp
-          </a>
+          <div className="mt-5 flex flex-col items-start gap-1">
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button-primary"
+            >
+              <MessageCircle size={18} aria-hidden="true" />
+              Escribir por WhatsApp
+            </a>
+            <button
+              type="button"
+              aria-haspopup="dialog"
+              className="text-link text-left"
+              onClick={() => setShowAssistant(true)}
+            >
+              Ayúdame a preparar mi consulta
+            </button>
+          </div>
+          {showAssistant && (
+            <QuoteAssistant
+              initialProject={project}
+              reference={reference}
+              onClose={() => setShowAssistant(false)}
+            />
+          )}
         </div>
 
         <form

@@ -1,3 +1,4 @@
+import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
 import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
@@ -19,8 +20,8 @@ const cover = projectPhoto('centro-tv-repisas-doradas-chimenea');
 const processPhoto = projectPhoto('mueble-tv-listones-asimetricos');
 
 export const metadata = pageMetadata(
-  'Centros de Entretenimiento a Medida en Panamá',
-  'Diseño y fabricación de centros de entretenimiento y muebles de TV a medida en Panamá. Diseños modernos, funcionales y adaptados a cada espacio.',
+  'Muebles de TV a medida en Panamá',
+  'Diseñamos e instalamos muebles de TV y centros de entretenimiento en Panamá. Explora proyectos con paneles, repisas iluminadas y espacio para tus equipos.',
   '/centros-de-tv',
   cover.image,
   cover.alt,
@@ -174,8 +175,7 @@ const faqs: FAQItem[] = [
   {
     question: '¿Cuánto demora la instalación y qué garantía ofrecen?',
 
-    answer:
-      'La instalación de un centro de entretenimiento residencial suele completarse en un día cuando el espacio está preparado y todos los elementos acordados están disponibles. Ofrecemos 3 meses de garantía por defectos relacionados con la instalación. La garantía no cubre daños por mal uso, productos de limpieza inadecuados, sustancias abrasivas u otras causas ajenas a la instalación.',
+    answer: `La instalación del mueble de TV suele tomar un día si el espacio está listo y contamos con los materiales y equipos en el lugar. El plazo varía según el tamaño y las conexiones. ${installationWarranty}`,
   },
 
   {
@@ -193,8 +193,8 @@ export default function CentrosDeTVPage() {
   ================================= */
 
   const structuredData = serviceSchema(
-    'Centros de Entretenimiento a Medida en Panamá',
-    'Diseño y fabricación de centros de entretenimiento y muebles de TV a medida en Panamá. Diseños modernos, funcionales y adaptados a cada espacio.',
+    'Muebles de TV a medida en Panamá',
+    'Diseñamos e instalamos muebles de TV y centros de entretenimiento en Panamá. Explora proyectos con paneles, repisas iluminadas y espacio para tus equipos.',
     '/centros-de-tv',
     faqs,
   );
@@ -212,7 +212,7 @@ export default function CentrosDeTVPage() {
       ================================= */}
 
       <ServiceHero
-        title="Centros de entretenimiento a medida en Panamá"
+        title="Muebles de TV a medida en Panamá"
         description="Diseñamos muebles de TV con paneles, iluminación y espacio para tus equipos electrónicos."
         image={cover.image}
         imageAlt={cover.alt}
@@ -234,7 +234,7 @@ export default function CentrosDeTVPage() {
       <ServiceGuide
         category="centros-de-tv"
         title="Planifica tu pared de TV"
-        introduction="Además de la diagonal en pulgadas, anota el ancho y alto reales del televisor. Una foto frontal de la pared nos ayuda a ubicar las tomas, las ventanas y los equipos."
+        introduction="Una foto frontal de la pared y el modelo del televisor nos ayudan a planificar las repisas y las conexiones. Verificamos las medidas en sitio."
         options={guideOptions}
       />
 

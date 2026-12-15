@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import type { Project } from '@/data/projects';
 import ProjectGrid from './ProjectGrid';
+import { withProjectPage } from '@/lib/project-pages';
 
 type ServiceProjectsProps = {
   title: string;
@@ -23,7 +24,7 @@ export default function ServiceProjects({
           <ArrowUpRight size={17} aria-hidden="true" />
         </Link>
       </div>
-      <ProjectGrid projects={projects} />
+      <ProjectGrid projects={projects.map(withProjectPage)} />
     </section>
   );
 }

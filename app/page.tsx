@@ -26,8 +26,8 @@ const slides = [
 const processPhoto = projectPhoto('cocina-barra-lamparas-colgantes');
 
 export const metadata = pageMetadata(
-  'Muebles a medida en Panamá',
-  'Diseño, fabricación e instalación de cocinas, clósets, muebles de TV y mobiliario a medida. Panamá Oeste, con servicio en todo Panamá.',
+  'Cocinas Modernas y muebles a medida en Panamá',
+  'Desde Panamá Oeste diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV en todo el país. Explora proyectos reales y cotiza por WhatsApp.',
   '/',
   cover.image,
   cover.alt,
@@ -37,8 +37,8 @@ export default function Home() {
   return (
     <main id="contenido" tabIndex={-1}>
       <HeroLayout
-        title="Muebles a medida en Panamá"
-        description="Diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV a la medida de tu espacio."
+        title="Cocinas modernas y muebles a medida en Panamá"
+        description="Diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV. Más de 20 años en remodelaciones."
         whatsappMessage="Hola, quisiera cotizar muebles a medida."
       >
         <HomeHero slides={slides} />

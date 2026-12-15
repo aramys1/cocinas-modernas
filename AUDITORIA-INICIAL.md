@@ -104,3 +104,25 @@ Playwright a 390 y 1440 px comprobó las tres etapas en inicio, los dos renders,
 ## Carrusel de inicio · 13 de diciembre de 2026
 
 Playwright a 390 y 1440 px confirmó una sola imagen por diapositiva y el ciclo de tres proyectos con el botón siguiente. Cocina, centro de TV, remodelación y vuelta a la cocina. Se conservaron los clósets en el catálogo.
+
+## Revisión de SEO y experiencia · 14 de diciembre de 2026
+
+Playwright en local a 390 y 1440 px. Se revisaron Inicio, Cocinas, Galería y Materiales ([comparativa](.audit/rev.jpg)). Inicio mide 9862 px de alto a 390 px. La cocina gris aparece en destacados y en la transformación. Materiales presenta las opciones en texto. Las cuatro rutas tienen noindex de vista previa. Al abrir el render de la cocina gris, el canonical apunta a /galeria y la cuadrícula inicial presenta 12 tarjetas. El mensaje de favoritos reúne títulos y materiales. Pendientes de priorizar fichas enlazadas, muestrario visual y enlaces a referencias en WhatsApp. Posiciones y rendimiento público pendientes de datos de producción.
+
+## Preferencias y consultas · 14 de diciembre de 2026
+
+Playwright a 390 y 1440 px comprobó el gesto de la portada, los tres pasos del asistente, el mensaje de WhatsApp sin enviarlo, el muestrario y la recomendación de cuarzo con niños y vetas continuas. Sin desbordamiento horizontal en las vistas probadas. [Capturas](.audit/rev2.jpg). En un navegador aislado se combinaron favoritos locales y compartidos en cinco grupos, con enlace completo en la cotización. Formulario privado de 50 proyectos probado con persistencia y descarga JSON. SEO de servicios y nueva ruta en sitemap. ESLint, 17 pruebas, catálogo, build y TypeScript aprobados. Las fichas públicas quedan pendientes de datos del negocio.
+
+## Fichas de proyectos y muestrario · 14 de diciembre de 2026
+
+Se cotejaron 19 respuestas con el catálogo de 50 proyectos. Las 19 rutas devolvieron HTTP 200, un H1, canonical propio y BreadcrumbList. Una ruta de control sin respuesta devolvió 404. Playwright a 390 y 1440 px comprobó galería, ficha, ampliación y enlace desde cuarzo gris, selector con Olmo Alaska y cuarzo negro y presentación sin desbordamiento. [Comparativa](.audit/cases.jpg). Las 17 pruebas, ESLint, compilación y TypeScript pasaron. Las pruebas comprueban el sitemap de producción y las referencias de acabados. Indexación real pendiente de publicación.
+
+## Simulador · 15 de diciembre de 2026
+
+Ruta /simulador integrada en menú y sitemap. Playwright probó cuatro plantillas, cambios de material y descarga JPG a 390, 1024 y 1440 px. [Capturas locales](.audit/sim-preview.jpg). Se corrigió un fallo de carga parcial de texturas y se repitió la entrada desde el menú a 390 y 1440 px. ESLint, 17 pruebas, compilación y TypeScript aprobados.
+
+## Diseños, filtros y publicación · 15 de diciembre de 2026
+
+Playwright verificó el paso de la ficha al simulador, dos versiones de una combinación, recuperación de la última al volver, edición y eliminación individual. Se comprobó el destino de WhatsApp sin enviar mensajes. En 320, 390 y 1440 px la combinación Garden Oak, cuarzo blanco y luz cálida devolvió dos proyectos. El filtro de video devolvió uno. Se ajustaron los campos largos para pantallas estrechas. Las 13 rutas generales se comprobaron a 320 px sin desbordamiento. Presentación con retorno y foco a 320, 390, 812 y 1440 px en navegador simulado.
+
+Auditoría local de 32 páginas y tres variantes con metadatos, H1, canonical y JSON-LD en .audit/seo-prelaunch.json. Sitemap de producción simulado con 19 fichas e imágenes. ESLint, 18 pruebas, build y TypeScript pasaron. Pendientes dominio, despliegue autorizado, configuración de correo y comprobaciones externas detalladas en LAUNCH_CHECKLIST.md.

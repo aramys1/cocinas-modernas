@@ -63,8 +63,8 @@ export function HeroLayout({
 }
 
 export function HeroImages({
-  image, imageAlt, imagePosition, companion, preload = false,
-}: HeroPhotos & { preload?: boolean }) {
+  image, imageAlt, imagePosition, companion, preload = false, sizes,
+}: HeroPhotos & { preload?: boolean; sizes?: string }) {
   return (
     <div className={companion ? 'grid h-full grid-cols-2 gap-2 md:gap-3' : 'h-full'}>
       <div className="relative h-full overflow-hidden rounded-sm bg-[#ded6cb]">
@@ -76,7 +76,7 @@ export function HeroImages({
           style={{ objectPosition: imagePosition }}
           preload={preload}
           loading={preload ? undefined : 'eager'}
-          sizes={companion ? pairSizes : '(min-width: 1584px) 850px, (min-width: 1024px) 56vw, (min-width: 768px) calc(100vw - 96px), calc(100vw - 40px)'}
+          sizes={companion ? pairSizes : sizes ?? '(min-width: 1584px) 850px, (min-width: 1024px) 56vw, (min-width: 768px) calc(100vw - 96px), calc(100vw - 40px)'}
           className="object-cover"
         />
       </div>

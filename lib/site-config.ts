@@ -43,6 +43,8 @@ export const sitePaths = [
   '/mobiliario-comercial',
   '/muebles-de-oficina',
   '/materiales',
+  '/materiales/elegir',
+  '/simulador',
   '/nosotros',
 ] as const;
 export const absoluteUrl = (path: string) => new URL(path, siteUrl).toString();

@@ -8,12 +8,16 @@ export function pageMetadata(
   image = '/cocina-gris-hero.png',
   imageAlt = title,
 ): Metadata {
-  const fullTitle = `${title} | ${siteConfig.name}`;
+  const branded = `${title} | ${siteConfig.name}`;
+  // Keep the full project and location visible before adding optional branding.
+  const fullTitle = title.startsWith(siteConfig.name) || branded.length > 65 ? title : branded;
   return {
     title: { absolute: fullTitle },
     description,
     alternates: { canonical: absoluteUrl(path) },
-    robots: { index: isPublicSite, follow: isPublicSite },
+    robots: isPublicSite
+      ? { index: true, follow: true, 'max-image-preview': 'large' }
+      : { index: false, follow: false },
     openGraph: {
       type: 'website',
       locale: 'es_PA',
@@ -39,7 +43,18 @@ export const organization = {
   url: absoluteUrl('/'),
   telephone: siteConfig.phone,
   areaServed: { '@type': 'Country', name: 'Panamá' },
-  sameAs: Object.values(siteConfig.social),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'Cotizaciones',
+    telephone: siteConfig.phone,
+    url: siteConfig.whatsapp,
+    availableLanguage: 'es',
+  },
+  // Only stable public profiles identify the business. Omit temporary share links.
+  sameAs: Object.values(siteConfig.social)
+    .map(url => new URL(url))
+    .filter(url => !url.pathname.startsWith('/share/'))
+    .map(url => url.origin + url.pathname),
 };
 
 export function serviceSchema(
@@ -64,6 +79,8 @@ export function serviceSchema(
       {
         '@type': 'FAQPage',
         '@id': absoluteUrl(`${path}#faq`),
+        about: { '@id': absoluteUrl(`${path}#service`) },
+        inLanguage: 'es-PA',
         mainEntity: faqs.map(({ question, answer }) => ({
           '@type': 'Question',
           name: question,

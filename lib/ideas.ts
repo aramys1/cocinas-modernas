@@ -18,16 +18,27 @@ function subscribe(update: () => void) {
     window.removeEventListener(key, update);
   };
 }
+function storeIdeas(ids: Set<string>) {
+  fallback = [...ids].join('|');
+  try { localStorage.setItem(key, fallback); fallback = undefined; } catch { /* Session only */ }
+  window.dispatchEvent(new Event(key));
+}
+
+export function addIdeas(ids: string[]) {
+  const current = new Set(snapshot().split('|').filter(Boolean));
+  for (const id of ids) current.add(id);
+  storeIdeas(current);
+}
+
+function toggle(id: string) {
+  const current = new Set(snapshot().split('|').filter(Boolean));
+  if (current.has(id)) current.delete(id);
+  else current.add(id);
+  storeIdeas(current);
+}
+
 export function useIdeas() {
   const ids = useSyncExternalStore(subscribe, snapshot, () => '').split('|').filter(Boolean);
-  function toggle(id: string) {
-    const current = new Set(snapshot().split('|').filter(Boolean));
-    if (current.has(id)) current.delete(id);
-    else current.add(id);
-    fallback = [...current].join('|');
-    try { localStorage.setItem(key, fallback); fallback = undefined; } catch { /* Session only */ }
-    window.dispatchEvent(new Event(key));
-  }
   return { ids, toggle };
 }
 

@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { projectCategories, type Project } from '@/data/projects';
 import SaveIdea from './SaveIdea';
@@ -67,7 +68,7 @@ export default function ProjectGrid({
                   alt={project.alt}
                   quality={85}
                   fill
-                  loading={gallery && index === 0 ? 'eager' : 'lazy'}
+                  loading={gallery && index < 3 ? 'eager' : 'lazy'}
                   sizes={imageSizes}
                   style={{ objectPosition: project.position }}
                   className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]"
@@ -97,6 +98,12 @@ export default function ProjectGrid({
                 <Plus size={23} strokeWidth={1.5} className="shrink-0 text-brass" aria-hidden="true" />
               </span>
             </button>
+            {project.detailHref && (
+              <Link href={project.detailHref} prefetch={false} className="text-link -mt-2">
+                Ver proyecto en {project.location} ↗
+                <span className="sr-only">{project.title}</span>
+              </Link>
+            )}
             <SaveIdea id={project.id} label={project.title} compact />
           </li>
         ))}

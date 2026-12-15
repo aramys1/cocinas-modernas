@@ -4,6 +4,7 @@ import { useState } from 'react';
 import type { Project } from '@/data/projects';
 import { projectLink, quoteType, requestQuote } from '@/lib/ideas';
 import SaveIdea from './SaveIdea';
+import Link from 'next/link';
 
 export default function ProjectTools({ project, photo, close }: {
   project: Project; photo: number; close: () => void;
@@ -27,6 +28,8 @@ export default function ProjectTools({ project, photo, close }: {
     <>
       <div className="flex flex-wrap items-center gap-x-3 text-sm">
         <SaveIdea id={project.id} label={project.title} />
+        {project.detailHref && <Link className="inline-flex min-h-11 items-center underline" href={project.detailHref}>Conocer el proyecto ↗</Link>}
+        {project.simulatorHref && <Link className="inline-flex min-h-11 items-center underline" href={project.simulatorHref}>Probar en el simulador →</Link>}
         <button className="min-h-11 hover:underline" onClick={() => share(false)}>Copiar enlace</button>
         {'share' in navigator && <button className="min-h-11 hover:underline" onClick={() => share(true)}>Compartir</button>}
         <button className="min-h-11 underline underline-offset-4" onClick={() => {

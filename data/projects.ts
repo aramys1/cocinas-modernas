@@ -19,6 +19,11 @@ export type Project = {
   views?: { image: string; alt: string; label?: string; video?: string }[];
   description?: string;
   location?: string;
+  detailHref?: string;
+  simulatorHref?: string;
+  finishIds?: string[];
+  lightTone?: 'calida' | 'fria';
+  handles?: 'con' | 'sin';
   duration?: string;
   projectType?: string;
   featured?: boolean;
@@ -33,6 +38,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: 'cocina-gris-torre-lateral',
+    handles: 'con',
+    lightTone: 'calida',
     topics: ['En L'],
     colors: ['Gris'],
     position: '92% 50%',
@@ -88,6 +95,8 @@ export const projects: Project[] = [
   },
   {
     id: 'centro-tv-repisas-doradas-chimenea',
+    handles: 'sin',
+    lightTone: 'calida',
     topics: ['Con chimenea', 'Con listones', 'Con iluminación'],
     featured: true,
     title: 'Centro de TV con repisas iluminadas',
@@ -98,6 +107,8 @@ export const projects: Project[] = [
   },
   {
     id: 'centro-tv-listones-chimenea',
+    handles: 'sin',
+    lightTone: 'fria',
     topics: ['Con chimenea', 'Con listones'],
     colors: ['Madera'],
     title: 'Panel de TV con chimenea',
@@ -110,6 +121,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bano-doble-lavamanos-flotante',
+    handles: 'sin',
     topics: ['Baños'],
     colors: ['Beige'],
     position: '50% 55%',
@@ -123,6 +135,8 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-isla-ventana-gabinetes-veteados',
+    handles: 'sin',
+    lightTone: 'calida',
     topics: ['Con isla', 'En L'],
     colors: ['Madera'],
     title: 'Cocina con isla junto a la ventana',
@@ -139,6 +153,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-pared-completa-veta-vertical',
+    handles: 'con',
     topics: ['Abatibles'],
     colors: ['Madera'],
     title: 'Clóset de pared a pared',
@@ -149,6 +164,7 @@ export const projects: Project[] = [
   },
   {
     id: 'salon-sillones-pedicura',
+    lightTone: 'fria',
     topics: ['Comercial'],
     colors: ['Blanco'],
     title: 'Salón de manicura y pedicura',
@@ -169,6 +185,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-veteado-estantes-centrales',
+    handles: 'con',
     topics: ['Abatibles', 'Con gavetas'],
     colors: ['Madera'],
     title: 'Clóset con estantes centrales',
@@ -179,6 +196,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-blanca-sobre-moteado',
+    handles: 'con',
     topics: ['En U'],
     colors: ['Blanco'],
     title: 'Cocina blanca en U',
@@ -189,6 +207,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bano-gavetas-espejo-circular',
+    handles: 'sin',
     topics: ['Baños'],
     colors: ['Gris'],
     title: 'Lavamanos con espejo retroiluminado',
@@ -221,6 +240,7 @@ export const projects: Project[] = [
   },
   {
     id: 'bano-doble-gavetas-tiradores-negros',
+    handles: 'con',
     topics: ['Baños'],
     colors: ['Beige'],
     position: '50% 55%',
@@ -232,6 +252,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-gris-gavetas-veteadas',
+    handles: 'sin',
     topics: ['En L'],
     colors: ['Gris'],
     title: 'Cocina en esquina con gavetas',
@@ -249,6 +270,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-claro-tiradores-oscuros',
+    handles: 'con',
     topics: ['Abatibles', 'Con gavetas'],
     colors: ['Madera'],
     position: '50% 62%',
@@ -272,6 +294,7 @@ export const projects: Project[] = [
   },
   {
     id: 'terraza-mueble-lineal-fregador',
+    handles: 'con',
     topics: ['Terrazas'],
     colors: ['Beige'],
     title: 'Mueble lineal de terraza',
@@ -283,6 +306,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-barra-lamparas-colgantes',
+    lightTone: 'calida',
     topics: ['Con barra'],
     colors: ['Beige'],
     title: 'Barra con luces colgantes',
@@ -293,6 +317,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-marron-repisas-laterales',
+    handles: 'con',
     topics: ['Abatibles', 'Con gavetas'],
     colors: ['Madera'],
     title: 'Clóset con módulo lateral',
@@ -303,6 +328,8 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-fregador-persiana',
+    handles: 'sin',
+    lightTone: 'calida',
     topics: ['En L'],
     colors: ['Beige'],
     title: 'Fregador bajo la persiana',
@@ -385,6 +412,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-clara-campana-curva',
+    handles: 'con',
     colors: ['Blanco'],
     title: 'Cocina con campana curva',
     category: 'cocinas',
@@ -395,6 +423,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-horno-empotrado-vetas',
+    handles: 'con',
     topics: ['Compactas'],
     colors: ['Madera'],
     title: 'Cocina con horno empotrado',
@@ -433,6 +462,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-lineal-fregador-negro',
+    handles: 'con',
     topics: ['Lineales'],
     colors: ['Madera'],
     title: 'Frente de cocina con fregador negro',
@@ -443,6 +473,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-corredizo-blanco-casilleros',
+    handles: 'con',
     topics: ['Corredizos', 'Con gavetas'],
     colors: ['Blanco'],
     title: 'Clóset con casilleros interiores',
@@ -453,6 +484,8 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-pasaplatos-gabinetes-vidriados',
+    handles: 'sin',
+    lightTone: 'calida',
     topics: ['Con barra'],
     colors: ['Beige'],
     title: 'Cocina con pasaplatos',
@@ -528,6 +561,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-gris-horno-casilleros',
+    handles: 'sin',
     colors: ['Gris'],
     title: 'Columna de horno y casilleros',
     category: 'cocinas',
@@ -557,6 +591,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-veteada-estufa-negra',
+    handles: 'sin',
     topics: ['En U'],
     colors: ['Madera', 'Oscuro'],
     title: 'Cocina con gabinetes de veta oscura',
@@ -603,6 +638,8 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-gris',
+    handles: 'sin',
+    lightTone: 'calida',
     topics: ['Con isla', 'Con barra'],
     colors: ['Gris'],
     title: 'Cocina gris',
@@ -615,6 +652,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cocina-moderna',
+    handles: 'con',
     topics: ['Lineales'],
     colors: ['Madera'],
     title: 'Cocina moderna',
@@ -627,6 +665,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-a-medida',
+    handles: 'con',
     topics: ['Abatibles', 'Con gavetas'],
     colors: ['Blanco'],
     title: 'Clóset a medida',
@@ -639,6 +678,8 @@ export const projects: Project[] = [
   },
   {
     id: 'centro-entretenimiento',
+    handles: 'sin',
+    lightTone: 'calida',
     topics: ['Con iluminación'],
     colors: ['Gris'],
     title: 'Centro de entretenimiento moderno',
@@ -657,6 +698,7 @@ export const projects: Project[] = [
   },
   {
     id: 'closet-moderno',
+    handles: 'con',
     topics: ['Abatibles', 'Con gavetas'],
     colors: ['Madera'],
     title: 'Clóset moderno',

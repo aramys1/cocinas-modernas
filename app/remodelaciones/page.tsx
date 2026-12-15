@@ -1,3 +1,4 @@
+import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
 import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
@@ -19,8 +20,8 @@ const cover = projectPhoto('salon-sillones-pedicura');
 const processPhoto = projectPhoto('bano-doble-gavetas-tiradores-negros');
 
 export const metadata = pageMetadata(
-  'Remodelaciones Residenciales y Comerciales en Panamá',
-  'Remodelaciones residenciales y comerciales en Panamá. Coordinamos mobiliario a medida, albañilería, plomería, electricidad y acabados para transformar cada espacio.',
+  'Remodelación de interiores en Panamá',
+  'Remodelamos viviendas y locales en Panamá. Coordinamos muebles a medida, desmontaje, plomería, electricidad, pintura y revestimientos.',
   '/remodelaciones',
   cover.image,
   cover.alt,
@@ -133,7 +134,7 @@ const faqs: FAQItem[] = [
       '¿Pueden encargarse de una remodelación completa de principio a fin?',
 
     answer:
-      'Sí. Podemos coordinar y ejecutar los diferentes trabajos necesarios para facilitar el proceso al cliente, incluyendo desmontajes, mobiliario a medida, albañilería, plomería, electricidad, acabados y otros trabajos previamente acordados. Nuestro objetivo es entregar el espacio terminado y listo para usar.',
+      'Sí. Nos especializamos en muebles a medida y también podemos encargarnos de desmontajes, albañilería, plomería, electricidad, gypsum, pintura y revestimientos. Durante la visita acordamos qué trabajos incluir en tu proyecto.',
   },
 
   {
@@ -184,8 +185,7 @@ const faqs: FAQItem[] = [
   {
     question: '¿Cuánto demora una remodelación y qué garantía ofrecen?',
 
-    answer:
-      'El tiempo depende del tamaño, complejidad y alcance de cada proyecto. Antes de comenzar se establece una planificación según los trabajos acordados. Ofrecemos 3 meses de garantía por defectos relacionados con nuestra instalación. La garantía no cubre daños por mal uso, productos de limpieza inadecuados, sustancias abrasivas ni trabajos realizados por terceros.',
+    answer: `El plazo depende del tamaño del espacio y los trabajos que acordemos. Preparamos el calendario contigo antes de comenzar. ${installationWarranty}`,
   },
 
   {
@@ -203,8 +203,8 @@ export default function RemodelacionesPage() {
   ================================= */
 
   const structuredData = serviceSchema(
-    'Remodelaciones Residenciales y Comerciales en Panamá',
-    'Remodelaciones residenciales y comerciales en Panamá. Coordinamos mobiliario a medida, albañilería, plomería, electricidad y acabados para transformar cada espacio.',
+    'Remodelación de interiores en Panamá',
+    'Remodelamos viviendas y locales en Panamá. Coordinamos muebles a medida, desmontaje, plomería, electricidad, pintura y revestimientos.',
     '/remodelaciones',
     faqs,
   );
@@ -222,7 +222,7 @@ export default function RemodelacionesPage() {
       ================================= */}
 
       <ServiceHero
-        title="Remodelaciones en Panamá"
+        title="Remodelación de interiores en Panamá"
         description="Renovamos espacios residenciales, comerciales e institucionales con mobiliario a medida, instalaciones y acabados."
         image={cover.image}
         imageAlt={cover.alt}

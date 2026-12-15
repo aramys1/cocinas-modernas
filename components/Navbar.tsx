@@ -9,7 +9,7 @@ import {
   LayoutGrid,
   DoorOpen,
   Monitor,
-  PaintRoller,
+  PaintRoller, SwatchBook,
   Bath, Building2, BriefcaseBusiness, Palette, Users, Heart, ChevronDown,
   Menu,
   X,
@@ -30,6 +30,7 @@ const links = [
   { name: 'Mobiliario comercial', href: '/mobiliario-comercial', icon: Building2 },
   { name: 'Muebles de oficina', href: '/muebles-de-oficina', icon: BriefcaseBusiness },
   { name: 'Materiales', href: '/materiales', icon: Palette },
+  { name: 'Simulador', href: '/simulador', icon: SwatchBook },
   { name: 'Nosotros', href: '/nosotros', icon: Users },
   { name: 'Favoritos', href: '/galeria?favoritos=1', icon: Heart },
 ];
@@ -46,7 +47,7 @@ export default function Navbar() {
   }, []);
   const focusQuote = useRef(false);
   const pathname = usePathname();
-  const quoteHref = links.some(({ href }) => href === pathname)
+  const quoteHref = pathname !== '/simulador' && links.some(({ href }) => href === pathname)
     ? '#cotizar'
     : '/#cotizar';
 
@@ -80,7 +81,7 @@ export default function Navbar() {
           >
             {siteConfig.name}
           </Link>
-          <div className="hidden items-center gap-4 text-sm font-medium lg:flex xl:gap-7">
+          <div className="hidden items-center gap-3 text-sm font-medium lg:flex xl:gap-6">
             {links.slice(0, 2).map(({ name, href }) => (
               <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}
                 className="py-3 hover:text-gold aria-[current=page]:text-gold">{name}</Link>

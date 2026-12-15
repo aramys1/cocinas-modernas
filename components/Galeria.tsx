@@ -1,6 +1,7 @@
 ﻿import { featuredProjects, projectCategories } from '@/data/projects';
 import Link from 'next/link';
 import SaveIdea from './SaveIdea';
+import { withProjectPage } from '@/lib/project-pages';
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -22,7 +23,7 @@ export default function Galeria() {
           {featuredProjects.map((project) => (
             <li key={project.id} className="relative flex min-w-0 flex-col">
               <Link
-                href={'/galeria?proyecto=' + project.id}
+                href={withProjectPage(project).detailHref ?? '/galeria?proyecto=' + project.id}
                 className="group flex flex-1 flex-col"
               >
                 <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-[#f1eee9]">
