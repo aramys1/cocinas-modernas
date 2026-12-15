@@ -1,6 +1,7 @@
 export type ProjectCase = {
   id: string;
   title: string;
+  seoTitle?: string;
   location: string;
   duration?: string;
   year?: number;
@@ -12,6 +13,7 @@ export type ProjectCase = {
 export const projectCases: ProjectCase[] = [
   {
     id: 'cocina-gris-torre-lateral',
+    seoTitle: 'Cocina en L con cuarzo blanco en Villa Lucre',
     title: 'Cocina en L con torre de alacena y cuarzo blanco',
     location: 'Villa Lucre',
     duration: '1 día',
@@ -30,6 +32,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'centro-tv-repisas-doradas-chimenea',
+    seoTitle: 'Centro de TV con chimenea eléctrica en Colón',
     title: 'Centro de TV con chimenea eléctrica y repisas iluminadas',
     location: 'Provincia de Colón',
     duration: '1 día',
@@ -40,6 +43,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'centro-tv-listones-chimenea',
+    seoTitle: 'Panel de TV con listones y chimenea en Colón',
     title: 'Panel de TV con listones y chimenea decorativa',
     location: 'Provincia de Colón',
     duration: '1 día',
@@ -50,6 +54,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'bano-doble-lavamanos-flotante',
+    seoTitle: 'Mueble de baño con doble lavamanos en Ciudad de Panamá',
     title: 'Mueble de baño flotante con dos lavamanos y sobre de cuarzo',
     location: 'Ciudad de Panamá',
     duration: '1 día',
@@ -60,6 +65,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-gris-gavetas-veteadas',
+    seoTitle: 'Ampliación de cocina en L en Arraiján, Panamá Oeste',
     title: 'Ampliación de cocina en L con gabinetes en dos tonos',
     location: 'Arraiján, Panamá Oeste',
     duration: '2 días',
@@ -69,6 +75,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'closet-claro-tiradores-oscuros',
+    seoTitle: 'Clóset en Garden Oak con gavetas en Ciudad de Panamá',
     title: 'Clóset alto en Garden Oak con gavetas y tiradores oscuros',
     location: 'Ciudad de Panamá',
     duration: '1 semana aprox. para toda la residencia',
@@ -78,6 +85,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-isla-ventana-gabinetes-veteados',
+    seoTitle: 'Cocina con isla y gabinetes en Garden Oak en Colón',
     title: 'Cocina con isla y gabinetes en Garden Oak',
     location: 'Provincia de Colón',
     duration: '2 días',
@@ -98,6 +106,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'bano-doble-gavetas-tiradores-negros',
+    seoTitle: 'Mueble con gavetas para dos lavamanos en Ciudad de Panamá',
     title: 'Mueble para doble lavamanos con gavetas laterales',
     location: 'Ciudad de Panamá',
     duration: '1 semana para toda la residencia',
@@ -107,6 +116,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-barra-lamparas-colgantes',
+    seoTitle: 'Cocina con barra en Arraiján, Panamá Oeste',
     title: 'Cocina con barra y gabinetes de doble altura',
     location: 'Arraiján, Panamá Oeste',
     duration: '1 semana, incluida la ampliación',
@@ -116,6 +126,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-fregador-persiana',
+    seoTitle: 'Remodelación de cocina en L en Ciudad de Colón',
     title: 'Remodelación de cocina en L con fregador bajo la ventana',
     location: 'Ciudad de Colón',
     duration: '1 día',
@@ -126,6 +137,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-lineal-sobre-gris',
+    seoTitle: 'Cocina de terraza con cuarzo gris en Costa Abajo, Colón',
     title: 'Cocina lineal de terraza con sobre de cuarzo gris',
     location: 'Costa Abajo, Colón',
     duration: '1 día',
@@ -136,6 +148,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'bano-mueble-suspendido-espejo-redondo',
+    seoTitle: 'Remodelación de baño en La Chorrera, Panamá Oeste',
     title: 'Remodelación de baño con lavamanos suspendido y luz indirecta',
     location: 'La Chorrera, Panamá Oeste',
     duration: '2 días',
@@ -145,6 +158,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-lineal-fregador-negro',
+    seoTitle: 'Cocina con base de concreto y granito en Colón',
     title: 'Cocina con base de concreto y sobre de granito',
     location: 'Provincia de Colón',
     duration: '1 día',
@@ -155,6 +169,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-pasaplatos-gabinetes-vidriados',
+    seoTitle: 'Cocina con pasaplatos y vidrio espejado en Ciudad de Panamá',
     title: 'Cocina con pasaplatos y gabinetes de vidrio espejado',
     location: 'Ciudad de Panamá',
     duration: '1 semana para toda la residencia',
@@ -164,6 +179,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'muro-escalada-revestimiento-claro',
+    seoTitle: 'Muro de escalada en Punta Paitilla, Ciudad de Panamá',
     title: 'Muro de escalada y panelado para área social',
     location: 'Punta Paitilla, Ciudad de Panamá',
     duration: '2 días',
@@ -174,6 +190,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'cocina-gris',
+    seoTitle: 'Cocina gris con barra de cuarzo negro en Ciudad de Panamá',
     title: 'Cocina gris grafito con barra de cuarzo negro',
     location: 'Ciudad de Panamá',
     duration: '1 semana para toda la residencia',
@@ -183,6 +200,7 @@ export const projectCases: ProjectCase[] = [
   },
   {
     id: 'centro-entretenimiento',
+    seoTitle: 'Mueble de TV para dormitorio en Avenida Balboa, Panamá',
     title: 'Mueble de TV de piso a techo para dormitorio',
     location: 'Avenida Balboa, Ciudad de Panamá',
     duration: '1 día',

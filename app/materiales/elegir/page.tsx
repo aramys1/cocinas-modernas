@@ -5,7 +5,7 @@ import MaterialSelector from './MaterialSelector';
 export const metadata = pageMetadata(
   'Cómo elegir sobres y colores de cocina en Panamá',
   'Compara cuarzo, granito y piedra sinterizada. Encuentra una combinación de sobre y tablero para tu cocina y guarda tus preferencias para la visita.',
-  '/materiales/elegir', '/cuarzo.png', 'Sobre de cuarzo para cocina',
+  '/materiales/elegir', '/acabados/cuarzo.webp', 'Sobre de cuarzo para cocina',
 );
 
 export default function ChooseMaterials() {

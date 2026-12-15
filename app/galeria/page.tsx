@@ -48,12 +48,6 @@ export default async function GaleriaPage() {
   await connection();
   return (
     <main id="contenido" tabIndex={-1} className="bg-white">
-      <header className="site-width pt-24 pb-5 md:pt-32 md:pb-8">
-        <h1 className="page-title">Galería de proyectos</h1>
-        <p className="mt-3 text-muted sm:text-lg">
-          Abre un proyecto o guarda tus favoritos para cotizarlos juntos.
-        </p>
-      </header>
       <ProjectGallery projects={publishedProjects.map(withProjectPage)} />
       <ProjectDirectory>
         {locations.map(location => (

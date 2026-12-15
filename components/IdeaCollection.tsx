@@ -73,8 +73,7 @@ export default function IdeaCollection({ projects, materials, shared, savedIds }
   return (
     <>
       <div className="my-6 rounded-sm bg-paper p-5 md:px-7">
-        <h2 className="font-display text-2xl font-semibold">{shared ? 'Ideas compartidas' : 'Mis favoritos'}</h2>
-        <p className="mt-2 text-sm leading-relaxed">
+        <p className="text-sm leading-relaxed">
           {shared ? 'Puedes guardar estas ideas junto a tus favoritos en este navegador.' : 'Tus favoritos se guardan en este navegador. El enlace y la cotización incluyen toda la selección, incluso si filtras los proyectos.'}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
@@ -92,7 +91,7 @@ export default function IdeaCollection({ projects, materials, shared, savedIds }
       </div>
       {[...groups].map(group => (
         <section className="mb-7" key={group}>
-          <h3 className="mb-3 font-display text-xl font-semibold">{group}</h3>
+          <h2 className="mb-3 font-display text-xl font-semibold">{group}</h2>
           <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-3">
             {materials.filter(m => m.group === group).map(material => (
               <li key={material.id} className="flex items-center gap-3 border-b border-black/10 py-2">

@@ -6,7 +6,7 @@ import JsonLd from '@/components/JsonLd';
 import SaveIdea from '@/components/SaveIdea';
 import { projectCases } from '@/data/cases';
 import { finishes } from '@/data/finishes';
-import { projectCategories, projectPhoto } from '@/data/projects';
+import { projectCategories, projectPhoto, type Project } from '@/data/projects';
 import { organization, pageMetadata } from '@/lib/seo';
 import { simulatorLink } from '@/lib/project-designs';
 import { absoluteUrl, whatsappLink } from '@/lib/site-config';
@@ -28,26 +28,34 @@ async function getCase({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const { entry, project, path } = await getCase(props);
-  return pageMetadata(entry.title + ' en ' + entry.location, entry.summary, path, project.image, project.alt);
+  const title = entry.seoTitle ?? entry.title + ' en ' + entry.location;
+  return pageMetadata(title, entry.summary, path, project.image, project.alt);
+}
+
+function projectService(project: Project) {
+  if (project.topics?.includes('Baños')) return { label: 'Muebles de baño', path: '/muebles-de-bano' };
+  if (project.topics?.includes('Oficinas')) return { label: 'Muebles de oficina', path: '/muebles-de-oficina' };
+  if (project.topics?.includes('Comercial')) return { label: 'Mobiliario comercial', path: '/mobiliario-comercial' };
+  return { label: projectCategories[project.category], path: '/' + project.category };
 }
 
 export default async function ProjectPage(props: Props) {
   const { entry, project, path } = await getCase(props);
   const { width, height } = await sharp('public' + project.image).metadata();
   const url = absoluteUrl(path);
-  const category = projectCategories[project.category];
+  const service = projectService(project);
   const gallery = '/galeria?proyecto=' + project.id;
   const simulation = simulatorLink(project.id);
   const samples = finishes.filter(finish => entry.finishIds.includes(finish.id));
   const related = projectCases.filter(item => item.id !== entry.id &&
-    projectPhoto(item.id).category === project.category)
+    projectService(projectPhoto(item.id)).path === service.path)
     .sort((a, b) => Number(projectPhoto(b.id).topics?.[0] === project.topics?.[0]) -
       Number(projectPhoto(a.id).topics?.[0] === project.topics?.[0])).slice(0, 3);
   const views = (project.views ?? []).map((view, index) => ({ ...view, number: index + 2 }));
   const sequence = ['Antes', 'Render', 'Montaje', 'Desde la entrada', 'Fregador', 'Video'];
   views.sort((a, b) => sequence.indexOf(a.label ?? '') - sequence.indexOf(b.label ?? ''));
   const crumbs = [
-    ['Inicio', '/'], ['Galería', '/galeria'], [entry.title, path],
+    ['Inicio', '/'], [service.label, service.path], [entry.title, path],
   ];
 
   return (
@@ -68,7 +76,7 @@ export default async function ProjectPage(props: Props) {
       }} />
       <nav aria-label="Ruta de navegación" className="mb-4 flex flex-wrap items-center gap-x-3 text-sm text-muted">
         <Link className="text-link" href="/">Inicio</Link> /
-        <Link className="text-link" href="/galeria">Galería</Link>
+        <Link className="text-link" href={service.path}>{service.label}</Link>
         <span className="hidden sm:inline" aria-current="page">/ {entry.title}</span>
       </nav>
       <article>
@@ -146,10 +154,10 @@ export default async function ProjectPage(props: Props) {
       </article>
       <section className="border-t border-walnut/20 pt-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-3xl">Proyectos relacionados</h2>
-          <Link href={'/galeria?categoria=' + project.category} className="text-link">Ver más de {category} →</Link>
+          <h2 className="font-display text-3xl">{related.length ? 'Proyectos relacionados' : 'Más proyectos'}</h2>
+          <Link href={'/galeria?categoria=' + project.category} className="text-link">Ver en la galería →</Link>
         </div>
-        <ul className="mt-5 grid gap-6 sm:grid-cols-3">
+        {!!related.length && <ul className="mt-5 grid gap-6 sm:grid-cols-3">
           {related.map(item => {
             const photo = projectPhoto(item.id);
             return (
@@ -165,7 +173,7 @@ export default async function ProjectPage(props: Props) {
               </li>
             );
           })}
-        </ul>
+        </ul>}
       </section>
     </main>
   );

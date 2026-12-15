@@ -19,37 +19,37 @@ const defaultMaterials: MaterialItem[] = [
     title: 'Aglomerado hidrófugo',
     description:
       'Tableros resistentes a la humedad para muebles de uso diario.',
-    image: '/aglomerado-hidrofugo.png',
+    image: '/acabados/aglomerado-hidrofugo.webp',
     alt: 'Aglomerado hidrófugo para fabricación de muebles a medida',
   },
   {
     title: 'Sobres de granito',
     description: 'Piedra natural con variaciones de tono y veta.',
-    image: '/granito.png',
+    image: '/acabados/granito.webp',
     alt: 'Sobre de granito para cocinas a medida',
   },
   {
     title: 'Sobres de cuarzo',
     description: 'Superficies de cuarzo para el área de trabajo.',
-    image: '/cuarzo.png',
+    image: '/acabados/cuarzo.webp',
     alt: 'Sobre de cuarzo para cocina moderna',
   },
   {
     title: 'Iluminación LED',
     description: 'Luz integrada bajo gabinetes y en repisas.',
-    image: '/luces-led.png',
+    image: '/acabados/detalle-led-cocina.webp',
     alt: 'Iluminación LED integrada en muebles a medida',
   },
   {
     title: 'Herrajes',
     description: 'Bisagras, brazos de apertura y rieles ocultos con opciones Blum.',
-    image: '/herraje.png',
+    image: '/acabados/gavetas-persiana.webp',
     alt: 'Herrajes para muebles fabricados a medida',
   },
   {
     title: 'Distribución interior',
     description: 'Divisiones y repisas según lo que necesitas guardar.',
-    image: '/espacios-funcionales.png',
+    image: '/acabados/casilleros.webp',
     alt: 'Diseño funcional de muebles y almacenamiento',
   },
 ];

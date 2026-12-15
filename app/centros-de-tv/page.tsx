@@ -1,6 +1,6 @@
 import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { projectPhoto, serviceProjects } from '@/data/projects';
+import { projectPhoto } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
 
 import ServiceHero from '@/components/ServiceHero';
@@ -17,7 +17,7 @@ import Process from '@/components/Process';
 import Cotizar from '@/components/Cotizar';
 
 const cover = projectPhoto('centro-tv-repisas-doradas-chimenea');
-const processPhoto = projectPhoto('mueble-tv-listones-asimetricos');
+const processPhoto = projectPhoto('tv-blanco-suspendido-repisas');
 
 export const metadata = pageMetadata(
   'Muebles de TV a medida en Panamá',
@@ -31,7 +31,10 @@ export const metadata = pageMetadata(
    PROYECTOS
 ================================= */
 
-const tvProjects = serviceProjects('centros-de-tv');
+const tvProjects = [
+  projectPhoto('centro-entretenimiento'),
+  projectPhoto('tv-blanco-repisas-oscuras'),
+];
 
 /* =================================
    GUÍA DEL PROYECTO
@@ -76,7 +79,7 @@ const tvMaterials: MaterialItem[] = [
     description:
       'Paneles y acabados que ayudan a integrar el televisor y el mobiliario dentro del diseño de la pared.',
 
-    image: '/aglomerado-hidrofugo.png',
+    image: '/acabados/detalle-panelado.webp',
 
     alt: 'Panelados para centro de entretenimiento a medida en Panamá',
   },
@@ -87,7 +90,7 @@ const tvMaterials: MaterialItem[] = [
     description:
       'Iluminación decorativa integrada en paneles y repisas para destacar el diseño del mueble.',
 
-    image: '/luces-led.png',
+    image: '/acabados/detalle-led-tv.webp',
 
     alt: 'Iluminación LED en centro de entretenimiento moderno',
   },
@@ -98,7 +101,7 @@ const tvMaterials: MaterialItem[] = [
     description:
       'Bisagras, correderas y accesorios que permiten mantener puertas y gavetas funcionales y discretas.',
 
-    image: '/herraje.png',
+    image: '/acabados/tiradores-tv.webp',
 
     alt: 'Herrajes para muebles de televisión y centros de entretenimiento',
   },
@@ -109,7 +112,7 @@ const tvMaterials: MaterialItem[] = [
     description:
       'Diseñamos módulos para organizar consolas, controles, equipos electrónicos y otros accesorios.',
 
-    image: '/espacios-funcionales.png',
+    image: '/acabados/detalle-almacenamiento-tv.webp',
 
     alt: 'Almacenamiento integrado en centro de entretenimiento a medida',
   },

@@ -9,7 +9,7 @@ export const siteConfig = {
   social: {
     instagram:
       'https://www.instagram.com/cosinasmodernaspanama?igsh=OHpkNXR3cG9wa2N0',
-    facebook: 'https://www.facebook.com/share/1LsNDZejCg/',
+    facebook: 'https://www.facebook.com/share/1CYHD16QVG/',
   },
 } as const;
 

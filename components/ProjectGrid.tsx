@@ -100,7 +100,7 @@ export default function ProjectGrid({
             </button>
             {project.detailHref && (
               <Link href={project.detailHref} prefetch={false} className="text-link -mt-2">
-                Ver proyecto en {project.location} ↗
+                Ver proyecto · {project.location} ↗
                 <span className="sr-only">{project.title}</span>
               </Link>
             )}

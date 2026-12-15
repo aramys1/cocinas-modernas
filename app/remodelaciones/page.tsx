@@ -78,7 +78,7 @@ const remodelingMaterials: MaterialItem[] = [
     description:
       'Soluciones decorativas para renovar paredes, integrar mobiliario y darle una nueva apariencia al espacio.',
 
-    image: '/aglomerado-hidrofugo.png',
+    image: '/acabados/panel-negro.webp',
 
     alt: 'Panelados y revestimientos para remodelaciones de interiores en Panamá',
   },
@@ -89,7 +89,7 @@ const remodelingMaterials: MaterialItem[] = [
     description:
       'Integramos iluminación decorativa y funcional para resaltar muebles, paneles y áreas específicas.',
 
-    image: '/luces-led.png',
+    image: '/acabados/detalle-led-repisas.webp',
 
     alt: 'Iluminación LED integrada en remodelación de interiores',
   },
@@ -100,9 +100,9 @@ const remodelingMaterials: MaterialItem[] = [
     description:
       'Fabricamos muebles a medida con herrajes y accesorios adecuados para cada área del proyecto.',
 
-    image: '/herraje.png',
+    image: '/acabados/puertas-vidrio.webp',
 
-    alt: 'Herrajes y mobiliario a medida para remodelaciones',
+    alt: 'Puertas de vidrio con marco oscuro sobre el pasaplatos',
   },
 
   {
@@ -111,7 +111,7 @@ const remodelingMaterials: MaterialItem[] = [
     description:
       'Diseñamos almacenamiento, módulos y distribución para aprovechar mejor cada espacio renovado.',
 
-    image: '/espacios-funcionales.png',
+    image: '/acabados/gavetas-bano.webp',
 
     alt: 'Soluciones funcionales y almacenamiento en remodelación de interiores',
   },

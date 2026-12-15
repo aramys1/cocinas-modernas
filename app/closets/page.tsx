@@ -78,7 +78,7 @@ const closetMaterials: MaterialItem[] = [
     description:
       'Puedes elegir tonos lisos o vetas del catálogo de melaminas de Hispanos para combinar las puertas con el dormitorio.',
 
-    image: '/aglomerado-hidrofugo.png',
+    image: '/acabados/puertas-closet.webp',
 
     alt: 'Tableros para fabricación de clósets a medida en Panamá',
   },
@@ -89,7 +89,7 @@ const closetMaterials: MaterialItem[] = [
     description:
       'Para puertas abatibles y gavetas podemos cotizar bisagras y rieles ocultos Blum.',
 
-    image: '/herraje.png',
+    image: '/acabados/gavetas-closet.webp',
 
     alt: 'Herrajes y correderas para clósets fabricados a medida',
   },
@@ -100,7 +100,7 @@ const closetMaterials: MaterialItem[] = [
     description:
       'Podemos integrar iluminación para mejorar la visibilidad interior y aportar un acabado moderno.',
 
-    image: '/luces-led.png',
+    image: '/acabados/detalle-led-closet.webp',
 
     alt: 'Iluminación LED integrada en clóset moderno a medida',
   },
@@ -111,7 +111,7 @@ const closetMaterials: MaterialItem[] = [
     description:
       'Repisas, gavetas y espacios para colgar diseñados según tus necesidades de almacenamiento.',
 
-    image: '/espacios-funcionales.png',
+    image: '/acabados/detalle-interior-closet.webp',
 
     alt: 'Distribución interior personalizada de clóset a medida',
   },

@@ -121,6 +121,16 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
 
   return (
     <div ref={top} style={{scrollMarginTop: 76}}>
+      <header className="site-width pt-24 pb-5 md:pt-32 md:pb-8">
+        <h1 className="page-title">
+          {shared ? 'Ideas compartidas' : saved ? 'Mis favoritos' : 'Galería de proyectos'}
+        </h1>
+        {!collection && (
+          <p className="mt-3 text-muted sm:text-lg">
+            Abre un proyecto o guarda tus favoritos para cotizarlos juntos.
+          </p>
+        )}
+      </header>
       {collection && (
         <div className="site-width">
           <button type="button" className="text-link" onClick={() => filter({ favoritos: '', ideas: '', categoria: '' })}>← Ver toda la galería</button>
@@ -129,12 +139,12 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
             <IdeaCollection projects={selected} materials={materials} shared={shared} savedIds={savedIds} />
           ) : (shared || !designs.length) && (
             <div className="py-6">
-              <h2 className="font-display text-2xl font-semibold">{shared ? 'Selección no disponible' : 'Mis favoritos'}</h2>
+              {shared && <h2 className="font-display text-2xl font-semibold">Selección no disponible</h2>}
               <p className="my-3">{shared ? 'Este enlace ya no contiene referencias disponibles.' : 'Usa el corazón de cada proyecto o acabado para guardarlo aquí.'}</p>
               <Link className="text-link" href="/materiales">Explorar materiales</Link>
             </div>
           )}
-          {!!selected.length && <h3 className="mt-4 font-display text-xl font-semibold">{shared ? 'Proyectos compartidos' : 'Proyectos favoritos'}</h3>}
+          {!!selected.length && <h2 className="mt-4 font-display text-xl font-semibold">{shared ? 'Proyectos compartidos' : 'Proyectos favoritos'}</h2>}
         </div>
       )}
       {(!collection || !!selected.length) && <div ref={grid} style={{ scrollMarginTop: 76 }}>

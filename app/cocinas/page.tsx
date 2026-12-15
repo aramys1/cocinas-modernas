@@ -1,6 +1,6 @@
 import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { projectPhoto, serviceProjects } from '@/data/projects';
+import { projectPhoto } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
 
 import ServiceHero from '@/components/ServiceHero';
@@ -20,7 +20,7 @@ const cover = {
   image: '/cocina-gris-hero.png',
   alt: 'Cocina gris con isla central, luz bajo los gabinetes y horno junto a la refrigeradora',
 };
-const processPhoto = projectPhoto('cocina-horno-empotrado-vetas');
+const processPhoto = projectPhoto('cocina-fregador-persiana');
 
 export const metadata = pageMetadata(
   'Diseño de cocinas a medida en Panamá',
@@ -34,7 +34,10 @@ export const metadata = pageMetadata(
    PROYECTOS
 ================================= */
 
-const kitchenProjects = serviceProjects('cocinas');
+const kitchenProjects = [
+  projectPhoto('cocina-gris'),
+  projectPhoto('cocina-isla-ventana-gabinetes-veteados'),
+];
 
 /* =================================
    GUÍA DEL PROYECTO
@@ -80,7 +83,7 @@ const kitchenMaterials: MaterialItem[] = [
     description:
       'Trabajamos principalmente con tableros de aglomerado hidrófugo revestidos de melamina que adquirimos en IMECA.',
 
-    image: '/aglomerado-hidrofugo.png',
+    image: '/acabados/aglomerado-hidrofugo.webp',
 
     alt: 'Aglomerado hidrófugo para muebles de cocina a medida en Panamá',
   },
@@ -91,7 +94,7 @@ const kitchenMaterials: MaterialItem[] = [
     description:
       'Superficies modernas, resistentes y disponibles en diferentes acabados.',
 
-    image: '/cuarzo.png',
+    image: '/acabados/cuarzo.webp',
 
     alt: 'Sobre de cuarzo para cocina moderna a medida',
   },
@@ -102,7 +105,7 @@ const kitchenMaterials: MaterialItem[] = [
     description:
       'Piedra natural resistente que aporta carácter y durabilidad a la cocina.',
 
-    image: '/granito.png',
+    image: '/acabados/granito.webp',
 
     alt: 'Sobre de granito para cocina a medida en Panamá',
   },
@@ -113,7 +116,7 @@ const kitchenMaterials: MaterialItem[] = [
     description:
       'Podemos incluir bisagras, rieles ocultos y brazos de apertura Blum según el diseño.',
 
-    image: '/herraje.png',
+    image: '/acabados/gavetas-veteadas.webp',
 
     alt: 'Herrajes para muebles de cocina fabricados a medida',
   },
@@ -124,7 +127,7 @@ const kitchenMaterials: MaterialItem[] = [
     description:
       'Iluminación integrada para mejorar la funcionalidad y resaltar el diseño.',
 
-    image: '/luces-led.png',
+    image: '/acabados/detalle-led-cocina.webp',
 
     alt: 'Iluminación LED integrada en cocina moderna',
   },
@@ -135,7 +138,7 @@ const kitchenMaterials: MaterialItem[] = [
     description:
       'Diseñamos módulos y almacenamiento para aprovechar mejor cada espacio disponible.',
 
-    image: '/espacios-funcionales.png',
+    image: '/acabados/puertas-vidrio.webp',
 
     alt: 'Distribución funcional de cocina diseñada a medida',
   },

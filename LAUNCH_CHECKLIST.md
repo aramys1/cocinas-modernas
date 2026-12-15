@@ -7,7 +7,8 @@
 - [ ] Configurar `NEXT_PUBLIC_SITE_URL` con el origen público HTTPS definitivo, sin ruta, query ni fragmento. Hacer un nuevo build/deploy. Mientras no esté configurado, el sitio emite `noindex`, bloquea rastreo y deja el sitemap vacío.
 - [ ] Verificar el dominio de envío en Resend con sus registros DNS.
 - [ ] Configurar en el hosting `RESEND_API_KEY`, `CONTACT_EMAIL` (buzón que recibirá solicitudes) y `RESEND_FROM_EMAIL` (remitente del dominio verificado). Las tres son privadas, sin prefijo `NEXT_PUBLIC_`.
-- [ ] Verificar el perfil de Instagram y sustituir el enlace compartido de Facebook por la dirección permanente del perfil de empresa. Probar WhatsApp y teléfono desde móvil.
+- [x] Instagram confirmado por el propietario y enlace compartido de Facebook actualizado.
+- [ ] Probar WhatsApp y teléfono desde móvil.
 - [ ] Revisar el tratamiento de los datos de contacto y las fotos enviadas en la cotización, los plazos de conservación y la información de privacidad visible para el cliente.
 
 ## Al publicar con autorización

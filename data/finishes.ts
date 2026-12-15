@@ -8,7 +8,7 @@
 };
 
 export const finishes: Finish[] = [
-  { id: 'melamina', group: 'Tableros', name: 'Melamina hidrófuga', image: '/aglomerado-hidrofugo.png',
+  { id: 'melamina', group: 'Tableros', name: 'Melamina hidrófuga', image: '/acabados/aglomerado-hidrofugo.webp',
     text: 'Usamos principalmente aglomerado hidrófugo revestido de melamina para puertas, gavetas e interiores.' },
   { id: 'blanco', group: 'Colores de tableros', name: 'Blanco', color: '#fafafa',
     text: 'Un fondo claro para destacar la iluminación y los accesorios.' },
@@ -33,7 +33,7 @@ export const finishes: Finish[] = [
   { id: 'madera-clara', group: 'Colores de tableros', name: 'Madera clara', image: '/muestras/madera-clara.webp', text: 'Veta sutil en tonos rubios.' },
   { id: 'madera-miel', group: 'Colores de tableros', name: 'Madera miel', image: '/muestras/madera-miel.webp', text: 'Tono intermedio con matices dorados.' },
   { id: 'nogal', group: 'Colores de tableros', name: 'Tono nogal', image: '/muestras/nogal.webp', text: 'Marrón profundo con veta marcada.' },
-  { id: 'cuarzo', group: 'Sobres', name: 'Cuarzo', image: '/cuarzo.png',
+  { id: 'cuarzo', group: 'Sobres', name: 'Cuarzo', image: '/acabados/cuarzo.webp',
     text: 'Si buscas un tono uniforme, compara muestras de grano fino junto al color de tus puertas.' },
   { id: 'granito', group: 'Sobres', name: 'Granito', image: '/muestras/granito.webp',
     text: 'Cada losa de piedra natural tiene variaciones. Elige la pieza y revisa dónde quedarán sus uniones.' },
@@ -45,8 +45,8 @@ export const finishes: Finish[] = [
     text: 'Contrasta con las puertas claras en Olmo Alaska.' },
   { id: 'cuarzo-negro', group: 'Sobres', name: 'Cuarzo negro', image: '/muestras/cuarzo-negro.webp',
     text: 'Un sobre oscuro para mantener la continuidad con frentes en gris grafito.' },
-  { id: 'blum', group: 'Herrajes', name: 'Herrajes Blum', image: '/herraje.png',
+  { id: 'blum', group: 'Herrajes', name: 'Herrajes Blum', image: '/acabados/gavetas-veteadas.webp',
     text: 'Podemos cotizar rieles ocultos, bisagras y brazos de apertura según el peso y tamaño de cada frente.' },
-  { id: 'led', group: 'Iluminación', name: 'Iluminación integrada', image: '/luces-led.png',
+  { id: 'led', group: 'Iluminación', name: 'Iluminación integrada', image: '/acabados/detalle-led-repisas.webp',
     text: 'Planificamos los puntos de luz para el sobre de trabajo, las repisas o el interior del clóset.' },
 ];
