@@ -4,7 +4,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: { qualities: [75, 85] },
   async redirects() {
-    return [{ source: '/tv', destination: '/centros-de-tv', permanent: true }];
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www\\.cocinasmodernaspanama\\.com' }],
+        destination: 'https://cocinasmodernaspanama.com/:path*',
+        permanent: true,
+      },
+      { source: '/tv', destination: '/centros-de-tv', permanent: true },
+    ];
   },
   async headers() {
     return [
