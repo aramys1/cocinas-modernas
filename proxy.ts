@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from 'next/server';
 
 // Amplify's static redirect rules drop query strings, including gallery filters.
 export function proxy(request: NextRequest) {
-  if (request.headers.get('host')?.split(':')[0].toLowerCase() !== 'www.cocinasmodernaspanama.com') {
+  // The matcher sees the public host before Amplify forwards to its internal server.
+  if (request.nextUrl.pathname.startsWith('/_next/data/')) {
     return NextResponse.next();
   }
 
