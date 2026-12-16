@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/:path*',
-        has: [{ type: 'host', value: 'www\\.cocinasmodernaspanama\\.com' }],
+        // Amplify compares host values literally for prerendered routes.
+        has: [{ type: 'host', value: 'www.cocinasmodernaspanama.com' }],
         destination: 'https://cocinasmodernaspanama.com/:path*',
         permanent: true,
       },
