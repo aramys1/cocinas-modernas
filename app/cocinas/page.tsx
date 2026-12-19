@@ -42,9 +42,9 @@ const kitchenProjects = serviceProjects('cocinas');
 
 const guideOptions: GuideOption[] = [
   {
-    title: 'Un frente o dos paredes en L',
+    title: 'Cocinas pequeñas en línea o en L',
     description:
-      'Una cocina lineal reúne todo en una pared y deja libre el paso. Si tienes una esquina disponible, la distribución en L permite separar el fregador de la zona de cocción y ganar superficie de trabajo.',
+      'En una cocina estrecha, colocar los gabinetes en una sola pared deja libre el paso. Si tienes una esquina disponible, puedes llevar la estufa al segundo tramo y dejar espacio junto al fregador para preparar los alimentos.',
     links: [
       { topic: 'Lineales', label: 'Cocinas lineales' },
       { topic: 'En L', label: 'Cocinas en L' },
@@ -59,12 +59,21 @@ const guideOptions: GuideOption[] = [
     ],
   },
   {
-    title: 'Isla central o barra',
+    title: 'Cocinas con isla o barra',
     description:
       'Una isla necesita paso a su alrededor. Si el recorrido queda estrecho, una barra unida al mueble puede ofrecer un espacio para comer o preparar alimentos sin ocupar el centro.',
     links: [
       { topic: 'Con isla', label: 'Cocinas con isla' },
       { topic: 'Con barra', label: 'Cocinas con barra' },
+    ],
+  },
+  {
+    title: 'Remodelación de cocinas',
+    description:
+      'En Arraiján ampliamos una cocina para distribuir el fregador, la estufa y el microondas en dos paredes. Unimos ambos tramos con un sobre de cuarzo blanco. Si quieres renovar otros espacios, podemos coordinar los acabados con los de la cocina.',
+    links: [
+      { href: '/proyectos/cocina-gris-gavetas-veteadas', label: 'Ver la cocina en Arraiján' },
+      { href: '/muebles-a-medida', label: 'Otros muebles a medida' },
     ],
   },
 ];
@@ -148,10 +157,10 @@ const kitchenMaterials: MaterialItem[] = [
 const faqs: FAQItem[] = [
   {
     question:
-      '¿Fabrican gabinetes, gavetas y módulos de cocina completamente a medida?',
+      '¿Cómo diseñan los gabinetes de cocina a medida?',
 
     answer:
-      'Sí. Cada cocina se diseña según las dimensiones reales del espacio y las necesidades del cliente. La distribución puede incluir gabinetes, gavetas, módulos aéreos y diferentes soluciones de almacenamiento.',
+      'Medimos las paredes y revisamos dónde abren las puertas y ventanas. Después definimos contigo qué guardarás en cada módulo para elegir la altura de las repisas, el ancho de las gavetas y la ubicación de los gabinetes aéreos.',
   },
 
   {
@@ -162,10 +171,10 @@ const faqs: FAQItem[] = [
   },
 
   {
-    question: '¿Pueden entregar la cocina terminada y lista para usar?',
+    question: '¿Qué incluye la instalación de una cocina integral?',
 
     answer:
-      'Sí. Podemos encargarnos del proyecto de forma integral, incluyendo la instalación de los muebles, trabajos básicos de plomería y electricidad, fregadores comunes, extractores y electrodomésticos contemplados en el diseño. Si alguna instalación requiere condiciones especiales, se evalúa y se considera dentro de la cotización.',
+      'Además de los muebles de cocina, podemos instalar el fregador, el extractor y los electrodomésticos previstos en el diseño. Durante la visita revisamos las conexiones y detallamos en la cotización los trabajos necesarios para dejar la cocina lista para usar.',
   },
 
   {

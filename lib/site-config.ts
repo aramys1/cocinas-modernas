@@ -32,8 +32,16 @@ export const isPublicSite =
   Boolean(configuredUrl) &&
   parsedUrl.protocol === 'https:' &&
   !['localhost', '127.0.0.1', '[::1]'].includes(parsedUrl.hostname);
+export const areas = [
+  { slug: 'ciudad-de-panama', name: 'Ciudad de Panamá' },
+  { slug: 'panama-oeste', name: 'Panamá Oeste' },
+  { slug: 'colon', name: 'Colón' },
+] as const;
+export const areaFor = (location: string) => areas.find(area => location.endsWith(area.name));
 export const sitePaths = [
   '/',
+  '/muebles-a-medida',
+  ...areas.map(area => `/muebles-a-medida/${area.slug}` as const),
   '/galeria',
   '/cocinas',
   '/closets',

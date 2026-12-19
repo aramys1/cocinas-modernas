@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Phone, MapPin, MessageCircle } from 'lucide-react';
 import { FaFacebookF, FaInstagram, FaWhatsapp } from 'react-icons/fa';
-import { siteConfig } from '@/lib/site-config';
+import { areas, siteConfig } from '@/lib/site-config';
 import { projectCategories } from '@/data/projects';
 
 export default function Footer() {
@@ -59,6 +59,7 @@ export default function Footer() {
               Servicios
             </h2>
             <div className="flex flex-col text-gray-300">
+              <Link href="/muebles-a-medida" className="inline-flex min-h-11 w-fit items-center hover:text-gold">Muebles a medida</Link>
               {Object.entries({...projectCategories, 'muebles-de-bano': 'Muebles de baño', 'mobiliario-comercial': 'Mobiliario comercial', 'muebles-de-oficina': 'Muebles de oficina'}).map(([slug, label]) => (
                 <Link
                   key={slug}
@@ -106,7 +107,13 @@ export default function Footer() {
             </div>
           </div>
         </div>
-        <p className="mt-8 border-t border-white/10 pt-8 text-center text-sm text-white/75">
+        <nav aria-label="Proyectos por zona" className="mt-8 flex flex-wrap items-center gap-x-6 border-t border-white/10 pt-5 text-sm">
+          <span className="font-semibold">Proyectos por zona</span>
+          {areas.map(area => (
+            <Link key={area.slug} href={'/muebles-a-medida/' + area.slug} className="inline-flex min-h-11 items-center text-gray-300 hover:text-gold">{area.name}</Link>
+          ))}
+        </nav>
+        <p className="mt-4 text-center text-sm text-white/75">
           © {new Date().getFullYear()} {siteConfig.name}. Todos los derechos
           reservados.
         </p>

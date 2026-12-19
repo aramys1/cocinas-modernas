@@ -294,6 +294,13 @@ test('configured domain generates canonical URLs, OG and sitemap for all pages',
   );
   const { projectCases } = load('data/cases.ts');
   const kitchen = sitemap.find(page => page.url.endsWith('/proyectos/cocina-gris-torre-lateral'));
+  for (const suffix of ['', '/ciudad-de-panama', '/panama-oeste', '/colon']) {
+    assert.ok(sitemap.some(item => item.url === 'https://example.test/muebles-a-medida' + suffix));
+  }
+  assert.equal(config.areaFor('Costa Abajo, Colón')?.slug, 'colon');
+  assert.equal(config.areaFor('Avenida Balboa, Ciudad de Panamá')?.slug, 'ciudad-de-panama');
+  assert.equal(config.areaFor('Arraiján, Panamá Oeste')?.slug, 'panama-oeste');
+  assert.equal(config.areaFor('Villa Lucre'), undefined);
   assert.ok(kitchen.images.includes('https://example.test/proyectos/cocina-gris-torre-lateral.webp'));
   const { publishedProjects } = load('data/projects.ts');
   const { finishes } = load('data/finishes.ts');

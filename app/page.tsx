@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { areas } from '@/lib/site-config';
 import Transformation from '@/components/Transformation';
 import { projectPhoto } from '@/data/projects';
 import { pageMetadata } from '@/lib/seo';
@@ -59,6 +60,17 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="site-width flex flex-wrap items-center justify-between gap-4 py-10">
+        <div>
+          <h2 className="font-display text-3xl font-semibold">Dónde trabajamos</h2>
+          <Link className="text-link mt-2" href="/muebles-a-medida">Muebles a medida en Panamá</Link>
+        </div>
+        <div className="flex flex-wrap gap-x-6">
+          {areas.map(area => (
+            <Link key={area.slug} className="text-link" href={'/muebles-a-medida/' + area.slug}>{area.name}</Link>
+          ))}
         </div>
       </section>
       <Transformation />

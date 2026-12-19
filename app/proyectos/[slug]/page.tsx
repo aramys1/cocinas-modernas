@@ -9,7 +9,7 @@ import { finishes } from '@/data/finishes';
 import { projectCategories, projectPhoto, type Project } from '@/data/projects';
 import { organization, pageMetadata } from '@/lib/seo';
 import { simulatorLink } from '@/lib/project-designs';
-import { absoluteUrl, whatsappLink } from '@/lib/site-config';
+import { absoluteUrl, areaFor, whatsappLink } from '@/lib/site-config';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -55,6 +55,7 @@ export default async function ProjectPage(props: Props) {
   const views = (project.views ?? []).map((view, index) => ({ ...view, number: index + 2 }));
   const sequence = ['Antes', 'Render', 'Montaje', 'Desde la entrada', 'Fregador', 'Video'];
   views.sort((a, b) => sequence.indexOf(a.label ?? '') - sequence.indexOf(b.label ?? ''));
+  const area = areaFor(entry.location);
   const location = {
     '@type': 'Place', name: entry.location,
     containedInPlace: { '@type': 'Country', name: 'Panamá' },
@@ -95,7 +96,10 @@ export default async function ProjectPage(props: Props) {
       <article>
         <header className="grid items-center gap-6 lg:grid-cols-[1.45fr_1fr] lg:gap-12">
           <div className="lg:col-start-2 lg:row-start-1">
-            <p className="mb-3 font-semibold text-brass">{entry.location}{entry.year && ' · ' + entry.year}</p>
+            <p className="mb-3 font-semibold text-brass">
+              {area ? <Link className="underline underline-offset-4" href={'/muebles-a-medida/' + area.slug}>{entry.location}</Link> : entry.location}
+              {entry.year && ' · ' + entry.year}
+            </p>
             <h1 className="section-title">{entry.title}</h1>
             <p className="mt-4 max-w-xl leading-relaxed text-muted">{entry.summary}</p>
           </div>
