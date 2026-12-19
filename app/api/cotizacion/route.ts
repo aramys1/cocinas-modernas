@@ -1,3 +1,4 @@
+import { createHmac, randomBytes } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import {
@@ -15,6 +16,44 @@ const allowedProjects = new Set<string>(contactProjectTypes);
 const validPhone = new RegExp(`^${phonePattern}$`);
 const validEmail = new RegExp(`^${emailPattern}$`);
 const textByteLimit = 20_000;
+const singleLineFields = ['nombre', 'telefono', 'email', 'proyecto', 'ubicacion', 'empresa', 'detalles'];
+
+function hasControlCharacter(value: string) {
+  for (const char of value) {
+    const code = char.charCodeAt(0);
+    if (code < 32 || (code >= 127 && code <= 159) || code === 0x2028 || code === 0x2029) return true;
+  }
+  return false;
+}
+
+function isMailbox(value: string) {
+  if (!validEmail.test(value)) return false;
+  const [local, domain] = value.split('@');
+  return local.length <= 64 && !local.startsWith('.') && !local.endsWith('.') &&
+    !local.includes('..') && /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+$/i.test(local) &&
+    domain.split('.').every(label => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label));
+}
+
+// Per-instance backstop only. Keep at most 30 anonymous attempt records, never
+// trust client-provided IP headers or retain phone numbers in the limiter.
+const limiterKey = randomBytes(32);
+const windowMs = 60_000;
+const attempts: { key: string; time: number }[] = [];
+function reserveAttempt(phone: string) {
+  const now = Date.now();
+  while (attempts.length && attempts[0].time <= now - windowMs) attempts.shift();
+  const digits = phone.replace(/\D/g, '').replace(/^507(?=\d{7,8}$)/, '');
+  const key = createHmac('sha256', limiterKey).update(digits).digest('hex');
+  const recent = attempts.filter(attempt => attempt.key === key);
+  const blocked = recent.length >= 5 ? recent[0] : attempts.length >= 30 ? attempts[0] : null;
+  if (blocked) {
+    return NextResponse.json(
+      { error: 'Espera un minuto antes de volver a intentarlo.' },
+      { status: 429, headers: { 'Retry-After': String(Math.ceil((blocked.time + windowMs - now) / 1000)) } },
+    );
+  }
+  attempts.push({ key, time: now });
+}
 const invalidPhoto = () =>
   NextResponse.json({ field: 'foto', error: 'Foto no válida.' }, { status: 400 });
 
@@ -58,7 +97,9 @@ const escapeHtml = (value: string) =>
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  if (origin && ![new URL(request.url).origin, siteUrl].includes(origin)) {
+  const fetchSite = request.headers.get('sec-fetch-site');
+  const expectedOrigin = process.env.NODE_ENV === 'development' ? new URL(request.url).origin : siteUrl;
+  if (origin !== expectedOrigin || (fetchSite !== null && fetchSite !== 'same-origin')) {
     return NextResponse.json(
       { error: 'Origen no permitido.' },
       { status: 403 },
@@ -127,6 +168,11 @@ export async function POST(request: Request) {
     reader.releaseLock();
   }
 
+  for (const field of singleLineFields) {
+    const value = body[field];
+    if (value !== undefined && (typeof value !== 'string' || hasControlCharacter(value)))
+      return invalidRequest();
+  }
   const nombre = cleanString(body.nombre);
   const telefono = cleanString(body.telefono);
   const email = cleanString(body.email);
@@ -159,7 +205,7 @@ export async function POST(request: Request) {
   )
     return invalidRequest();
   if (!validPhone.test(telefono)) return invalidRequest();
-  if (email && !validEmail.test(email)) return invalidRequest();
+  if (email && !isMailbox(email)) return invalidRequest();
   if (!allowedProjects.has(proyecto)) return invalidRequest();
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -179,6 +225,8 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   }
+  const limited = reserveAttempt(telefono);
+  if (limited) return limited;
   const fields = [
     ['Nombre', nombre],
     ['Celular / WhatsApp', telefono],

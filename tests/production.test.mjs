@@ -1,5 +1,6 @@
 ﻿import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import crypto from 'node:crypto';
 import { test } from 'node:test';
 import vm from 'node:vm';
 import sharp from 'sharp';
@@ -27,6 +28,7 @@ function load(relativePath, modules = {}, env = {}) {
     },
     process: { env },
     URL,
+    Date,
     Buffer,
     Response,
     TextDecoder,
@@ -56,12 +58,14 @@ function api({
     RESEND_FROM_EMAIL: 'origen@example.test',
   },
   fail = false,
+  requestOrigin = 'https://example.test',
 } = {}) {
   const sent = [];
   const handler = load(
     'app/api/cotizacion/route.ts',
     {
       'next/server': { NextResponse: { json: Response.json } },
+      'node:crypto': crypto,
       '@/lib/contact': contact,
       '@/lib/site-config': { siteUrl: 'https://example.test' },
       sharp,
@@ -80,17 +84,17 @@ function api({
   ).POST;
   const post = (body, headers = {}) =>
     handler(
-      new Request('https://example.test/api/cotizacion', {
+      new Request(requestOrigin + '/api/cotizacion', {
         method: 'POST',
         headers: {
           ...(body instanceof FormData ? {} : { 'content-type': 'application/json' }),
-          origin: 'https://example.test',
+          origin: requestOrigin,
           ...headers,
         },
         body: typeof body === 'string' || body instanceof FormData ? body : JSON.stringify(body),
       }),
     );
-  return { post, sent };
+  return { post, sent, handler };
 }
 
 test('valid quote uses configured sender, recipient, reply-to and escaped HTML', async () => {
@@ -231,6 +235,56 @@ test('wrong content type and unrelated origin are rejected', async () => {
     403,
   );
   assert.equal(sent.length, 0);
+});
+
+test('quotes require the public origin independently of the proxy host and reject cross-site requests', async () => {
+  const { post, sent, handler } = api({ requestOrigin: 'https://internal.example.test' });
+  assert.equal((await post(sample())).status, 403);
+  const request = new Request('https://example.test/api/cotizacion', {
+    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(sample()),
+  });
+  assert.equal((await handler(request)).status, 403);
+  const origin = 'https://example.test';
+  assert.equal((await post(sample(), { origin, 'sec-fetch-site': 'cross-site' })).status, 403);
+  assert.equal(sent.length, 0);
+  assert.equal((await post(sample(), { origin, 'sec-fetch-site': 'same-origin' })).status, 200);
+  assert.equal(sent.length, 1);
+});
+
+test('single-line fields and reply-to reject controls and ambiguous mailboxes', async () => {
+  const { post, sent } = api();
+  for (const field of ['nombre', 'telefono', 'ubicacion', 'empresa', 'proyecto', 'detalles']) {
+    assert.equal((await post({ ...sample(), [field]: (sample()[field] || 'Texto') + '\r\n' })).status, 400);
+  }
+  for (const email of ['a@b.test,extra', '<a@b.test>', 'a@b..test', 'a\u0000@b.test', 'a@b.test\r\n', ['a@b.test']]) {
+    assert.equal((await post({ ...sample(), email })).status, 400);
+  }
+  assert.equal(sent.length, 0);
+  const quote = { ...sample(), email: 'nombre.apellido+obra@sub.example.test', referencia: 'Cocina\nGalería' };
+  assert.equal((await post(quote)).status, 200);
+  assert.equal(sent[0].replyTo, quote.email);
+});
+
+test('quote limits cover repeated contacts before photo processing and reset after a minute', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const { post, sent } = api();
+  for (let n = 0; n < 5; n++) assert.equal((await post(sample())).status, 200);
+  const limited = await post(photoRequest('not an image', 'image/jpeg', { telefono: '60000000' }));
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get('retry-after'), '60');
+  assert.equal(sent.length, 5);
+  assert.equal((await post({ ...sample(), telefono: '6000-0001' })).status, 200);
+  t.mock.timers.tick(60_000);
+  assert.equal((await post(sample())).status, 200);
+});
+
+test('the per-instance quote budget remains bounded with different contacts', async () => {
+  const { post, sent } = api();
+  for (let n = 0; n < 30; n++) {
+    assert.equal((await post({ ...sample(), telefono: String(60000000 + n) })).status, 200);
+  }
+  assert.equal((await post({ ...sample(), telefono: '61111111' })).status, 429);
+  assert.equal(sent.length, 30);
 });
 
 test('production requires all private mail settings', async () => {

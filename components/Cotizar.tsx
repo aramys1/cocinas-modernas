@@ -95,6 +95,7 @@ export default function Cotizar({ defaultProject }: CotizarProps) {
   );
 
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [rateLimited, setRateLimited] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
   const result = useRef<HTMLDivElement>(null);
   const invalidField = useRef<Field | null>(null);
@@ -180,6 +181,7 @@ export default function Cotizar({ defaultProject }: CotizarProps) {
 
     submitting.current = true;
     setStatus('loading');
+    setRateLimited(false);
     const formData = new FormData(form);
     const details = [
       formData.get('medidas') && 'Medidas aproximadas: ' + formData.get('medidas'),
@@ -218,6 +220,11 @@ export default function Cotizar({ defaultProject }: CotizarProps) {
       });
 
       if (!response.ok) {
+        if (response.status === 429) {
+          setRateLimited(true);
+          setStatus('error');
+          return;
+        }
         if (file && (response.status === 413 ||
           (response.status === 400 && (await response.json()).field === 'foto'))) {
           invalidField.current = photoInput.current;
@@ -502,7 +509,9 @@ export default function Cotizar({ defaultProject }: CotizarProps) {
             )}
             {status === 'error' && (
               <p className="rounded-md bg-red-50 p-4 text-red-900">
-                No pudimos enviar tu solicitud. Inténtalo de nuevo o{' '}
+                {rateLimited
+                  ? 'Hay demasiadas solicitudes. Espera un minuto antes de volver a intentarlo o '
+                  : 'No pudimos enviar tu solicitud. Inténtalo de nuevo o '}
                 <a
                   href={whatsappUrl}
                   target="_blank"
