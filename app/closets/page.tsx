@@ -244,6 +244,7 @@ export default function ClosetsPage() {
       ================================= */}
 
       <Materials
+        simulator="closet"
         title="Detalles que completan tu clóset"
         description="Combinamos materiales, herrajes, iluminación y una distribución interior adaptada a tus necesidades de almacenamiento."
         materials={closetMaterials}

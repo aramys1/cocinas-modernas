@@ -52,8 +52,10 @@ export default function Galeria() {
                 href={project.topics?.includes('Baños') ? '/muebles-de-bano' : '/' + project.category}
                 className="text-link mt-1 w-fit"
               >
-                Ver servicio
-                <span className="sr-only"> de {project.topics?.includes('Baños') ? 'muebles de baño' : projectCategories[project.category]}</span>
+                {project.category === 'cocinas' ? 'Ver cocinas a medida'
+                  : project.category === 'closets' ? 'Ver clósets y vestidores'
+                  : project.topics?.includes('Baños') ? 'Ver muebles de baño'
+                  : 'Ver ' + projectCategories[project.category].toLowerCase()}
               </Link>
             </li>
           ))}

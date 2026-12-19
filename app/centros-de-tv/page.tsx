@@ -1,6 +1,6 @@
 import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { projectPhoto } from '@/data/projects';
+import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
 
 import ServiceHero from '@/components/ServiceHero';
@@ -31,10 +31,7 @@ export const metadata = pageMetadata(
    PROYECTOS
 ================================= */
 
-const tvProjects = [
-  projectPhoto('centro-entretenimiento'),
-  projectPhoto('tv-blanco-repisas-oscuras'),
-];
+const tvProjects = serviceProjects('centros-de-tv');
 
 /* =================================
    GUÍA DEL PROYECTO

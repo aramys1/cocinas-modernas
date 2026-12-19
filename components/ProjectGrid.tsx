@@ -13,6 +13,10 @@ import ImageLightbox from './ImageLightbox';
 // A shared link opens its native dialog only after hydration.
 const subscribe = () => () => {};
 
+// Match .site-width padding and the 24px gap between project cards.
+const mobileWidth = '(min-width: 384px) calc(100vw - 48px), calc(100vw - 40px)';
+const twoColumns = '(min-width: 768px) calc(50vw - 60px), (min-width: 640px) calc(50vw - 36px)';
+
 function mediaSummary(project: Project) {
   if (project.views?.some(view => view.video)) return 'Fotos y video';
   if (project.views?.some(view => view.label === 'Render')) return 'Fotos y render';
@@ -43,10 +47,10 @@ export default function ProjectGrid({
   const threeColumns = gallery && projects.length > 2;
   const single = projects.length === 1;
   const imageSizes = threeColumns
-    ? '(min-width: 1584px) 480px, (min-width: 1024px) 32vw, (min-width: 640px) 48vw, calc(100vw - 40px)'
+    ? `(min-width: 1584px) 480px, (min-width: 1024px) calc((100vw - 144px) / 3), ${twoColumns}, ${mobileWidth}`
     : single
-      ? '(min-width: 1584px) 870px, (min-width: 768px) 58vw, calc(100vw - 40px)'
-      : '(min-width: 1584px) 732px, (min-width: 640px) 48vw, calc(100vw - 40px)';
+      ? `(min-width: 1584px) 869px, (min-width: 768px) calc(60vw - 81.6px), ${mobileWidth}`
+      : `(min-width: 1584px) 732px, ${twoColumns}, ${mobileWidth}`;
 
   return (
     <>

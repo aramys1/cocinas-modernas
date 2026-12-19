@@ -36,7 +36,10 @@ export default function MaterialsPage() {
         <p className="mt-4 max-w-3xl leading-relaxed text-muted">
           Los tonos y las texturas de madera y piedra son ilustrativos. Para los tableros consultamos el catálogo de Hispanos y la disponibilidad en IMECA. Confirmamos el acabado con una muestra física.
         </p>
-        <Link className="button-primary mt-5" href="/materiales/elegir">Ayúdame a elegir materiales →</Link>
+        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <Link className="button-primary" href="/materiales/elegir">Ayúdame a elegir materiales →</Link>
+          <Link className="text-link" href="/simulador" prefetch={false}>Combina colores y acabados en el simulador</Link>
+        </div>
         <nav aria-label="Secciones del muestrario" className="mt-5 flex flex-wrap gap-x-5 border-y border-walnut/15">
           {sections.map(section => (
             <a key={section.id} href={'#' + section.id} className="text-link">{section.title}</a>

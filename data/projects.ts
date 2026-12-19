@@ -724,8 +724,13 @@ export function projectPhoto(id: string) {
 export const featuredProjects = publishedProjects.filter(
   (project) => project.featured,
 );
+// Keep the curated order on each service page and in its image sitemap.
+const serviceSelections: Partial<Record<ProjectCategory, string[]>> = {
+  cocinas: ['cocina-gris', 'cocina-isla-ventana-gabinetes-veteados'],
+  'centros-de-tv': ['centro-entretenimiento', 'tv-blanco-repisas-oscuras'],
+};
 export const serviceProjects = (category: ProjectCategory) =>
-  publishedProjects.filter(
+  serviceSelections[category]?.map(projectPhoto) ?? publishedProjects.filter(
     (project) => project.category === category && project.serviceFeatured,
   );
 

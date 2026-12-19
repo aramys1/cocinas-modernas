@@ -76,7 +76,7 @@ export function HeroImages({
           style={{ objectPosition: imagePosition }}
           preload={preload}
           loading={preload ? undefined : 'eager'}
-          sizes={companion ? pairSizes : sizes ?? '(min-width: 1584px) 850px, (min-width: 1024px) 56vw, (min-width: 768px) calc(100vw - 96px), calc(100vw - 40px)'}
+          sizes={companion ? pairSizes : sizes ?? '(min-width: 1584px) 850px, (min-width: 1024px) calc(59vw - 84.96px), (min-width: 768px) calc(100vw - 96px), (min-width: 384px) calc(100vw - 48px), calc(100vw - 40px)'}
           className="object-cover"
         />
       </div>

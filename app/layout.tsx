@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteConfig.name,
   title: {
-    default: 'Cocinas Modernas y muebles a medida en Panamá',
+    default: 'Cocinas Modernas Panamá | Diseño y muebles a medida',
     template: '%s | Cocinas Modernas',
   },
   description:
@@ -69,6 +69,7 @@ export default function RootLayout({
                 '@id': absoluteUrl('/#website'),
                 url: absoluteUrl('/'),
                 name: siteConfig.name,
+                alternateName: 'Cocinas Modernas Panamá',
                 inLanguage: 'es-PA',
                 publisher: { '@id': organization['@id'] },
               },

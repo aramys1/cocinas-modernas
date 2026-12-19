@@ -26,8 +26,8 @@ const slides = [
 const processPhoto = projectPhoto('cocina-barra-lamparas-colgantes');
 
 export const metadata = pageMetadata(
-  'Cocinas Modernas y muebles a medida en Panamá',
-  'Desde Panamá Oeste diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV en todo el país. Explora proyectos reales y cotiza por WhatsApp.',
+  'Cocinas Modernas Panamá | Diseño y muebles a medida',
+  'Diseñamos, fabricamos e instalamos cocinas modernas en Panamá. Explora proyectos reales, prueba colores en el simulador y cotiza tus muebles a medida por WhatsApp.',
   '/',
   cover.image,
   cover.alt,
@@ -37,8 +37,8 @@ export default function Home() {
   return (
     <main id="contenido" tabIndex={-1}>
       <HeroLayout
-        title="Cocinas modernas y muebles a medida en Panamá"
-        description="Diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV. Más de 20 años en remodelaciones."
+        title="Cocinas modernas en Panamá"
+        description="Diseñamos, fabricamos e instalamos cocinas, clósets y muebles de TV a medida. Más de 20 años en remodelaciones."
         whatsappMessage="Hola, quisiera cotizar muebles a medida."
       >
         <HomeHero slides={slides} />
@@ -64,7 +64,7 @@ export default function Home() {
       <Transformation />
       <Benefits />
       <Process image={processPhoto.image} imageAlt={processPhoto.alt} />
-      <Materials />
+      <Materials simulator="home" />
       <PreguntasFrecuentes />
       <Cotizar />
     </main>

@@ -49,11 +49,17 @@ export default async function ProjectPage(props: Props) {
   const samples = finishes.filter(finish => entry.finishIds.includes(finish.id));
   const related = projectCases.filter(item => item.id !== entry.id &&
     projectService(projectPhoto(item.id)).path === service.path)
-    .sort((a, b) => Number(projectPhoto(b.id).topics?.[0] === project.topics?.[0]) -
+    .sort((a, b) => Number(b.location === entry.location) - Number(a.location === entry.location) ||
+      Number(projectPhoto(b.id).topics?.[0] === project.topics?.[0]) -
       Number(projectPhoto(a.id).topics?.[0] === project.topics?.[0])).slice(0, 3);
   const views = (project.views ?? []).map((view, index) => ({ ...view, number: index + 2 }));
   const sequence = ['Antes', 'Render', 'Montaje', 'Desde la entrada', 'Fregador', 'Video'];
   views.sort((a, b) => sequence.indexOf(a.label ?? '') - sequence.indexOf(b.label ?? ''));
+  const location = {
+    '@type': 'Place', name: entry.location,
+    containedInPlace: { '@type': 'Country', name: 'Panamá' },
+  };
+  const photos = [project, ...views.filter(view => !view.video)];
   const crumbs = [
     ['Inicio', '/'], [service.label, service.path], [entry.title, path],
   ];
@@ -63,10 +69,17 @@ export default async function ProjectPage(props: Props) {
       <JsonLd data={{
         '@context': 'https://schema.org',
         '@graph': [{
-          '@type': 'CreativeWork', name: entry.title, url,
-          description: entry.summary, image: absoluteUrl(project.image),
+          '@type': 'CreativeWork', '@id': url + '#proyecto', name: entry.title, url,
+          description: entry.summary, inLanguage: 'es-PA',
+          about: { '@id': absoluteUrl(service.path + '#service'), name: service.label },
+          image: photos.map(photo => ({
+            '@type': 'ImageObject',
+            contentUrl: absoluteUrl(photo.image),
+            caption: photo.alt,
+            contentLocation: location,
+          })),
           creator: { '@id': organization['@id'] },
-          contentLocation: { '@type': 'Place', name: entry.location },
+          contentLocation: location,
         }, {
           '@type': 'BreadcrumbList',
           itemListElement: crumbs.map(([name, href], index) => ({

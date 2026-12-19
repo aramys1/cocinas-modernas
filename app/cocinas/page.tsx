@@ -1,6 +1,6 @@
 import { installationWarranty } from '@/data/faq';
 import { pageMetadata, serviceSchema } from '@/lib/seo';
-import { projectPhoto } from '@/data/projects';
+import { projectPhoto, serviceProjects } from '@/data/projects';
 import JsonLd from '@/components/JsonLd';
 
 import ServiceHero from '@/components/ServiceHero';
@@ -23,8 +23,8 @@ const cover = {
 const processPhoto = projectPhoto('cocina-fregador-persiana');
 
 export const metadata = pageMetadata(
-  'Diseño de cocinas a medida en Panamá',
-  'Explora cocinas en L, con isla o lineales. Diseñamos e instalamos gabinetes a medida en Panamá y te ayudamos a elegir sobres y acabados.',
+  'Cocinas a medida en Panamá | Diseño y fabricación',
+  'Explora cocinas en L, lineales y con isla instaladas en Panamá. Elige gabinetes, sobres y acabados para tu espacio y solicita una visita de medición.',
   '/cocinas',
   cover.image,
   cover.alt,
@@ -34,10 +34,7 @@ export const metadata = pageMetadata(
    PROYECTOS
 ================================= */
 
-const kitchenProjects = [
-  projectPhoto('cocina-gris'),
-  projectPhoto('cocina-isla-ventana-gabinetes-veteados'),
-];
+const kitchenProjects = serviceProjects('cocinas');
 
 /* =================================
    GUÍA DEL PROYECTO
@@ -243,7 +240,7 @@ export default function CocinasPage() {
       />
 
       <ServiceProjects
-        title="Proyectos de cocina"
+        title="Proyectos de cocinas a medida"
         projects={kitchenProjects}
         galleryHref="/galeria?categoria=cocinas"
       />
@@ -264,6 +261,7 @@ export default function CocinasPage() {
       ================================= */}
 
       <Materials
+        simulator="kitchen"
         title="Materiales y acabados para tu cocina"
         description="Elige entre sobres de cuarzo, granito o piedra sinterizada. Podemos combinar el sobre con frentes lisos o veteados del catálogo de Hispanos."
         materials={kitchenMaterials}

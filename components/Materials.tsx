@@ -1,5 +1,12 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { defaults, designPath, encodeDesign } from '@/lib/project-designs';
+
+const simulatorLinks = {
+  home: { href: '/simulador', label: 'Simulador de cocinas y clósets' },
+  kitchen: { href: designPath(encodeDesign(0, defaults(0))), label: 'Prueba colores y sobres en tu cocina' },
+  closet: { href: designPath(encodeDesign(2, defaults(2))), label: 'Personaliza las puertas y tiradores de tu clóset' },
+};
 
 export type MaterialItem = {
   title: string;
@@ -12,6 +19,7 @@ type MaterialsProps = {
   title?: string;
   description?: string;
   materials?: MaterialItem[];
+  simulator?: keyof typeof simulatorLinks;
 };
 
 const defaultMaterials: MaterialItem[] = [
@@ -58,6 +66,7 @@ export default function Materials({
   title = 'Materiales y acabados',
   description,
   materials = defaultMaterials,
+  simulator,
 }: MaterialsProps) {
   const columns = materials.length === 6
     ? 'md:grid-cols-3 xl:grid-cols-6'
@@ -92,7 +101,14 @@ export default function Materials({
           </li>
         ))}
       </ul>
-      <Link href="/materiales" className="text-link mt-6">Comparar y guardar materiales y herrajes</Link>
+      <div className="mt-6 flex flex-wrap gap-x-8 gap-y-1">
+        <Link href="/materiales" className="text-link">Comparar y guardar materiales y herrajes</Link>
+        {simulator && (
+          <Link href={simulatorLinks[simulator].href} className="text-link" prefetch={false}>
+            {simulatorLinks[simulator].label}
+          </Link>
+        )}
+      </div>
     </section>
   );
 }
